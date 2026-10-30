@@ -1,0 +1,65 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+  }
+
+  body {
+    @apply bg-oxford-950 text-slate-100 antialiased font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+}
+
+/* ANTI-PIRACY & SCREEN PRINT BLOCKERS */
+@media print {
+  html, body {
+    display: none !important;
+    visibility: hidden !important;
+  }
+}
+
+/* Dynamic drifting watermark animation */
+@keyframes watermarkFloat {
+  0% {
+    transform: translate(15%, 20%) rotate(-12deg);
+  }
+  25% {
+    transform: translate(65%, 40%) rotate(-8deg);
+  }
+  50% {
+    transform: translate(35%, 75%) rotate(-14deg);
+  }
+  75% {
+    transform: translate(75%, 25%) rotate(-10deg);
+  }
+  100% {
+    transform: translate(15%, 20%) rotate(-12deg);
+  }
+}
+
+.animate-watermark {
+  animation: watermarkFloat 24s ease-in-out infinite;
+}
+
+/* Custom crisp dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #060D17;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #1E2E46;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3E5880;
+}

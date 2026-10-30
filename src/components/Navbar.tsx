@@ -1,0 +1,202 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useState } from "react";
+import { 
+  BookOpen, 
+  Armchair, 
+  GraduationCap, 
+  Building2, 
+  FileText, 
+  ShieldCheck, 
+  LogIn, 
+  Menu, 
+  X,
+  Phone,
+  Radio
+} from "lucide-react";
+import AuthModal from "./AuthModal";
+
+export default function Navbar() {
+  const pathname = usePathname();
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(false);
+  const [loggedInUser, setLoggedInUser] = useState<string | null>("Aman Sharma");
+
+  const navLinks = [
+    { href: "/study-space", label: "Study Space", icon: Armchair, badge: "Seats Open" },
+    { href: "/coaching", label: "Coaching & Live", icon: GraduationCap, badge: "Live Now", isLive: true },
+    { href: "/hostel", label: "Boys Hostel", icon: Building2 },
+    { href: "/resources", label: "Notes & Exams", icon: FileText, badge: "Free PDFs" },
+    { href: "/admin", label: "Admin Hub", icon: ShieldCheck },
+  ];
+
+  return (
+    <>
+      <header className="sticky top-0 z-40 w-full border-b border-oxford-800 bg-oxford-950/85 backdrop-blur-md">
+        {/* Top Announcement Bar */}
+        <div className="hidden md:flex items-center justify-between px-6 py-1.5 text-xs border-b border-oxford-800/60 bg-oxford-900/60 text-slate-400">
+          <div className="flex items-center gap-3">
+            <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
+              <span className="h-2 w-2 rounded-full bg-emerald-400 animate-pulse" />
+              Chapter One Flagship Campus Open 24/7
+            </span>
+            <span className="text-oxford-700">|</span>
+            <span>Silent Study Desks • AC Hostel Suites • Dedicated High-Speed Fiber</span>
+          </div>
+          <div className="flex items-center gap-4">
+            <a href="tel:+919876543210" className="flex items-center gap-1 hover:text-brass-400 transition-colors">
+              <Phone className="w-3.5 h-3.5 text-brass-400" />
+              <span>Admissions: +91 98765 43210</span>
+            </a>
+            <span className="text-oxford-700">|</span>
+            <Link href="/resources" className="text-brass-400 hover:underline">
+              Download 2026-27 Syllabus & PYQs
+            </Link>
+          </div>
+        </div>
+
+        {/* Main Navbar */}
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+          {/* Brand Logo */}
+          <Link href="/" className="flex items-center gap-3 group">
+            <div className="w-10 h-10 rounded-lg bg-gradient-to-br from-brass-500 to-oxford-800 border border-brass-400/40 flex items-center justify-center shadow-lg shadow-brass-500/10 group-hover:scale-105 transition-transform">
+              <BookOpen className="w-5 h-5 text-amber-100" />
+            </div>
+            <div>
+              <div className="flex items-center gap-2">
+                <span className="font-serif text-xl tracking-tight text-slate-50 font-bold group-hover:text-brass-200 transition-colors">
+                  CHAPTER ONE
+                </span>
+                <span className="text-[10px] uppercase tracking-widest font-semibold px-1.5 py-0.5 rounded bg-oxford-800 border border-oxford-700 text-brass-400">
+                  EST. 2024
+                </span>
+              </div>
+              <p className="text-[10px] text-slate-400 font-mono tracking-wider uppercase">
+                Sanctuary • Academy • Living
+              </p>
+            </div>
+          </Link>
+
+          {/* Desktop Navigation */}
+          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              const isActive = pathname === link.href;
+
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  className={`relative flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all ${
+                    isActive
+                      ? "text-slate-50 bg-oxford-800 border border-oxford-700/80 shadow-sm"
+                      : "text-slate-300 hover:text-white hover:bg-oxford-900"
+                  }`}
+                >
+                  <Icon className={`w-4 h-4 ${isActive ? "text-brass-400" : "text-slate-400"}`} />
+                  <span>{link.label}</span>
+                  {link.badge && (
+                    <span
+                      className={`text-[10px] px-1.5 py-0.2 rounded font-semibold ${
+                        link.isLive
+                          ? "bg-rose-500/20 text-rose-300 border border-rose-500/30 flex items-center gap-1"
+                          : "bg-brass-500/15 text-brass-300 border border-brass-400/20"
+                      }`}
+                    >
+                      {link.isLive && <Radio className="w-2.5 h-2.5 animate-pulse" />}
+                      {link.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+          </nav>
+
+          {/* User Auth / Quick Action */}
+          <div className="hidden md:flex items-center gap-3">
+            {loggedInUser ? (
+              <div className="flex items-center gap-3">
+                <div className="text-right">
+                  <p className="text-xs font-semibold text-slate-200">{loggedInUser}</p>
+                  <p className="text-[10px] font-mono text-emerald-400">Desk #A3 • Shift 1</p>
+                </div>
+                <button
+                  onClick={() => setAuthOpen(true)}
+                  className="w-9 h-9 rounded-full bg-gradient-to-tr from-oxford-700 to-oxford-800 border border-brass-400/30 flex items-center justify-center text-xs font-bold text-brass-300 hover:ring-2 hover:ring-brass-400/40 transition-all"
+                  title="Manage Profile"
+                >
+                  AS
+                </button>
+              </div>
+            ) : (
+              <button
+                onClick={() => setAuthOpen(true)}
+                className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-brass-500 hover:bg-brass-600 text-oxford-950 shadow-md shadow-brass-500/20 transition-all"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                <span>Student Login</span>
+              </button>
+            )}
+          </div>
+
+          {/* Mobile Menu Button */}
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="md:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-oxford-800"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {mobileMenuOpen && (
+          <div className="md:hidden border-t border-oxford-800 bg-oxford-950 px-4 py-4 space-y-2">
+            {navLinks.map((link) => {
+              const Icon = link.icon;
+              return (
+                <Link
+                  key={link.href}
+                  href={link.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="flex items-center justify-between p-3 rounded-lg text-sm font-medium text-slate-200 hover:bg-oxford-900 border border-transparent hover:border-oxford-800"
+                >
+                  <div className="flex items-center gap-3">
+                    <Icon className="w-4 h-4 text-brass-400" />
+                    <span>{link.label}</span>
+                  </div>
+                  {link.badge && (
+                    <span className="text-[10px] px-2 py-0.5 rounded bg-brass-500/20 text-brass-300 border border-brass-500/30">
+                      {link.badge}
+                    </span>
+                  )}
+                </Link>
+              );
+            })}
+            <div className="pt-3 border-t border-oxford-800">
+              <button
+                onClick={() => {
+                  setMobileMenuOpen(false);
+                  setAuthOpen(true);
+                }}
+                className="w-full flex items-center justify-center gap-2 py-3 text-xs font-semibold uppercase tracking-wider rounded-lg bg-brass-500 text-oxford-950"
+              >
+                <LogIn className="w-4 h-4" />
+                <span>Student Login / Profile</span>
+              </button>
+            </div>
+          </div>
+        )}
+      </header>
+
+      {/* Auth Modal Trigger */}
+      <AuthModal 
+        isOpen={authOpen} 
+        onClose={() => setAuthOpen(false)} 
+        currentUser={loggedInUser}
+        onLoginSuccess={(name) => setLoggedInUser(name)}
+      />
+    </>
+  );
+}
