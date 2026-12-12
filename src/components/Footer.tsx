@@ -45,7 +45,7 @@ export default function Footer() {
                 <Send className="w-4 h-4" />
               </a>
               <a
-                href="tel:+919876543210"
+                href="tel:+9779800000001"
                 className="w-9 h-9 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-emerald-400 hover:text-white hover:bg-emerald-600 transition-colors"
                 title="WhatsApp Admissions Support"
               >
@@ -128,15 +128,15 @@ export default function Footer() {
             <ul className="space-y-3 text-xs">
               <li className="flex items-start gap-2">
                 <MapPin className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
-                <span>Sector 14, Educational Corridor, Near University Metro Gate #2</span>
+                <span>Putalisadak Chowk, Kathmandu 44600, Nepal</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-4 h-4 text-brass-400 shrink-0" />
-                <span>+91 98765 43210 / 011-2394812</span>
+                <span>+977 01-4438291 / 980-0000001</span>
               </li>
               <li className="flex items-center gap-2">
                 <Mail className="w-4 h-4 text-brass-400 shrink-0" />
-                <span>desk@chapterone.academy</span>
+                <span>admissions@chapterone.edu.np</span>
               </li>
               <li className="pt-2">
                 <div className="p-2 rounded bg-oxford-900 border border-oxford-800 text-[11px] text-emerald-400 flex items-center gap-1.5">

@@ -26,6 +26,12 @@ yarn-error.log*
 .env*.local
 .env
 
+# local sqlite database & uploads
+prisma/*.db
+prisma/*.db-journal
+/public/uploads/*
+!/public/uploads/.gitkeep
+
 # vercel
 .vercel
 

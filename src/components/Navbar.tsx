@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useState } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useState, useEffect } from "react";
 import { 
   BookOpen, 
   Armchair, 
@@ -16,13 +16,29 @@ import {
   Phone,
   Radio
 } from "lucide-react";
-import AuthModal from "./AuthModal";
+import AuthModal, { AuthenticatedUser } from "./AuthModal";
 
 export default function Navbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
-  const [loggedInUser, setLoggedInUser] = useState<string | null>("Aman Sharma");
+  const [currentUser, setCurrentUser] = useState<AuthenticatedUser | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/api/auth/me")
+      .then((res) => res.json())
+      .then((data) => {
+        if (active && data?.user) {
+          setCurrentUser(data.user);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [pathname]);
 
   const navLinks = [
     { href: "/study-space", label: "Study Space", icon: Armchair, badge: "Seats Open" },
@@ -46,9 +62,9 @@ export default function Navbar() {
             <span>Silent Study Desks • AC Hostel Suites • Dedicated High-Speed Fiber</span>
           </div>
           <div className="flex items-center gap-4">
-            <a href="tel:+919876543210" className="flex items-center gap-1 hover:text-brass-400 transition-colors">
+            <a href="tel:+9779800000001" className="flex items-center gap-1 hover:text-brass-400 transition-colors">
               <Phone className="w-3.5 h-3.5 text-brass-400" />
-              <span>Admissions: +91 98765 43210</span>
+              <span>Admissions: +977 980-0000001</span>
             </a>
             <span className="text-oxford-700">|</span>
             <Link href="/resources" className="text-brass-400 hover:underline">
@@ -116,18 +132,25 @@ export default function Navbar() {
 
           {/* User Auth / Quick Action */}
           <div className="hidden md:flex items-center gap-3">
-            {loggedInUser ? (
+            {currentUser ? (
               <div className="flex items-center gap-3">
                 <div className="text-right">
-                  <p className="text-xs font-semibold text-slate-200">{loggedInUser}</p>
-                  <p className="text-[10px] font-mono text-emerald-400">Desk #A3 • Shift 1</p>
+                  <p className="text-xs font-semibold text-slate-200">{currentUser.name}</p>
+                  <p className="text-[10px] font-mono text-emerald-400">
+                    {currentUser.role}
+                  </p>
                 </div>
                 <button
                   onClick={() => setAuthOpen(true)}
                   className="w-9 h-9 rounded-full bg-gradient-to-tr from-oxford-700 to-oxford-800 border border-brass-400/30 flex items-center justify-center text-xs font-bold text-brass-300 hover:ring-2 hover:ring-brass-400/40 transition-all"
-                  title="Manage Profile"
+                  title="Manage Session"
                 >
-                  AS
+                  {currentUser.name
+                    .split(" ")
+                    .map((n) => n[0])
+                    .join("")
+                    .slice(0, 2)
+                    .toUpperCase()}
                 </button>
               </div>
             ) : (
@@ -136,7 +159,7 @@ export default function Navbar() {
                 className="flex items-center gap-2 px-4 py-2 text-xs font-semibold uppercase tracking-wider rounded-md bg-brass-500 hover:bg-brass-600 text-oxford-950 shadow-md shadow-brass-500/20 transition-all"
               >
                 <LogIn className="w-3.5 h-3.5" />
-                <span>Student Login</span>
+                <span>Sign In</span>
               </button>
             )}
           </div>
@@ -194,8 +217,11 @@ export default function Navbar() {
       <AuthModal 
         isOpen={authOpen} 
         onClose={() => setAuthOpen(false)} 
-        currentUser={loggedInUser}
-        onLoginSuccess={(name) => setLoggedInUser(name)}
+        currentUser={currentUser}
+        onAuthChange={(user) => {
+          setCurrentUser(user);
+          router.refresh();
+        }}
       />
     </>
   );

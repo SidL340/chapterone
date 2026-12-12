@@ -1,0 +1,535 @@
+// Prisma Schema — Local Development (SQLite)
+// For Hostinger Cloud Production (MySQL / MariaDB), see prisma/schema.mysql.prisma
+// Keep field names identical across both schemas for 100% portable code.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String   @id @default(cuid())
+  name          String
+  email         String?  @unique
+  phone         String?  @unique
+  passwordHash  String?
+  googleId      String?  @unique
+  role          String   @default("STUDENT") // SUPER_ADMIN | CONTENT_EDITOR | FACULTY | WARDEN | FINANCE | STUDENT | PARENT
+  avatarUrl     String?
+  guardianPhone String?
+  kycStatus     String   @default("PENDING") // PENDING | VERIFIED | REJECTED
+  isActive      Boolean  @default(true)
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  blogPosts        BlogPost[]
+  seatBookings     SeatBooking[]
+  bedBookings      BedBooking[]
+  enrollments      Enrollment[]
+  invoices         Invoice[]
+  supportTickets   SupportTicket[]
+  auditLogs        AuditLog[]
+  assignedInquiries Inquiry[]      @relation("InquiryAssignee")
+}
+
+model OtpVerification {
+  id        String   @id @default(cuid())
+  phone     String
+  codeHash  String
+  expiresAt DateTime
+  attempts  Int      @default(0)
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now())
+
+  @@index([phone])
+}
+
+model Branch {
+  id                 String   @id @default(cuid())
+  name               String
+  slug               String   @unique
+  address            String
+  city               String   @default("Kathmandu")
+  phone              String
+  whatsappNumber     String
+  email              String?
+  googleMapsEmbedUrl String?
+  googleMapsPlaceUrl String?
+  openingHours       String   @default("24/7 Open (Study Sanctuary)")
+  isPrimary          Boolean  @default(false)
+  isActive           Boolean  @default(true)
+  createdAt          DateTime @default(now())
+  updatedAt          DateTime @updatedAt
+
+  studySeats  StudySeat[]
+  hostelRooms HostelRoom[]
+  inquiries   Inquiry[]
+}
+
+model SiteSettings {
+  id                   String   @id @default("default")
+  brandName            String   @default("Chapter One")
+  tagline              String   @default("Sanctuary • Academy • Living")
+  logoUrl              String?
+  heroHeadline         String
+  heroSubheadline      String
+  heroImageUrl         String?
+  admissionsWhatsapp   String
+  admissionsPhone      String
+  supportEmail         String
+  footerBio            String
+  currencyCode         String   @default("NPR")
+  currencySymbol       String   @default("Rs.")
+  activeThemePreset    String   @default("OXFORD_SANCTUARY") // OXFORD_SANCTUARY | ACADEMIC_PARCHMENT | ADMISSIONS_HIGH_CONTRAST
+  aiDesignConfigJson   String   @default("{}")
+  seoTitle             String
+  seoDescription       String
+  updatedAt            DateTime @updatedAt
+}
+
+model SplashOffer {
+  id                   String    @id @default(cuid())
+  title                String
+  subtitle             String?
+  badgeText            String?
+  bannerImageUrl       String?
+  ctaLabel             String    @default("Inquire on WhatsApp")
+  ctaUrl               String    @default("/offers")
+  whatsappPrefillText  String?
+  type                 String    @default("SPLASH_MODAL") // SPLASH_MODAL | TOP_TICKER | OFFER_CARD
+  targetPages          String    @default("[\"*\"]") // JSON string array
+  startsAt             DateTime?
+  expiresAt            DateTime?
+  showOncePerSession   Boolean   @default(true)
+  priority             Int       @default(0)
+  isActive             Boolean   @default(true)
+  createdAt            DateTime  @default(now())
+  updatedAt            DateTime  @updatedAt
+}
+
+model Service {
+  id               String   @id @default(cuid())
+  slug             String   @unique
+  title            String
+  category         String   // STUDY_SPACE | COACHING | HOSTEL | MENTORSHIP | LOCKER | OTHER
+  shortSummary     String
+  fullDescription  String
+  priceLabel       String
+  billingCycle     String   @default("Monthly")
+  featuresJson     String   @default("[]")
+  whatsappTemplate String?
+  layoutStyle      String   @default("AUTO_AI") // AUTO_AI | SPLIT | BENTO | CAROUSEL
+  isFeatured       Boolean  @default(false)
+  displayOrder     Int      @default(0)
+  isPublished      Boolean  @default(true)
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  photos    ServicePhoto[]
+  inquiries Inquiry[]
+}
+
+model ServicePhoto {
+  id        String  @id @default(cuid())
+  serviceId String
+  url       String
+  caption   String?
+  altText   String?
+  isCover   Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  service Service @relation(fields: [serviceId], references: [id], onDelete: Cascade)
+
+  @@index([serviceId])
+}
+
+model BlogPost {
+  id              String    @id @default(cuid())
+  slug            String    @unique
+  title           String
+  excerpt         String
+  contentMarkdown String
+  category        String
+  tagsJson        String    @default("[]")
+  readingMinutes  Int       @default(5)
+  galleryLayout   String    @default("AUTO_AI") // AUTO_AI | EDITORIAL_SPLIT | MASONRY | FILMSTRIP
+  seoTitle        String?
+  seoDescription  String?
+  status          String    @default("PUBLISHED") // DRAFT | SCHEDULED | PUBLISHED
+  publishedAt     DateTime? @default(now())
+  authorId        String?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  author User?       @relation(fields: [authorId], references: [id], onDelete: SetNull)
+  photos BlogPhoto[]
+}
+
+model BlogPhoto {
+  id        String  @id @default(cuid())
+  blogId    String
+  url       String
+  caption   String?
+  altText   String?
+  isCover   Boolean @default(false)
+  sortOrder Int     @default(0)
+
+  blog BlogPost @relation(fields: [blogId], references: [id], onDelete: Cascade)
+
+  @@index([blogId])
+}
+
+model SocialLink {
+  id                   String  @id @default(cuid())
+  platform             String  // YOUTUBE | INSTAGRAM | FACEBOOK | TELEGRAM | LINKEDIN | X | WHATSAPP_CHANNEL
+  label                String
+  handle               String
+  url                  String
+  followerCountText    String?
+  isFeaturedInShowcase Boolean @default(true)
+  sortOrder            Int     @default(0)
+  isActive             Boolean @default(true)
+}
+
+model SocialShowcaseItem {
+  id             String   @id @default(cuid())
+  platform       String
+  title          String
+  postUrl        String
+  thumbnailUrl   String?
+  caption        String?
+  publishedLabel String?
+  sortOrder      Int      @default(0)
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+}
+
+model MediaAsset {
+  id        String   @id @default(cuid())
+  fileName  String
+  storageKey String
+  publicUrl String
+  mimeType  String
+  bytes     Int      @default(0)
+  folder    String   @default("general")
+  createdAt DateTime @default(now())
+}
+
+model Inquiry {
+  id            String   @id @default(cuid())
+  studentName   String
+  phone         String
+  email         String?
+  branchId      String?
+  serviceId     String?
+  vertical      String   @default("GENERAL") // STUDY_SPACE | COACHING | HOSTEL | COMBO | GENERAL
+  targetExam    String?
+  preferredMode String?
+  message       String?
+  sourcePage    String   @default("/")
+  whatsappSent  Boolean  @default(false)
+  status        String   @default("NEW") // NEW | CONTACTED | VISIT_BOOKED | CONVERTED | ARCHIVED
+  assignedToId  String?
+  internalNotes String?
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+
+  branch     Branch?  @relation(fields: [branchId], references: [id], onDelete: SetNull)
+  service    Service? @relation(fields: [serviceId], references: [id], onDelete: SetNull)
+  assignedTo User?    @relation("InquiryAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+}
+
+model Testimonial {
+  id          String  @id @default(cuid())
+  studentName String
+  examAndRank String
+  quote       String
+  photoUrl    String?
+  vertical    String  @default("STUDY_SPACE")
+  rating      Int     @default(5)
+  isFeatured  Boolean @default(true)
+  isPublished Boolean @default(true)
+  sortOrder   Int     @default(0)
+}
+
+model FacultyMember {
+  id              String  @id @default(cuid())
+  name            String
+  designation     String
+  bio             String
+  subjects        String
+  experienceYears Int     @default(5)
+  avatarUrl       String?
+  sortOrder       Int     @default(0)
+  isPublished     Boolean @default(true)
+}
+
+model FaqItem {
+  id          String  @id @default(cuid())
+  question    String
+  answer      String
+  category    String  @default("GENERAL") // STUDY_ROOM | COACHING | HOSTEL | PAYMENTS | DRM_TECH | GENERAL
+  sortOrder   Int     @default(0)
+  isPublished Boolean @default(true)
+}
+
+model JobOpening {
+  id             String   @id @default(cuid())
+  title          String
+  department     String
+  location       String   @default("Kathmandu")
+  employmentType String   @default("Full-time")
+  description    String
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+}
+
+model LegalPage {
+  id              String   @id @default(cuid())
+  slug            String   @unique
+  title           String
+  contentMarkdown String
+  updatedAt       DateTime @updatedAt
+}
+
+model StudyShift {
+  id           String @id @default(cuid())
+  code         String @unique // MORNING | EVENING | NIGHT | FULL_DAY_24X7
+  name         String
+  timeRange    String
+  startHour    Int
+  endHour      Int
+  monthlyPrice Int
+  badgeText    String
+  description  String
+
+  bookings SeatBooking[]
+}
+
+model StudySeat {
+  id             String  @id @default(cuid())
+  branchId       String
+  seatNumber     String
+  floor          Int     @default(1)
+  row            String
+  col            Int
+  tier           String  @default("STANDARD") // STANDARD | WINDOW_VIEW | LOCKER_ATTACHED | DUAL_MONITOR
+  hasPowerSocket Boolean @default(true)
+  hasReadingLamp Boolean @default(true)
+  hasErgoChair   Boolean @default(false)
+  status         String  @default("ACTIVE") // ACTIVE | MAINTENANCE
+
+  branch   Branch        @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  bookings SeatBooking[]
+
+  @@unique([branchId, seatNumber])
+}
+
+model SeatBooking {
+  id            String   @id @default(cuid())
+  userId        String
+  seatId        String
+  shiftId       String
+  startDate     DateTime
+  endDate       DateTime
+  addLocker     Boolean  @default(false)
+  addBeverage   Boolean  @default(false)
+  monthlyAmount Int
+  status        String   @default("ACTIVE") // PENDING | ACTIVE | EXPIRED | CANCELLED
+  qrTokenSecret String
+  createdAt     DateTime @default(now())
+
+  user  User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  seat  StudySeat  @relation(fields: [seatId], references: [id], onDelete: Cascade)
+  shift StudyShift @relation(fields: [shiftId], references: [id], onDelete: Cascade)
+}
+
+model HostelRoom {
+  id                  String  @id @default(cuid())
+  branchId            String
+  roomNumber          String
+  floor               Int     @default(1)
+  roomType            String  // SINGLE_DELUXE | DOUBLE_SHARING | TRIPLE_SHARING
+  hasAC               Boolean @default(false)
+  hasAttachedWashroom Boolean @default(true)
+  monthlyRent         Int
+  depositAmount       Int
+
+  branch Branch           @relation(fields: [branchId], references: [id], onDelete: Cascade)
+  beds   HostelBed[]
+  photos HostelRoomPhoto[]
+
+  @@unique([branchId, roomNumber])
+}
+
+model HostelRoomPhoto {
+  id        String  @id @default(cuid())
+  roomId    String
+  url       String
+  caption   String?
+  sortOrder Int     @default(0)
+
+  room HostelRoom @relation(fields: [roomId], references: [id], onDelete: Cascade)
+}
+
+model HostelBed {
+  id         String  @id @default(cuid())
+  roomId     String
+  bedLabel   String  // Bed A | Bed B | Bed C
+  isOccupied Boolean @default(false)
+
+  room     HostelRoom   @relation(fields: [roomId], references: [id], onDelete: Cascade)
+  bookings BedBooking[]
+}
+
+model BedBooking {
+  id            String   @id @default(cuid())
+  userId        String
+  bedId         String
+  checkInDate   DateTime @default(now())
+  monthlyRent   Int
+  depositPaid   Int
+  courseLabel   String?
+  status        String   @default("ACTIVE") // PENDING | ACTIVE | CHECKED_OUT
+  createdAt     DateTime @default(now())
+
+  user User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  bed  HostelBed @relation(fields: [bedId], references: [id], onDelete: Cascade)
+}
+
+model CoachingBatch {
+  id                String  @id @default(cuid())
+  title             String
+  targetExam        String
+  instructorName    String
+  instructorTitle   String
+  instructorAvatar  String?
+  mode              String  @default("ONLINE_HYBRID") // ONLINE_HYBRID | OFFLINE_CAMPUS
+  nextClassTitle    String?
+  nextClassTime     String?
+  nextClassDuration Int     @default(90)
+  zoomMeetingId     String?
+  zoomPasscode      String?
+  isLiveNow         Boolean @default(false)
+  totalStudents     Int     @default(0)
+  monthlyFee        Int
+  thumbnailUrl      String?
+  scheduleText      String
+
+  enrollments Enrollment[]
+  recordings  RecordedLecture[]
+}
+
+model Enrollment {
+  id         String   @id @default(cuid())
+  userId     String
+  batchId    String
+  status     String   @default("ACTIVE") // ACTIVE | SUSPENDED | COMPLETED
+  enrolledAt DateTime @default(now())
+
+  user  User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  batch CoachingBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, batchId])
+}
+
+model RecordedLecture {
+  id               String  @id @default(cuid())
+  batchId          String
+  title            String
+  subject          String
+  durationLabel    String
+  recordedDate     String
+  streamUrl        String
+  allowOfflineSave Boolean @default(true)
+  hasNotesAttached Boolean @default(false)
+  notesTitle       String?
+
+  batch CoachingBatch @relation(fields: [batchId], references: [id], onDelete: Cascade)
+}
+
+model NoteResource {
+  id             String   @id @default(cuid())
+  title          String
+  exam           String
+  subject        String
+  type           String   // HANDWRITTEN_NOTES | FORMULA_SHEET | PYQ_SOLUTION | MOCK_PAPER
+  pagesCount     Int      @default(20)
+  fileSize       String   @default("2.0 MB")
+  fileUrl        String?
+  isFree         Boolean  @default(true)
+  downloadCount  Int      @default(0)
+  youtubeVideoId String?
+  uploadedAt     DateTime @default(now())
+}
+
+model ExamAlert {
+  id                      String   @id @default(cuid())
+  examName                String
+  conductingBody          String
+  category                String   // GOVT_CIVIL | ENGINEERING | MEDICAL | COMMERCE
+  applicationDeadline     String
+  admitCardDate           String
+  examDate                String
+  resultDate              String
+  officialNotificationUrl String
+  status                  String   @default("UPCOMING") // REGISTRATION_OPEN | ADMIT_CARD_OUT | UPCOMING | CONCLUDED
+  createdAt               DateTime @default(now())
+}
+
+model YouTubeVideo {
+  id            String   @id @default(cuid())
+  videoCode     String   @unique
+  title         String
+  thumbnailUrl  String
+  viewsLabel    String   @default("10K views")
+  publishedText String   @default("Recent")
+  duration      String   @default("20:00")
+  category      String
+  linkedNotesId String?
+  createdAt     DateTime @default(now())
+}
+
+model Invoice {
+  id            String    @id @default(cuid())
+  invoiceNumber String    @unique
+  userId        String
+  category      String    // STUDY_ROOM | HOSTEL | COACHING | COMBO
+  amountNpr     Int
+  dueDate       DateTime
+  paidAt        DateTime?
+  paymentMethod String?   // ESEWA | KHALTI | FONEPAY | CASH | BANK
+  status        String    @default("PENDING") // PENDING | PAID | OVERDUE | CANCELLED
+  createdAt     DateTime  @default(now())
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model SupportTicket {
+  id        String   @id @default(cuid())
+  userId    String
+  category  String   // HOSTEL_MAINTENANCE | STUDY_DESK | COACHING_DRM | BILLING
+  subject   String
+  details   String
+  status    String   @default("OPEN") // OPEN | IN_PROGRESS | RESOLVED
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model AuditLog {
+  id        String   @id @default(cuid())
+  actorId   String?
+  action    String
+  entity    String
+  entityId  String?
+  diffJson  String?
+  createdAt DateTime @default(now())
+
+  actor User? @relation(fields: [actorId], references: [id], onDelete: SetNull)
+}

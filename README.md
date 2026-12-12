@@ -25,6 +25,18 @@
 
 ---
 
+## 📚 Project Documentation & Master Planning (`docs/`)
+
+Full engineering documentation, database design, AI layout specs, and phased implementation roadmap:
+
+- [01. Product Requirements & Feature Specification](docs/01-PRODUCT-REQUIREMENTS-AND-FEATURES.md) — Current baseline audit, all 12 core & organizational modules (Services, Blogs, Multi-Photo Galleries, Splash Offers, Social Showcase, Google Maps, WhatsApp CRM, Study Space, Coaching/Zoom/DRM, Boys Hostel, Student/Parent Portal, RBAC & Compliance).
+- [02. System Architecture & Database Blueprint](docs/02-SYSTEM-ARCHITECTURE-AND-DATABASE.md) — System context diagrams, Bunny/Cloudflare HLS DRM & offline cache pipeline, Cloudflare R2 PDF/photo pipeline, full relational database schema, and API route specifications.
+- [03. Institutional Design System & AI Layout Engine](docs/03-DESIGN-SYSTEM-AND-AI-LAYOUT-ENGINE.md) — Anti-"vibe-coded" visual architecture and two-layer AI Design Auto-Adjuster specification.
+- [04. Phased Implementation Plan & Risk Register](docs/04-IMPLEMENTATION-PLAN-AND-ROADMAP.md) — Sprint-by-sprint roadmap (Phases 1–7), environment matrix, verification gates, and risk mitigations.
+- [05. Hostinger Cloud Deployment Guide](docs/05-HOSTINGER-CLOUD-DEPLOYMENT.md) — Production deployment on Hostinger Cloud Web Hosting with MySQL / MariaDB (`prisma/schema.mysql.prisma`).
+
+---
+
 ## 🛠️ Tech Stack
 
 * **Framework:** Next.js 14+ (App Router, Server & Client Components)
