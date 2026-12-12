@@ -5,49 +5,36 @@ import { requireStaffUser, recordAuditLog } from "@/lib/auth-server";
 export async function GET() {
   const auth = await requireStaffUser();
   if (auth.error || !auth.user) {
-    return NextResponse.json({ error: auth.error || "Unauthorized" }, { status: auth.status });
+    return NextResponse.json(
+      { error: auth.error || "Unauthorized" },
+      { status: auth.status }
+    );
   }
 
   const [
     totalSeats,
     activeSeatBookings,
-    totalBeds,
-    occupiedBeds,
     servicesCount,
     blogsCount,
     newInquiriesCount,
     activeOffersCount,
     seats,
-    beds,
     auditLogs,
   ] = await Promise.all([
     prisma.studySeat.count(),
     prisma.seatBooking.count({ where: { status: "ACTIVE" } }),
-    prisma.hostelBed.count(),
-    prisma.hostelBed.count({ where: { isOccupied: true } }),
     prisma.service.count({ where: { isPublished: true } }),
     prisma.blogPost.count({ where: { status: "PUBLISHED" } }),
     prisma.inquiry.count({ where: { status: "NEW" } }),
     prisma.splashOffer.count({ where: { isActive: true } }),
     prisma.studySeat.findMany({
       orderBy: [{ row: "asc" }, { col: "asc" }],
-      take: 24,
-    }),
-    prisma.hostelBed.findMany({
-      include: {
-        room: true,
-        bookings: {
-          where: { status: "ACTIVE" },
-          include: { user: { select: { name: true, phone: true } } },
-          take: 1,
-        },
-      },
-      orderBy: [{ room: { roomNumber: "asc" } }, { bedLabel: "asc" }],
+      take: 32,
     }),
     prisma.auditLog.findMany({
       include: { actor: { select: { name: true, role: true } } },
       orderBy: { createdAt: "desc" },
-      take: 20,
+      take: 15,
     }),
   ]);
 
@@ -55,15 +42,12 @@ export async function GET() {
     kpis: {
       totalSeats,
       activeSeatBookings,
-      totalBeds,
-      occupiedBeds,
       servicesCount,
       blogsCount,
       newInquiriesCount,
       activeOffersCount,
     },
     seats,
-    beds,
     auditLogs,
   });
 }
@@ -71,7 +55,10 @@ export async function GET() {
 export async function PATCH(req: NextRequest) {
   const auth = await requireStaffUser();
   if (auth.error || !auth.user) {
-    return NextResponse.json({ error: auth.error || "Unauthorized" }, { status: auth.status });
+    return NextResponse.json(
+      { error: auth.error || "Unauthorized" },
+      { status: auth.status }
+    );
   }
 
   const body = await req.json();

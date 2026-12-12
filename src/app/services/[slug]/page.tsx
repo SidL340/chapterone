@@ -27,10 +27,8 @@ export default async function ServiceDetailPage({
   } catch {}
 
   const verticalGuess =
-    service.category === "STUDY_SPACE" ||
-    service.category === "COACHING" ||
-    service.category === "HOSTEL"
-      ? (service.category as "STUDY_SPACE" | "COACHING" | "HOSTEL")
+    service.category === "STUDY_SPACE" || service.category === "COACHING"
+      ? (service.category as "STUDY_SPACE" | "COACHING")
       : "GENERAL";
 
   return (

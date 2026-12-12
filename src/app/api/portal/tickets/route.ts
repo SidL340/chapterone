@@ -4,13 +4,7 @@ import { prisma } from "@/lib/prisma";
 import { getCurrentUser, recordAuditLog } from "@/lib/auth-server";
 
 const ticketSchema = z.object({
-  category: z.enum([
-    "HOSTEL_MAINTENANCE",
-    "STUDY_DESK",
-    "COACHING_DRM",
-    "BILLING",
-    "GATE_PASS",
-  ]),
+  category: z.enum(["STUDY_DESK", "COACHING_DRM", "NOTES_ACCESS", "GENERAL"]),
   subject: z.string().min(3).max(160),
   details: z.string().min(5).max(1500),
 });

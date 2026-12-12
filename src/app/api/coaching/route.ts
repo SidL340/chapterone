@@ -39,7 +39,6 @@ export async function GET() {
         title: b.nextClassTitle || "Interactive Masterclass",
         startTime: b.nextClassTime || b.scheduleText,
         durationMinutes: b.nextClassDuration,
-        isLiveNow: b.isLiveNow,
       },
       totalStudents: b.totalStudents,
       monthlyFee: b.monthlyFee,
@@ -71,7 +70,7 @@ export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(
-      { error: "Please sign in first to enroll in a coaching batch." },
+      { error: "Please sign in first to join this coaching batch." },
       { status: 401 }
     );
   }
@@ -97,36 +96,26 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ enrollment: existing, alreadyEnrolled: true });
     }
 
-    const result = await prisma.$transaction(async (tx) => {
-      const enrollment = await tx.enrollment.create({
+    const enrollment = await prisma.$transaction(async (tx) => {
+      const en = await tx.enrollment.create({
         data: { userId: user.id, batchId: batch.id, status: "ACTIVE" },
       });
       await tx.coachingBatch.update({
         where: { id: batch.id },
         data: { totalStudents: { increment: 1 } },
       });
-      const invoice = await tx.invoice.create({
-        data: {
-          invoiceNumber: `CH1-CO-${Date.now().toString().slice(-6)}`,
-          userId: user.id,
-          category: "COACHING",
-          amountNpr: batch.monthlyFee,
-          dueDate: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000),
-          status: "PENDING",
-        },
-      });
-      return { enrollment, invoice };
+      return en;
     });
 
     await recordAuditLog({
       actorId: user.id,
       action: "BATCH_ENROLL",
       entity: "Enrollment",
-      entityId: result.enrollment.id,
+      entityId: enrollment.id,
       diff: { batchId: batch.id },
     });
 
-    return NextResponse.json(result, { status: 201 });
+    return NextResponse.json({ enrollment }, { status: 201 });
   } catch (err) {
     console.error("Batch enroll error:", err);
     return NextResponse.json({ error: "Enrollment failed" }, { status: 500 });

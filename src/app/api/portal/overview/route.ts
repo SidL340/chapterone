@@ -10,39 +10,27 @@ export async function GET() {
     return NextResponse.json({ error: "Authentication required" }, { status: 401 });
   }
 
-  const [seatBookings, bedBookings, enrollments, invoices, tickets] =
-    await Promise.all([
-      prisma.seatBooking.findMany({
-        where: { userId: user.id },
-        include: { seat: true, shift: true },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.bedBooking.findMany({
-        where: { userId: user.id },
-        include: { bed: { include: { room: true } } },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.enrollment.findMany({
-        where: { userId: user.id },
-        include: { batch: true },
-        orderBy: { enrolledAt: "desc" },
-      }),
-      prisma.invoice.findMany({
-        where: { userId: user.id },
-        orderBy: { createdAt: "desc" },
-      }),
-      prisma.supportTicket.findMany({
-        where: { userId: user.id },
-        orderBy: { createdAt: "desc" },
-      }),
-    ]);
+  const [seatBookings, enrollments, tickets] = await Promise.all([
+    prisma.seatBooking.findMany({
+      where: { userId: user.id },
+      include: { seat: true, shift: true },
+      orderBy: { createdAt: "desc" },
+    }),
+    prisma.enrollment.findMany({
+      where: { userId: user.id },
+      include: { batch: true },
+      orderBy: { enrolledAt: "desc" },
+    }),
+    prisma.supportTicket.findMany({
+      where: { userId: user.id },
+      orderBy: { createdAt: "desc" },
+    }),
+  ]);
 
   return NextResponse.json({
     user,
     seatBookings,
-    bedBookings,
     enrollments,
-    invoices,
     tickets,
   });
 }

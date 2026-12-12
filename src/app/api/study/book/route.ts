@@ -48,7 +48,6 @@ export async function POST(req: NextRequest) {
         throw new Error("Selected shift plan not found.");
       }
 
-      // Check overlapping active bookings for this seat & shift (or 24x7 conflict)
       const conflictingBookings = await tx.seatBooking.findMany({
         where: {
           seatId: seat.id,
@@ -74,7 +73,6 @@ export async function POST(req: NextRequest) {
       if (d.addLocker && seat.tier !== "LOCKER_ATTACHED") monthlyAmount += 350;
       if (d.addBeverage) monthlyAmount += 250;
 
-      const totalNpr = monthlyAmount * d.months;
       const qrTokenSecret = `CH1-${seat.seatNumber}-${shift.code}-${crypto
         .randomBytes(4)
         .toString("hex")
@@ -95,18 +93,7 @@ export async function POST(req: NextRequest) {
         },
       });
 
-      const invoice = await tx.invoice.create({
-        data: {
-          invoiceNumber: `CH1-ST-${Date.now().toString().slice(-6)}`,
-          userId: user.id,
-          category: "STUDY_ROOM",
-          amountNpr: totalNpr,
-          dueDate: new Date(now.getTime() + 3 * 24 * 60 * 60 * 1000),
-          status: "PENDING",
-        },
-      });
-
-      return { booking, invoice, seatNumber: seat.seatNumber, shiftName: shift.name };
+      return { booking, seatNumber: seat.seatNumber, shiftName: shift.name };
     });
 
     await recordAuditLog({

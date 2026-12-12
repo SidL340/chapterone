@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Services & Facilities | Chapter One Nepal",
   description:
-    "Explore Chapter One's 24/7 Self-Study Sanctuary, Hybrid Live Coaching, Boys Hostel Suites, Lockers, and Mentorship plans.",
+    "Explore Chapter One's 24/7 Self-Study Sanctuary, Online & Offline Tuition, Lockers, and Mentorship plans.",
 };
 
 export default async function ServicesPage({
@@ -33,7 +33,7 @@ export default async function ServicesPage({
 
   const aiConfig = parseAiDesignConfig(settings?.aiDesignConfigJson);
   const waNumber = settings?.admissionsWhatsapp || "9779800000001";
-  const categories = ["ALL", "STUDY_SPACE", "COACHING", "HOSTEL", "MENTORSHIP", "LOCKER"];
+  const categories = ["ALL", "STUDY_SPACE", "COACHING", "MENTORSHIP", "LOCKER"];
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
@@ -48,7 +48,7 @@ export default async function ServicesPage({
             Chapter One Services & Programs
           </h1>
           <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-            Every desk shift, coaching course, and boys hostel suite managed with transparent pricing and multi-photo facility galleries.
+            Study shifts, coaching batches, and exam mentorship programs managed with multi-photo facility previews.
           </p>
         </div>
 

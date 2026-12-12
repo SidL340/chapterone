@@ -39,7 +39,7 @@ export default async function ContactPage() {
           Visit Chapter One or Connect Instantly
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Tour our silent reading halls, inspect boys hostel rooms in person, or connect directly with our admissions counselor via WhatsApp.
+          Tour our silent reading halls and coaching classrooms in Putalisadak, or connect directly with our admissions counselor via WhatsApp.
         </p>
       </div>
 

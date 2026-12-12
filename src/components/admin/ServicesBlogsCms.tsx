@@ -433,7 +433,6 @@ export default function ServicesBlogsCms({
                 >
                   <option value="STUDY_SPACE">Self-Study Space</option>
                   <option value="COACHING">Tuition & Coaching</option>
-                  <option value="HOSTEL">Boys Hostel</option>
                   <option value="MENTORSHIP">Personal Mentorship</option>
                   <option value="LOCKER">Lockers & Add-Ons</option>
                   <option value="OTHER">Other Service</option>

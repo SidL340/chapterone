@@ -335,7 +335,7 @@ export async function generateAiLayoutDirective(params: {
   };
 
   if (p.includes("blog") || p.includes("article")) priorityScores.BLOGS += 35;
-  if (p.includes("hostel") || p.includes("service")) priorityScores.SERVICES += 35;
+  if (p.includes("service") || p.includes("coaching")) priorityScores.SERVICES += 35;
   if (p.includes("study") || p.includes("seat") || p.includes("desk")) priorityScores.STUDY_MATRIX += 35;
   if (p.includes("youtube") || p.includes("video")) priorityScores.YOUTUBE += 45;
   if (p.includes("social") || p.includes("instagram")) priorityScores.SOCIAL_SHOWCASE += 50;

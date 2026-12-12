@@ -49,7 +49,7 @@ export default function AiDesignStudio() {
 
   const [aiConfig, setAiConfig] = useState<AiDesignConfig | null>(null);
   const [promptInput, setPromptInput] = useState(
-    "Prioritize Services and Hostel admissions, keep Academic Parchment editorial contrast, balanced spacing."
+    "Prioritize Study Space and Coaching, keep Academic Parchment editorial contrast, compact spacing."
   );
   const [aiMessage, setAiMessage] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);

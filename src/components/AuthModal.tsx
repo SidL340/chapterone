@@ -182,7 +182,7 @@ export default function AuthModal({
           <p className="text-xs text-slate-400 mt-1">
             {currentUser
               ? `Signed in as ${currentUser.name} (${currentUser.role})`
-              : "Access your study desk, live Zoom coaching, hostel pass, or Admin CMS"}
+              : "Access your reserved study desk, protected lectures, notes, or Admin CMS"}
           </p>
         </div>
 

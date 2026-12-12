@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { MessageCircle, CheckCircle2, Send, ExternalLink, AlertCircle } from "lucide-react";
 
-interface WhatsAppInquiryFormProps {
-  defaultVertical?: "STUDY_SPACE" | "COACHING" | "HOSTEL" | "COMBO" | "GENERAL";
+export interface WhatsAppInquiryFormProps {
+  defaultVertical?: "STUDY_SPACE" | "COACHING" | "COMBO" | "GENERAL";
   serviceId?: string;
   serviceTitle?: string;
   branchId?: string;
@@ -162,8 +162,7 @@ export default function WhatsAppInquiryForm({
             >
               <option value="STUDY_SPACE">Self-Study Room / Desk</option>
               <option value="COACHING">Tuition / Coaching Batch</option>
-              <option value="HOSTEL">Boys Hostel Accommodation</option>
-              <option value="COMBO">Hostel + Study + Coaching Combo</option>
+              <option value="COMBO">Study Desk + Coaching Combo</option>
               <option value="GENERAL">General Inquiry</option>
             </select>
           </div>
@@ -194,13 +193,13 @@ export default function WhatsAppInquiryForm({
 
       <div>
         <label className="block text-slate-300 font-medium mb-1">
-          Preferred Shift / Room / Questions
+          Preferred Shift or Course Questions
         </label>
         <textarea
           rows={compact ? 2 : 3}
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          placeholder="Tell us your preferred shift, room sharing preference, or coaching batch..."
+          placeholder="Tell us your preferred study shift, coaching batch, or questions..."
           className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brass-400"
         />
       </div>

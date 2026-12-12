@@ -110,7 +110,7 @@ export default function SplashOfferOverlay() {
       {/* Admin-Managed Splash Notice & Offer Modal */}
       {modalVisible && modalOffer && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-oxford-950/85 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg rounded-2xl border border-brass-400/40 bg-oxford-900 shadow-2xl overflow-hidden text-slate-100">
+          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-brass-400/40 bg-oxford-900 shadow-2xl text-slate-100">
             <button
               type="button"
               onClick={dismissModal}

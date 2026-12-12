@@ -10,7 +10,7 @@ const inquirySchema = z.object({
   branchId: z.string().optional().nullable(),
   serviceId: z.string().optional().nullable(),
   vertical: z
-    .enum(["STUDY_SPACE", "COACHING", "HOSTEL", "COMBO", "GENERAL"])
+    .enum(["STUDY_SPACE", "COACHING", "COMBO", "GENERAL"])
     .default("GENERAL"),
   targetExam: z.string().max(120).optional().nullable(),
   preferredMode: z.string().max(120).optional().nullable(),
