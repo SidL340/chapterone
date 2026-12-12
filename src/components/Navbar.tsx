@@ -141,17 +141,17 @@ export default function Navbar() {
           {/* User Auth / Quick Action */}
           <div className="hidden md:flex items-center gap-3">
             {currentUser ? (
-              <div className="flex items-center gap-3">
-                <div className="text-right">
-                  <p className="text-xs font-semibold text-slate-200">{currentUser.name}</p>
-                  <p className="text-[10px] font-mono text-emerald-400">
-                    {currentUser.role}
-                  </p>
-                </div>
+              <div className="flex items-center gap-2.5">
+                <Link
+                  href="/portal"
+                  className="px-3 py-1.5 rounded-lg bg-oxford-800 hover:bg-oxford-700 border border-brass-400/30 text-brass-300 text-xs font-semibold"
+                >
+                  My Portal
+                </Link>
                 <button
                   onClick={() => setAuthOpen(true)}
                   className="w-9 h-9 rounded-full bg-gradient-to-tr from-oxford-700 to-oxford-800 border border-brass-400/30 flex items-center justify-center text-xs font-bold text-brass-300 hover:ring-2 hover:ring-brass-400/40 transition-all"
-                  title="Manage Session"
+                  title={`${currentUser.name} (${currentUser.role})`}
                 >
                   {currentUser.name
                     .split(" ")
@@ -205,7 +205,16 @@ export default function Navbar() {
                 </Link>
               );
             })}
-            <div className="pt-3 border-t border-oxford-800">
+            <div className="pt-3 border-t border-oxford-800 space-y-2">
+              {currentUser && (
+                <Link
+                  href="/portal"
+                  onClick={() => setMobileMenuOpen(false)}
+                  className="w-full flex items-center justify-center gap-2 py-2.5 text-xs font-semibold uppercase tracking-wider rounded-lg bg-oxford-800 border border-brass-400/30 text-brass-300"
+                >
+                  Open My Student Portal
+                </Link>
+              )}
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
@@ -214,7 +223,7 @@ export default function Navbar() {
                 className="w-full flex items-center justify-center gap-2 py-3 text-xs font-semibold uppercase tracking-wider rounded-lg bg-brass-500 text-oxford-950"
               >
                 <LogIn className="w-4 h-4" />
-                <span>Student Login / Profile</span>
+                <span>{currentUser ? "Session / Switch Account" : "Student Login"}</span>
               </button>
             </div>
           </div>

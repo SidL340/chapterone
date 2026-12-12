@@ -24,15 +24,36 @@ interface PdfNotesViewerProps {
 
 export default function PdfNotesViewer({
   resource,
-  studentName = "Aman Sharma",
-  studentPhone = "+91 98765 43210",
+  studentName = "Chapter One Scholar",
+  studentPhone = "+977 9841234567",
 }: PdfNotesViewerProps) {
   const [currentPage, setCurrentPage] = useState(1);
   const [zoomLevel, setZoomLevel] = useState(100);
-  const [searchTerm, setSearchTerm] = useState("");
   const [downloadSuccess, setDownloadSuccess] = useState(false);
+  const [downloadError, setDownloadError] = useState<string | null>(null);
 
   const totalPages = resource.pagesCount;
+
+  const handleDownloadPdf = async () => {
+    setDownloadError(null);
+    const res = await fetch(`/api/resources/${encodeURIComponent(resource.id)}/download`);
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      setDownloadError(data.error || "Sign in required to download premium batch notes.");
+      return;
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${resource.title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}.pdf`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    setDownloadSuccess(true);
+    setTimeout(() => setDownloadSuccess(false), 3000);
+  };
 
   return (
     <div className="w-full rounded-2xl bg-oxford-900 border border-oxford-800 shadow-2xl overflow-hidden space-y-0">
@@ -94,10 +115,8 @@ export default function PdfNotesViewer({
 
           {/* Download Action */}
           <button
-            onClick={() => {
-              setDownloadSuccess(true);
-              setTimeout(() => setDownloadSuccess(false), 3000);
-            }}
+            type="button"
+            onClick={handleDownloadPdf}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider transition-all"
           >
             {downloadSuccess ? (
@@ -114,6 +133,12 @@ export default function PdfNotesViewer({
           </button>
         </div>
       </div>
+
+      {downloadError && (
+        <div className="px-4 py-2 bg-rose-950/70 border-b border-rose-800 text-rose-200 text-xs">
+          {downloadError}
+        </div>
+      )}
 
       {/* Simulated Protected Reading Canvas */}
       <div 
@@ -181,7 +206,7 @@ export default function PdfNotesViewer({
           {/* Stamped Watermark Footer */}
           <div className="absolute bottom-3 left-4 right-4 flex items-center justify-between text-[10px] font-mono text-slate-600 border-t border-slate-200/80 pt-1">
             <span>Page {currentPage} of {totalPages}</span>
-            <span>Digitally Fingerprinted Document • IP: 103.21.244.18</span>
+            <span>Digitally Fingerprinted Document • Chapter One Vault</span>
           </div>
         </div>
       </div>

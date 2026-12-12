@@ -50,9 +50,12 @@ Full engineering documentation, database design, AI layout specs, and phased imp
 
 ## 🚀 Getting Started
 
-### 1. Install Dependencies
+### 1. Install Dependencies & Initialize Database (Local SQLite Dev)
 ```bash
+cp .env.example .env
 npm install
+npm run db:push
+npm run db:seed
 ```
 
 ### 2. Run Local Development Server
@@ -61,7 +64,8 @@ npm run dev
 ```
 Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-### 3. Build for Production
+### 3. Build for Production (Hostinger Cloud MySQL / Node.js)
+See [05-HOSTINGER-CLOUD-DEPLOYMENT.md](docs/05-HOSTINGER-CLOUD-DEPLOYMENT.md) for MySQL (`prisma/schema.mysql.prisma`) setup.
 ```bash
 npm run build
 npm start
@@ -69,16 +73,23 @@ npm start
 
 ---
 
-## 🗺️ Key Application Routes
+## 🗺️ Application Routes
 
 | Path | Feature Description |
 | :--- | :--- |
-| `/` | Flagship Homepage with 3-pillar overview, live seat counter, YouTube feed, and exam radar. |
-| `/study-space` | Interactive floor map with shift-based desk selection, locker add-on, and instant booking drawer. |
-| `/coaching` | Zoom Web SDK live container, custom DRM player with bouncing student watermark, and lecture archive. |
-| `/hostel` | Boys hostel bed matrix across 3 floors, AC/Non-AC filters, weekly mess menu, and digital gate pass generator. |
-| `/resources` | Stamped handwritten PDF notes viewer (canvas-rendered, anti-print), YouTube channel feed, and exam tracker. |
-| `/admin` | Super Admin dashboard with occupancy analytics, desk override controls, hostel roster, and automated WhatsApp billing. |
+| `/` | Dynamic AI-ordered Homepage driven by `SiteSettings`, Splash Notice/Offers, Services, Blogs, Social Showcase, and Google Map. |
+| `/services` & `/services/[slug]` | Dynamic service catalog with AI-adapted multi-photo galleries, Lightbox, and direct WhatsApp inquiry. |
+| `/blogs` & `/blogs/[slug]` | Multi-photo editorial blogs, category filtering, Markdown rendering, and SEO metadata. |
+| `/study-space` | Transactional shift-based desk matrix (`MORNING`, `EVENING`, `NIGHT`, `FULL_DAY_24X7`) with conflict locking & NPR invoicing. |
+| `/coaching` | Enrolled Zoom Web SDK signature endpoint, DRM watermarked player, and IndexedDB encrypted offline caching. |
+| `/hostel` | Boys hostel room & bed allocation (`NPR`), weekly mess menu, and gate pass overview. |
+| `/resources` | Server-stamped PDF notes downloads (`%PDF-1.4` watermarked), YouTube channel feed, and Nepal exam timeline (Lok Sewa, CEE, IOE). |
+| `/offers` | Active scholarships, bundles, and notices with WhatsApp claim buttons. |
+| `/contact` & `/inquiry` | Admin-configured Google Maps campus locator and WhatsApp-connected admissions inquiry CRM. |
+| `/about`, `/faq`, `/careers`, `/legal/[slug]` | Faculty directory, ranker testimonials, FAQs, job openings, and institutional policy documents. |
+| `/portal` | Authenticated Student & Parent Portal (QR Turnstile Pass, Active Desk/Hostel/Batch, eSewa/Khalti/Fonepay billing, Support Tickets). |
+| `/admin` | RBAC-protected Super Admin CMS (Services + Multi-Photos, Blogs + Photos, Splash Offers, Social Showcase, Google Maps, AI Design Studio, Inquiries CRM). |
+| `/login` | Multi-mode authentication gateway (Nepal `+977` Phone OTP, Google SSO, Staff Password). |
 
 ---
 
