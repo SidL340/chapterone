@@ -45,15 +45,23 @@ export async function getCurrentUser() {
   return user;
 }
 
-export async function requireStaffUser() {
+export type StaffAuthResult =
+  | { error: string; status: 401 | 403; user: null }
+  | {
+      error: null;
+      status: 200;
+      user: NonNullable<Awaited<ReturnType<typeof getCurrentUser>>>;
+    };
+
+export async function requireStaffUser(): Promise<StaffAuthResult> {
   const user = await getCurrentUser();
   if (!user) {
-    return { error: "Authentication required", status: 401 as const, user: null };
+    return { error: "Authentication required", status: 401, user: null };
   }
   if (!isStaffRole(user.role)) {
-    return { error: "Admin or Staff privileges required", status: 403 as const, user: null };
+    return { error: "Admin or Staff privileges required", status: 403, user: null };
   }
-  return { error: null, status: 200 as const, user };
+  return { error: null, status: 200, user };
 }
 
 export async function createSessionCookie(user: {
