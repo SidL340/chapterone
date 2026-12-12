@@ -1,27 +1,44 @@
 import SeatMatrix from "@/components/SeatMatrix";
-import { 
-  Armchair, 
-  ShieldCheck, 
-  Wifi, 
-  Coffee, 
-  Zap, 
-  VolumeX, 
-  Lock, 
-  Clock 
+import { prisma } from "@/lib/prisma";
+import { ShiftType } from "@/lib/types";
+import {
+  Armchair,
+  Wifi,
+  Coffee,
+  Zap,
+  VolumeX,
+  Lock,
 } from "lucide-react";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Self-Study Space & Shifts | Chapter One",
   description:
-    "Interactive desk booking for Chapter One reading room. Reserve morning, evening, night or 24/7 dedicated desks.",
+    "Explore Chapter One reading room shifts, sanctuary facilities, dedicated power & Wi-Fi plans, and admissions info in Kathmandu.",
 };
 
-export default function StudySpacePage() {
+export default async function StudySpacePage() {
+  const [shifts, studyServices, settings] = await Promise.all([
+    prisma.studyShift.findMany({ orderBy: { startHour: "asc" } }),
+    prisma.service.findMany({
+      where: {
+        isPublished: true,
+        category: { in: ["STUDY_SPACE", "LOCKER"] },
+      },
+      include: { photos: { orderBy: { sortOrder: "asc" } } },
+      orderBy: [{ displayOrder: "asc" }, { createdAt: "desc" }],
+    }),
+    prisma.siteSettings.findUnique({ where: { id: "default" } }),
+  ]);
+
+  const waNumber = settings?.admissionsWhatsapp || "9779800000001";
+
   const amenities = [
     {
       icon: VolumeX,
       title: "Soundproof Acoustic Isolation",
-      desc: "Specially calibrated sound-dampening acoustic wall panels and carpeted floors ensure 0 dB distraction.",
+      desc: "Specially calibrated sound-dampening acoustic wall panels and carpeted floors ensure zero distraction.",
     },
     {
       icon: Armchair,
@@ -36,7 +53,7 @@ export default function StudySpacePage() {
     {
       icon: Wifi,
       title: "Dual-ISP Gigabit Fiber Wi-Fi",
-      desc: "Unthrottled high-speed connection with failover backup to ensure uninterrupted test-taking.",
+      desc: "Unthrottled high-speed connection with failover backup to ensure uninterrupted online classes and tests.",
     },
     {
       icon: Lock,
@@ -46,34 +63,66 @@ export default function StudySpacePage() {
     {
       icon: Coffee,
       title: "Refreshment Pantry Lounge",
-      desc: "Complimentary green tea, roasted coffee, hot water, and microwave facilities available 24/7.",
+      desc: "Green tea, roasted coffee, hot water, and microwave facilities available 24/7.",
     },
   ];
 
+  const mappedServices = studyServices.map((svc) => {
+    let features: string[] = [];
+    try {
+      features = JSON.parse(svc.featuresJson || "[]");
+    } catch {}
+    const cover = svc.photos.find((p) => p.isCover) || svc.photos[0] || null;
+    return {
+      id: svc.id,
+      slug: svc.slug,
+      title: svc.title,
+      category: svc.category,
+      priceLabel: svc.priceLabel,
+      billingCycle: svc.billingCycle,
+      shortSummary: svc.shortSummary,
+      coverUrl: cover?.url || null,
+      photoCount: svc.photos.length,
+      whatsappTemplate: svc.whatsappTemplate,
+      features,
+    };
+  });
+
+  const mappedShifts = shifts.map((s) => ({
+    id: s.id,
+    code: s.code as ShiftType,
+    name: s.name,
+    timeRange: s.timeRange,
+    monthlyPrice: s.monthlyPrice,
+    badgeText: s.badgeText,
+    description: s.description,
+  }));
+
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-16">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
       {/* Page Header */}
       <div className="space-y-4 max-w-3xl">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oxford-900 border border-brass-400/30 text-xs font-mono text-brass-300">
           <Armchair className="w-3.5 h-3.5" />
-          <span>Sanctuary Floor 1 & 2 • 48 Dedicated Desks</span>
+          <span>Sanctuary Floor 1 & 2 • Putalisadak, Kathmandu</span>
         </div>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-slate-100">
-          Silent Reading Sanctuary & Desk Matrix
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-slate-100">
+          Silent Reading Sanctuary & Study Plans
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Choose between Morning, Evening, Night, or 24/7 Full-Day permanent reserved seating.
-          Your desk comes with automated RFID biometric turnstile access.
+          Explore Morning, Evening, Night, and 24/7 Full-Day reading hall plans. No online booking required — inquire on WhatsApp and Chapter One assigns your personal study desk at campus.
         </p>
       </div>
 
-      {/* Interactive Seat Matrix Component */}
-      <section className="space-y-6">
-        <SeatMatrix />
-      </section>
+      {/* Shift Showcase & Study Space Services */}
+      <SeatMatrix
+        whatsappNumber={waNumber}
+        studyServices={mappedServices}
+        initialShifts={mappedShifts}
+      />
 
       {/* Sanctuary Amenities Grid */}
-      <section className="pt-12 border-t border-oxford-800 space-y-8">
+      <section className="pt-10 border-t border-oxford-800 space-y-8">
         <div>
           <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-400">
             Uncompromising Standards

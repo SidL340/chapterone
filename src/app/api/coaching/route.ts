@@ -68,10 +68,10 @@ const enrollSchema = z.object({
 
 export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
-  if (!user) {
+  if (!user || !isStaffRole(user.role)) {
     return NextResponse.json(
-      { error: "Please sign in first to join this coaching batch." },
-      { status: 401 }
+      { error: "Online self-booking is disabled. Please inquire on WhatsApp for batch admission." },
+      { status: 403 }
     );
   }
 

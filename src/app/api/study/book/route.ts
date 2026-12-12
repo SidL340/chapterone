@@ -16,8 +16,14 @@ export async function POST(req: NextRequest) {
   const user = await getCurrentUser();
   if (!user) {
     return NextResponse.json(
-      { error: "Please sign in first to reserve your desk." },
-      { status: 401 }
+      { error: "Online desk reserving is disabled. Seats are assigned by Chapter One campus desk." },
+      { status: 403 }
+    );
+  }
+  if (!["SUPER_ADMIN", "STAFF_ADMIN"].includes(user.role)) {
+    return NextResponse.json(
+      { error: "Online desk reserving is disabled. Students view their assigned desk in Portal." },
+      { status: 403 }
     );
   }
 

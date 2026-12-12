@@ -232,13 +232,13 @@ export default function HomeOneFrameHub({
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl bg-oxford-950/70 border border-brass-400/20">
               <p className="text-xs text-slate-300">
-                Choose your exact desk on our 48-seat interactive reading room map.
+                Browse Reading Sanctuary photos, facilities & shift rates — desks assigned at campus after WhatsApp inquiry.
               </p>
               <Link
                 href="/study-space"
-                className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brass-500 text-oxford-950 font-bold text-xs uppercase tracking-wider text-center"
+                className="w-full sm:w-auto px-5 py-2.5 rounded-lg bg-brass-500 text-oxford-950 font-bold text-xs uppercase tracking-wider text-center shrink-0"
               >
-                Open Interactive Seat Map →
+                Explore Study Space →
               </Link>
             </div>
           </div>

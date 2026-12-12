@@ -110,7 +110,7 @@ async function main() {
       }),
       seoTitle: "Chapter One Nepal | Self-Study Space, Coaching & Notes",
       seoDescription:
-        "Reserve silent study desks in Kathmandu, access protected coaching videos, and download free Lok Sewa, CEE & IOE notes.",
+        "Quiet self-study reading desks, online & offline coaching videos, and free Lok Sewa, CEE & IOE notes in Kathmandu.",
     },
   });
 
@@ -152,10 +152,10 @@ async function main() {
         badgeText: "STUDY OFFER",
         bannerImageUrl:
           "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=900&auto=format&fit=crop&q=80",
-        ctaLabel: "Reserve via WhatsApp",
+        ctaLabel: "Inquire via WhatsApp",
         ctaUrl: "/study-space",
         whatsappPrefillText:
-          "Namaste Chapter One! Please reserve a discounted reading desk shift for me.",
+          "Namaste Chapter One! I want details about the Morning & Night Shift Reading Desk offer.",
         type: "OFFER_CARD",
         targetPages: JSON.stringify(["/offers"]),
         expiresAt: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000),
@@ -769,7 +769,7 @@ async function main() {
         studentName: "Prashant Paudel",
         examAndRank: "IOE Pulchowk Rank 24",
         quote:
-          "Booking a 24x7 desk at Chapter One Putalisadak transformed my consistency. Zero noise and zero power interruptions.",
+          "Joining a 24x7 desk at Chapter One Putalisadak transformed my consistency. Zero noise and zero power interruptions.",
         vertical: "STUDY_SPACE",
         rating: 5,
         sortOrder: 1,
@@ -825,7 +825,7 @@ async function main() {
       {
         question: "How does seat assignment work in the Chapter One Self-Study Sanctuary?",
         answer:
-          "Pick your preferred shift (Morning, Afternoon, Night, or 24/7 Dedicated) and select any available green desk on the interactive map.",
+          "Browse our study shift plans online and inquire on WhatsApp or visit our Putalisadak desk — Chapter One assigns your dedicated study seat directly.",
         category: "STUDY_ROOM",
         sortOrder: 1,
       },

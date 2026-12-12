@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export const metadata = {
   title: "Admissions & WhatsApp Inquiry | Chapter One Nepal",
   description:
-    "Submit your inquiry for Study Room desk reservation or Coaching classes and connect instantly on WhatsApp.",
+    "Submit your inquiry for Study Room plans or Coaching classes and connect instantly on WhatsApp.",
 };
 
 export default async function InquiryPage() {

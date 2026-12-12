@@ -21,8 +21,6 @@ export default async function HomePage() {
     settings,
     services,
     shifts,
-    seatsCount,
-    activeBookingsCount,
     blogs,
     videos,
     exams,
@@ -39,8 +37,6 @@ export default async function HomePage() {
       take: 3,
     }),
     prisma.studyShift.findMany({ orderBy: { startHour: "asc" } }),
-    prisma.studySeat.count({ where: { status: "ACTIVE" } }),
-    prisma.seatBooking.count({ where: { status: "ACTIVE" } }),
     prisma.blogPost.findMany({
       where: { status: "PUBLISHED" },
       include: { photos: { orderBy: { sortOrder: "asc" } } },
@@ -70,7 +66,6 @@ export default async function HomePage() {
 
   const aiConfig = parseAiDesignConfig(settings?.aiDesignConfigJson);
   const waNumber = settings?.admissionsWhatsapp || "9779800000001";
-  const openMorningSeats = Math.max(0, seatsCount - activeBookingsCount);
 
   const firstKey = aiConfig.sectionOrder.find((k) =>
     ["SERVICES", "STUDY_MATRIX", "BLOGS", "YOUTUBE", "SOCIAL_SHOWCASE"].includes(k)
@@ -117,7 +112,7 @@ export default async function HomePage() {
                   className="px-5 py-3 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg"
                 >
                   <Armchair className="w-4 h-4" />
-                  <span>Book Study Desk</span>
+                  <span>Study Space & Plans</span>
                   <ArrowRight className="w-4 h-4" />
                 </Link>
 
@@ -139,7 +134,7 @@ export default async function HomePage() {
                 </span>
                 <span className="text-[11px] font-mono text-emerald-400 flex items-center gap-1.5">
                   <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-                  {openMorningSeats} Desks Free
+                  24/7 Study Hall Open
                 </span>
               </div>
 

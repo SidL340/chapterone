@@ -135,10 +135,10 @@ export default function StudentPortalPage() {
 
         <div className="flex flex-wrap gap-2">
           <Link
-            href="/study-space"
-            className="px-3.5 py-2 rounded-lg bg-oxford-900 border border-oxford-700 text-xs font-semibold text-slate-200"
+            href="/inquiry"
+            className="px-3.5 py-2 rounded-lg bg-oxford-900 border border-oxford-700 text-xs font-semibold text-slate-200 hover:border-brass-400"
           >
-            + Book Study Desk
+            WhatsApp Inquiry
           </Link>
           <Link
             href="/coaching"
@@ -173,20 +173,33 @@ export default function StudentPortalPage() {
         </div>
 
         <div className="p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-2.5">
-          <Armchair className="w-5 h-5 text-brass-400" />
+          <div className="flex items-center justify-between gap-2">
+            <Armchair className="w-5 h-5 text-brass-400" />
+            <span className="text-[10px] font-mono uppercase text-slate-400">
+              View-Only Assignment
+            </span>
+          </div>
           <h2 className="font-serif text-lg font-bold text-slate-100">Study Desk</h2>
           {activeSeat ? (
             <div className="text-xs space-y-1 text-slate-300">
               <p className="font-mono font-bold text-emerald-400 text-base">
-                Desk #{activeSeat.seat.seatNumber}
+                Assigned Desk #{activeSeat.seat.seatNumber}
               </p>
               <p>{activeSeat.shift.name}</p>
               <p className="text-[11px] text-slate-400">{activeSeat.shift.timeRange}</p>
+              <p className="text-[10px] font-mono text-slate-500 pt-1">
+                Allotted by Chapter One desk
+              </p>
             </div>
           ) : (
-            <Link href="/study-space" className="text-xs text-brass-400 hover:underline block">
-              No active desk — Pick on floor map →
-            </Link>
+            <div className="text-xs space-y-2 text-slate-400">
+              <p>
+                No seat assigned yet. Chapter One assigns desks directly after campus inquiry.
+              </p>
+              <Link href="/inquiry" className="text-brass-400 hover:underline inline-block font-semibold">
+                Inquire via WhatsApp →
+              </Link>
+            </div>
           )}
         </div>
 

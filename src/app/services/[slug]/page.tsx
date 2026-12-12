@@ -102,7 +102,7 @@ export default async function ServiceDetailPage({
 
           <div className="space-y-2">
             <h3 className="font-serif text-lg font-bold text-slate-100">
-              Inquire & Book via WhatsApp
+              Inquire via WhatsApp
             </h3>
             <p className="text-xs text-slate-400">
               Submit your number below to log your request and launch an instant WhatsApp chat with our admissions team.

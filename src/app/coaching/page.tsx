@@ -8,7 +8,6 @@ import {
   Lock,
   ShieldCheck,
   Sparkles,
-  CheckCircle2,
   MessageCircle,
   BookOpen,
 } from "lucide-react";
@@ -45,7 +44,6 @@ export default function CoachingPage() {
   const [recordings, setRecordings] = useState<ApiRecording[]>([]);
   const [activeLecture, setActiveLecture] = useState<RecordedLecture | null>(null);
   const [viewer, setViewer] = useState<{ name: string; phone?: string | null } | null>(null);
-  const [enrollNotice, setEnrollNotice] = useState<string | null>(null);
 
   const loadCoaching = useCallback(async () => {
     const res = await fetch("/api/coaching");
@@ -76,22 +74,6 @@ export default function CoachingPage() {
     loadCoaching();
   }, [loadCoaching]);
 
-  const handleEnroll = async (batch: ApiBatch) => {
-    setEnrollNotice(null);
-    const res = await fetch("/api/coaching", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ batchId: batch.id }),
-    });
-    const data = await res.json();
-    if (!res.ok) {
-      setEnrollNotice(data.error || "Please sign in first to join this batch.");
-      return;
-    }
-    setEnrollNotice(`Joined ${batch.title}! Full recorded vault & notes unlocked.`);
-    await loadCoaching();
-  };
-
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
       <div className="space-y-3 max-w-3xl">
@@ -106,18 +88,6 @@ export default function CoachingPage() {
           Attend physical tuition classes at our campus or watch protected video classes inside the portal with dynamic watermarks and in-app offline watch-later cache.
         </p>
       </div>
-
-      {enrollNotice && (
-        <div className="p-3.5 rounded-xl bg-emerald-950/60 border border-emerald-700/60 text-emerald-300 text-xs flex items-center justify-between gap-3">
-          <span className="flex items-center gap-2">
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
-            {enrollNotice}
-          </span>
-          <Link href="/portal" className="font-bold underline shrink-0">
-            My Portal →
-          </Link>
-        </div>
-      )}
 
       {activeLecture && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
@@ -262,20 +232,11 @@ export default function CoachingPage() {
                       )}
                       target="_blank"
                       rel="noreferrer"
-                      className="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1"
+                      className="px-3.5 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold inline-flex items-center gap-1.5"
                     >
                       <MessageCircle className="w-3.5 h-3.5" />
-                      <span>Inquire</span>
+                      <span>Inquire on WhatsApp</span>
                     </a>
-                    {!batch.isEnrolled && (
-                      <button
-                        type="button"
-                        onClick={() => handleEnroll(batch)}
-                        className="px-3 py-1.5 rounded-lg bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase"
-                      >
-                        Join Preview
-                      </button>
-                    )}
                   </div>
                 </div>
               </div>

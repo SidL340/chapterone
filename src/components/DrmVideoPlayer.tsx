@@ -250,7 +250,11 @@ export default function DrmVideoPlayer({
         )}
 
         {/* Controls Overlay */}
-        <div className="absolute inset-0 z-30 flex flex-col justify-between p-3 sm:p-4 bg-gradient-to-t from-black/80 via-transparent to-black/40 opacity-100 sm:opacity-0 hover:opacity-100 transition-opacity">
+        <div
+          className={`absolute inset-0 z-30 flex flex-col justify-between p-3 sm:p-4 bg-gradient-to-t from-black/80 via-transparent to-black/40 transition-opacity ${
+            isPlaying ? "opacity-100 sm:opacity-0 hover:opacity-100" : "opacity-100"
+          }`}
+        >
           <div className="flex items-center justify-between text-xs text-white/90 gap-2">
             <div className="flex items-center gap-2 min-w-0">
               <span className="px-2 py-0.5 rounded bg-oxford-900/90 border border-brass-400/30 text-brass-300 font-mono text-[10px] shrink-0">

@@ -59,7 +59,7 @@ export default function Footer() {
               </li>
               <li>
                 <Link href="/study-space" className="hover:text-brass-300">
-                  Study Seat Map & Shifts
+                  Study Space & Plans
                 </Link>
               </li>
               <li>

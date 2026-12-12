@@ -182,7 +182,7 @@ export default function AuthModal({
           <p className="text-xs text-slate-400 mt-1">
             {currentUser
               ? `Signed in as ${currentUser.name} (${currentUser.role})`
-              : "Access your reserved study desk, protected lectures, notes, or Admin CMS"}
+              : "View your assigned study desk, protected lectures, notes, or Admin CMS"}
           </p>
         </div>
 
@@ -377,7 +377,7 @@ export default function AuthModal({
         {authMethod === "GOOGLE" && (
           <div className="space-y-4 text-center">
             <p className="text-xs text-slate-300 leading-relaxed">
-              Sign in with your Google account for instant access to your reserved seat, coaching lectures, and notes.
+              Sign in with your Google account for instant access to your assigned desk, coaching lectures, and notes.
             </p>
             <button
               onClick={handleGoogleSignIn}
