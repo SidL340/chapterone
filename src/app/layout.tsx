@@ -5,16 +5,15 @@ import Footer from "@/components/Footer";
 import SplashOfferOverlay from "@/components/SplashOfferOverlay";
 
 export const metadata: Metadata = {
-  title: "Chapter One Nepal | 24/7 Self-Study Sanctuary, Coaching & Boys Hostel",
+  title: "Chapter One Nepal | 24/7 Self-Study Sanctuary, Coaching & Notes",
   description:
-    "Nepal's unified academic hub featuring silent 24/7 shift-based study desks, DRM-protected Zoom live coaching, managed boys hostel suites, and free YouTube notes.",
+    "Nepal's unified academic hub featuring silent 24/7 shift-based study desks, online & offline coaching with protected video playback, and free YouTube notes.",
   keywords: [
     "study room kathmandu",
     "reading room nepal",
     "chapter one",
     "lok sewa coaching",
     "cee ioe coaching",
-    "boys hostel kathmandu",
     "desk booking",
   ],
 };

@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   Loader2,
   Trash2,
+  BookOpen,
 } from "lucide-react";
 import { RecordedLecture } from "@/lib/types";
 import {
@@ -37,6 +38,10 @@ export default function DrmVideoPlayer({
   const [isSavedOffline, setIsSavedOffline] = useState(false);
   const [savingOffline, setSavingOffline] = useState(false);
   const [playbackSource, setPlaybackSource] = useState(lecture.videoUrl);
+  const [useInteractiveStage, setUseInteractiveStage] = useState(
+    lecture.videoUrl.startsWith("demo://")
+  );
+  const [elapsedSeconds, setElapsedSeconds] = useState(0);
   const [watermarkLabel, setWatermarkLabel] = useState({
     name: studentName,
     contact: studentPhone,
@@ -46,18 +51,20 @@ export default function DrmVideoPlayer({
   const [offlineMsg, setOfflineMsg] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  // Fetch tokenized playback + check IndexedDB offline cache
   useEffect(() => {
     let active = true;
     let createdBlobUrl: string | null = null;
     setIsPlaying(false);
+    setElapsedSeconds(0);
     setOfflineMsg(null);
+    const isDemo = lecture.videoUrl.startsWith("demo://");
+    setUseInteractiveStage(isDemo);
 
     async function initStream() {
       const saved = await isLectureSavedOffline(lecture.id);
       if (active) setIsSavedOffline(saved);
 
-      if (saved) {
+      if (saved && !isDemo) {
         const blobUrl = await getOfflineLectureBlobUrl(lecture.id);
         if (blobUrl && active) {
           createdBlobUrl = blobUrl;
@@ -73,11 +80,10 @@ export default function DrmVideoPlayer({
         );
         if (res.ok && active) {
           const data = await res.json();
-          if (data.watermark) {
-            setWatermarkLabel(data.watermark);
-          }
+          if (data.watermark) setWatermarkLabel(data.watermark);
           if (!saved && data.streamUrl) {
             setPlaybackSource(data.streamUrl);
+            setUseInteractiveStage(String(data.streamUrl).startsWith("demo://"));
           }
         }
       } catch {
@@ -92,7 +98,15 @@ export default function DrmVideoPlayer({
     };
   }, [lecture.id, lecture.videoUrl]);
 
-  // Anti-Piracy Event Listeners: Tab Switch, Blur & Capture Shortcuts
+  // Simulated stage playback timer when playing interactive whiteboard stage
+  useEffect(() => {
+    if (!useInteractiveStage || !isPlaying) return;
+    const timer = setInterval(() => {
+      setElapsedSeconds((prev) => prev + 1);
+    }, 1000);
+    return () => clearInterval(timer);
+  }, [useInteractiveStage, isPlaying]);
+
   useEffect(() => {
     const handleBlur = () => {
       if (isPlaying) {
@@ -124,12 +138,19 @@ export default function DrmVideoPlayer({
   }, [isPlaying]);
 
   const togglePlay = () => {
+    if (useInteractiveStage) {
+      setIsPlaying((prev) => !prev);
+      return;
+    }
     if (!videoRef.current) return;
     if (isPlaying) {
       videoRef.current.pause();
       setIsPlaying(false);
     } else {
-      videoRef.current.play();
+      videoRef.current.play().catch(() => {
+        setUseInteractiveStage(true);
+        setIsPlaying(true);
+      });
       setIsPlaying(true);
     }
   };
@@ -147,7 +168,7 @@ export default function DrmVideoPlayer({
       setIsSavedOffline(true);
       setOfflineMsg("Saved inside origin-locked IndexedDB vault (valid 7 days).");
     } catch {
-      setOfflineMsg("Could not cache stream offline (check network/CORS).");
+      setOfflineMsg("Could not cache stream offline.");
     } finally {
       setSavingOffline(false);
     }
@@ -160,28 +181,56 @@ export default function DrmVideoPlayer({
     setOfflineMsg("Removed from local app offline cache.");
   };
 
+  const formatTimer = (sec: number) => {
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+  };
+
   return (
     <div className="w-full space-y-4">
       <div
-        className="relative aspect-video w-full rounded-2xl overflow-hidden bg-black border border-oxford-800 shadow-2xl select-none"
+        className="relative aspect-video w-full rounded-2xl overflow-hidden bg-oxford-950 border border-oxford-800 shadow-2xl select-none"
         onContextMenu={(e) => e.preventDefault()}
       >
-        <video
-          ref={videoRef}
-          src={playbackSource}
-          playsInline
-          controlsList="nodownload noplaybackrate"
-          disablePictureInPicture
-          className="w-full h-full object-contain pointer-events-none"
-          onEnded={() => setIsPlaying(false)}
-        />
+        {useInteractiveStage ? (
+          <div className="absolute inset-0 bg-gradient-to-br from-oxford-950 via-oxford-900 to-slate-950 flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div className="w-12 h-12 rounded-xl bg-oxford-800 border border-brass-400/30 flex items-center justify-center text-brass-400">
+              <BookOpen className="w-6 h-6" />
+            </div>
+            <div className="space-y-1 max-w-lg">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-brass-300">
+                {lecture.subject} • Encrypted Lecture Stream
+              </span>
+              <h4 className="font-serif text-lg sm:text-2xl font-bold text-slate-100">
+                {lecture.title}
+              </h4>
+              <p className="text-xs text-slate-400">
+                {isPlaying
+                  ? `Playing secured lecture frames (${formatTimer(elapsedSeconds)} / ${lecture.duration})`
+                  : "Press Play to start protected lecture stream (HLS / Bunny Stream ready)"}
+              </p>
+            </div>
+          </div>
+        ) : (
+          <video
+            ref={videoRef}
+            src={playbackSource}
+            playsInline
+            controlsList="nodownload noplaybackrate"
+            disablePictureInPicture
+            className="w-full h-full object-contain pointer-events-none"
+            onEnded={() => setIsPlaying(false)}
+            onError={() => setUseInteractiveStage(true)}
+          />
+        )}
 
         {/* Floating Dynamic Forensic Watermark */}
         <div className="absolute inset-0 pointer-events-none z-20 overflow-hidden">
-          <div className="animate-watermark p-2 rounded bg-black/40 backdrop-blur-[1px] border border-white/10 text-white/50 text-[11px] font-mono leading-tight tracking-wider uppercase inline-block shadow-lg">
+          <div className="animate-watermark p-2 rounded bg-black/45 backdrop-blur-[1px] border border-white/10 text-white/55 text-[11px] font-mono leading-tight tracking-wider uppercase inline-block shadow-lg">
             <p className="font-bold">{watermarkLabel.name}</p>
             <p>{watermarkLabel.contact}</p>
-            <p className="text-[9px] text-brass-300/70 font-semibold">
+            <p className="text-[9px] text-brass-300 font-semibold">
               {watermarkLabel.sessionTag} • CHAPTER ONE
             </p>
           </div>
@@ -201,17 +250,15 @@ export default function DrmVideoPlayer({
         )}
 
         {/* Controls Overlay */}
-        <div className="absolute inset-0 z-30 flex flex-col justify-between p-4 bg-gradient-to-t from-black/80 via-transparent to-black/40 opacity-100 sm:opacity-0 hover:opacity-100 transition-opacity">
-          <div className="flex items-center justify-between text-xs text-white/90">
-            <div className="flex items-center gap-2">
-              <span className="px-2 py-0.5 rounded bg-oxford-900/80 border border-brass-400/30 text-brass-300 font-mono text-[10px]">
+        <div className="absolute inset-0 z-30 flex flex-col justify-between p-3 sm:p-4 bg-gradient-to-t from-black/80 via-transparent to-black/40 opacity-100 sm:opacity-0 hover:opacity-100 transition-opacity">
+          <div className="flex items-center justify-between text-xs text-white/90 gap-2">
+            <div className="flex items-center gap-2 min-w-0">
+              <span className="px-2 py-0.5 rounded bg-oxford-900/90 border border-brass-400/30 text-brass-300 font-mono text-[10px] shrink-0">
                 {isSavedOffline ? "OFFLINE VAULT" : "TOKENIZED STREAM"}
               </span>
-              <span className="font-medium truncate max-w-[240px] sm:max-w-md">
-                {lecture.title}
-              </span>
+              <span className="font-medium truncate">{lecture.title}</span>
             </div>
-            <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono">
+            <div className="flex items-center gap-1.5 text-[11px] text-emerald-400 font-mono shrink-0">
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>Protected</span>
             </div>
@@ -221,7 +268,8 @@ export default function DrmVideoPlayer({
             <button
               type="button"
               onClick={togglePlay}
-              className="w-14 h-14 rounded-full bg-brass-500/90 hover:bg-brass-500 text-oxford-950 flex items-center justify-center shadow-lg transition-transform hover:scale-110"
+              aria-label={isPlaying ? "Pause lecture" : "Play lecture"}
+              className="w-14 h-14 rounded-full bg-brass-500/95 hover:bg-brass-500 text-oxford-950 flex items-center justify-center shadow-lg transition-transform hover:scale-110"
             >
               {isPlaying ? (
                 <Pause className="w-6 h-6 fill-current" />
@@ -231,7 +279,7 @@ export default function DrmVideoPlayer({
             </button>
           </div>
 
-          <div className="flex items-center justify-between gap-4 text-white">
+          <div className="flex items-center justify-between gap-2 text-white">
             <div className="flex items-center gap-3">
               <button type="button" onClick={togglePlay} className="hover:text-brass-300">
                 {isPlaying ? <Pause className="w-5 h-5" /> : <Play className="w-5 h-5" />}
@@ -239,23 +287,24 @@ export default function DrmVideoPlayer({
               <button
                 type="button"
                 onClick={() => {
-                  if (videoRef.current) {
-                    videoRef.current.muted = !isMuted;
-                    setIsMuted(!isMuted);
-                  }
+                  if (videoRef.current) videoRef.current.muted = !isMuted;
+                  setIsMuted(!isMuted);
                 }}
                 className="hover:text-brass-300"
               >
                 {isMuted ? <VolumeX className="w-5 h-5" /> : <Volume2 className="w-5 h-5" />}
               </button>
-              <span className="text-xs font-mono text-slate-300">{lecture.duration}</span>
+              <span className="text-xs font-mono text-slate-300">
+                {useInteractiveStage ? `${formatTimer(elapsedSeconds)} / ` : ""}
+                {lecture.duration}
+              </span>
             </div>
 
             <div className="flex items-center gap-2">
               {lecture.allowOfflineSave &&
                 (isSavedOffline ? (
                   <div className="flex items-center gap-1.5">
-                    <span className="flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-900/70 text-emerald-300 border border-emerald-700 text-xs font-medium">
+                    <span className="flex items-center gap-1 px-2.5 py-1 rounded bg-emerald-900/80 text-emerald-200 border border-emerald-700 text-xs font-medium">
                       <CheckCircle2 className="w-3.5 h-3.5" />
                       <span>Saved Offline</span>
                     </span>

@@ -21,9 +21,11 @@ const config: Config = {
           50: "#FAF7F2",
           100: "#F3EDE2",
           200: "#E6D8BF",
+          300: "#DEC091",
           400: "#C89F65",
           500: "#B8863B",
           600: "#9E6E27",
+          700: "#7E561C",
         },
         parchment: {
           50: "#FCFCF9",

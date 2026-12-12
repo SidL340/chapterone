@@ -62,12 +62,24 @@ export async function saveLectureOffline(params: {
   ttlDays?: number;
 }): Promise<boolean> {
   if (typeof window === "undefined" || !("indexedDB" in window)) return false;
-  const response = await fetch(params.videoUrl);
-  if (!response.ok) throw new Error("Unable to cache stream chunks.");
-
-  const rawBuffer = await response.arrayBuffer();
+  let rawBuffer: ArrayBuffer;
+  let mimeType = "video/mp4";
+  if (params.videoUrl.startsWith("demo://")) {
+    const payload = JSON.stringify({
+      id: params.id,
+      title: params.title,
+      demoKey: params.videoUrl,
+      cachedAt: new Date().toISOString(),
+    });
+    rawBuffer = new TextEncoder().encode(payload).buffer;
+    mimeType = "application/vnd.chapterone.lecture";
+  } else {
+    const response = await fetch(params.videoUrl);
+    if (!response.ok) throw new Error("Unable to cache stream chunks.");
+    rawBuffer = await response.arrayBuffer();
+    mimeType = response.headers.get("content-type") || "video/mp4";
+  }
   const scrambledBytes = xorScramble(new Uint8Array(rawBuffer));
-  const mimeType = response.headers.get("content-type") || "video/mp4";
   const now = Date.now();
   const expiresAt = now + (params.ttlDays ?? 7) * 24 * 60 * 60 * 1000;
 

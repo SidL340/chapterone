@@ -226,9 +226,9 @@ export default function CoachingPage() {
           {batches.map((batch) => (
             <div
               key={batch.id}
-              className="rounded-2xl bg-oxford-900/80 border border-oxford-800 overflow-hidden shadow-lg flex flex-col sm:flex-row"
+              className="rounded-2xl bg-oxford-900/80 border border-oxford-800 overflow-hidden shadow-lg flex flex-col xl:flex-row"
             >
-              <div className="relative sm:w-48 aspect-video sm:aspect-auto shrink-0">
+              <div className="relative xl:w-48 aspect-video xl:aspect-auto shrink-0">
                 <img
                   src={batch.thumbnail}
                   alt={batch.title}

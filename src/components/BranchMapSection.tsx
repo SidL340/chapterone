@@ -47,8 +47,8 @@ export default function BranchMapSection({ branches }: { branches: BranchData[] 
         </div>
       )}
 
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
-        <div className="lg:col-span-5 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 flex flex-col justify-between">
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div className="lg:col-span-5 relative z-10 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <span className="text-[10px] font-mono uppercase tracking-widest text-brass-400 font-bold">
               Campus Location • {active.city}
@@ -81,7 +81,7 @@ export default function BranchMapSection({ branches }: { branches: BranchData[] 
               )}
               target="_blank"
               rel="noreferrer"
-              className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+              className="flex-1 min-w-[140px] py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
             >
               <MessageCircle className="w-4 h-4" />
               <span>WhatsApp Campus</span>
@@ -101,12 +101,12 @@ export default function BranchMapSection({ branches }: { branches: BranchData[] 
           </div>
         </div>
 
-        <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-oxford-800 bg-oxford-900 min-h-[300px]">
+        <div className="lg:col-span-7 relative z-0 rounded-2xl overflow-hidden border border-oxford-800 bg-oxford-900 h-[260px] sm:h-[320px] lg:h-[340px]">
           {active.googleMapsEmbedUrl ? (
             <iframe
               title={`Google Map - ${active.name}`}
               src={active.googleMapsEmbedUrl}
-              className="w-full h-full min-h-[300px] border-0"
+              className="w-full h-full border-0 block"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />

@@ -61,7 +61,7 @@ async function main() {
       whatsappNumber: "9779800000001",
       email: "admissions@chapterone.edu.np",
       googleMapsEmbedUrl:
-        "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3532.456224739393!2d85.320495!3d27.703198!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x39eb19a64b5f13e1%3A0x28b2d0eacda46b98!2sPutalisadak%2C%20Kathmandu%2044600!5e0!3m2!1sen!2snp!4v1700000000000!5m2!1sen!2snp",
+        "https://maps.google.com/maps?q=Putalisadak,Kathmandu,Nepal&t=&z=15&ie=UTF8&iwloc=&output=embed",
       googleMapsPlaceUrl: "https://maps.google.com/?q=Putalisadak+Kathmandu+Nepal",
       openingHours: "Open 24/7 (Study Sanctuary) • Desk 6:00 AM – 8:00 PM",
       isPrimary: true,
@@ -475,7 +475,7 @@ async function main() {
         title: "2082 IOE & CEE Top 50 Scholars Felicitation",
         postUrl: "https://facebook.com",
         thumbnailUrl:
-          "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=700&auto=format&fit=crop&q=80",
+          "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&auto=format&fit=crop&q=80",
         caption: "Celebrating student toppers at Putalisadak Campus.",
         publishedLabel: "Album • 2.4K likes",
         sortOrder: 3,
@@ -613,8 +613,7 @@ async function main() {
         subject: "Nepali Polity & Law",
         durationLabel: "1 hr 24 mins",
         recordedDate: "28 Mangsir 2083",
-        streamUrl:
-          "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4",
+        streamUrl: "demo://constitutional-part-3",
         allowOfflineSave: true,
         hasNotesAttached: true,
         notesTitle: "Constitution_Part3_Handwritten_Notes.pdf",
@@ -625,8 +624,7 @@ async function main() {
         subject: "IQ & Reasoning",
         durationLabel: "1 hr 10 mins",
         recordedDate: "25 Mangsir 2083",
-        streamUrl:
-          "https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/ElephantsDream.mp4",
+        streamUrl: "demo://iq-aptitude",
         allowOfflineSave: true,
         hasNotesAttached: true,
         notesTitle: "IQ_Rapid_Tricks_Workbook.pdf",

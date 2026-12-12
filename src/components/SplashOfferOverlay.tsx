@@ -91,7 +91,7 @@ export default function SplashOfferOverlay() {
       {ticker && !pathname.startsWith("/admin") && (
         <div className="bg-brass-500 text-oxford-950 px-4 py-1.5 text-xs font-medium">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
-            <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-oxford-950 text-brass-300 font-mono text-[10px] font-bold uppercase">
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
               <Megaphone className="w-3 h-3" />
               {ticker.badgeText || "NOTICE"}
             </span>
