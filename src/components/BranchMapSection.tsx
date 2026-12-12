@@ -1,0 +1,122 @@
+"use client";
+
+import { useState } from "react";
+import { MapPin, Phone, Clock, MessageCircle, ExternalLink } from "lucide-react";
+import { buildWhatsAppUrl } from "@/lib/utils";
+
+interface BranchData {
+  id: string;
+  name: string;
+  address: string;
+  city: string;
+  phone: string;
+  whatsappNumber: string;
+  email?: string | null;
+  googleMapsEmbedUrl?: string | null;
+  googleMapsPlaceUrl?: string | null;
+  openingHours: string;
+  isPrimary: boolean;
+}
+
+export default function BranchMapSection({ branches }: { branches: BranchData[] }) {
+  const [activeId, setActiveId] = useState(
+    branches.find((b) => b.isPrimary)?.id || branches[0]?.id || ""
+  );
+
+  if (branches.length === 0) return null;
+  const active = branches.find((b) => b.id === activeId) || branches[0];
+
+  return (
+    <div className="space-y-6">
+      {branches.length > 1 && (
+        <div className="flex flex-wrap gap-2">
+          {branches.map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              onClick={() => setActiveId(b.id)}
+              className={`px-3.5 py-2 rounded-lg text-xs font-semibold transition-all ${
+                b.id === active.id
+                  ? "bg-brass-500 text-oxford-950 font-bold"
+                  : "bg-oxford-900 border border-oxford-800 text-slate-300 hover:text-white"
+              }`}
+            >
+              {b.name}
+            </button>
+          ))}
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div className="lg:col-span-5 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 flex flex-col justify-between">
+          <div className="space-y-3">
+            <span className="text-[10px] font-mono uppercase tracking-widest text-brass-400 font-bold">
+              Campus Location • {active.city}
+            </span>
+            <h3 className="font-serif text-2xl font-bold text-slate-100">
+              {active.name}
+            </h3>
+
+            <div className="space-y-2.5 text-xs text-slate-300 pt-2">
+              <p className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
+                <span>{active.address}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Phone className="w-4 h-4 text-brass-400 shrink-0" />
+                <span className="font-mono">{active.phone}</span>
+              </p>
+              <p className="flex items-center gap-2.5">
+                <Clock className="w-4 h-4 text-brass-400 shrink-0" />
+                <span>{active.openingHours}</span>
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-3 pt-4 border-t border-oxford-800">
+            <a
+              href={buildWhatsAppUrl(
+                active.whatsappNumber,
+                `Namaste ${active.name}! I would like directions and admission details.`
+              )}
+              target="_blank"
+              rel="noreferrer"
+              className="flex-1 py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-2"
+            >
+              <MessageCircle className="w-4 h-4" />
+              <span>WhatsApp Campus</span>
+            </a>
+
+            {active.googleMapsPlaceUrl && (
+              <a
+                href={active.googleMapsPlaceUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="py-2.5 px-4 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-slate-200 border border-oxford-700 text-xs font-semibold flex items-center gap-1.5"
+              >
+                <span>Directions</span>
+                <ExternalLink className="w-3.5 h-3.5" />
+              </a>
+            )}
+          </div>
+        </div>
+
+        <div className="lg:col-span-7 rounded-2xl overflow-hidden border border-oxford-800 bg-oxford-900 min-h-[300px]">
+          {active.googleMapsEmbedUrl ? (
+            <iframe
+              title={`Google Map - ${active.name}`}
+              src={active.googleMapsEmbedUrl}
+              className="w-full h-full min-h-[300px] border-0"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          ) : (
+            <div className="h-full flex items-center justify-center p-8 text-xs text-slate-400">
+              Google Map embed can be configured from Admin Hub → Google Map & Branches.
+            </div>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}

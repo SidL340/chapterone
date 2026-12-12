@@ -14,7 +14,11 @@ import {
   Menu, 
   X,
   Phone,
-  Radio
+  Radio,
+  Briefcase,
+  Newspaper,
+  Megaphone,
+  MapPin
 } from "lucide-react";
 import AuthModal, { AuthenticatedUser } from "./AuthModal";
 
@@ -41,11 +45,15 @@ export default function Navbar() {
   }, [pathname]);
 
   const navLinks = [
-    { href: "/study-space", label: "Study Space", icon: Armchair, badge: "Seats Open" },
-    { href: "/coaching", label: "Coaching & Live", icon: GraduationCap, badge: "Live Now", isLive: true },
-    { href: "/hostel", label: "Boys Hostel", icon: Building2 },
-    { href: "/resources", label: "Notes & Exams", icon: FileText, badge: "Free PDFs" },
-    { href: "/admin", label: "Admin Hub", icon: ShieldCheck },
+    { href: "/services", label: "Services", icon: Briefcase },
+    { href: "/study-space", label: "Study Space", icon: Armchair },
+    { href: "/coaching", label: "Coaching", icon: GraduationCap, badge: "Live", isLive: true },
+    { href: "/hostel", label: "Hostel", icon: Building2 },
+    { href: "/blogs", label: "Blogs", icon: Newspaper },
+    { href: "/resources", label: "Notes", icon: FileText },
+    { href: "/offers", label: "Offers", icon: Megaphone },
+    { href: "/contact", label: "Contact", icon: MapPin },
+    { href: "/admin", label: "Admin", icon: ShieldCheck },
   ];
 
   return (
@@ -67,8 +75,8 @@ export default function Navbar() {
               <span>Admissions: +977 980-0000001</span>
             </a>
             <span className="text-oxford-700">|</span>
-            <Link href="/resources" className="text-brass-400 hover:underline">
-              Download 2026-27 Syllabus & PYQs
+            <Link href="/inquiry" className="text-brass-400 hover:underline font-semibold">
+              Inquire on WhatsApp →
             </Link>
           </div>
         </div>
@@ -96,7 +104,7 @@ export default function Navbar() {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center gap-1 lg:gap-2">
+          <nav className="hidden xl:flex items-center gap-1">
             {navLinks.map((link) => {
               const Icon = link.icon;
               const isActive = pathname === link.href;
@@ -105,13 +113,13 @@ export default function Navbar() {
                 <Link
                   key={link.href}
                   href={link.href}
-                  className={`relative flex items-center gap-2 px-3 py-2 rounded-md text-sm font-medium transition-all ${
+                  className={`relative flex items-center gap-1.5 px-2.5 py-2 rounded-md text-xs font-medium transition-all ${
                     isActive
                       ? "text-slate-50 bg-oxford-800 border border-oxford-700/80 shadow-sm"
                       : "text-slate-300 hover:text-white hover:bg-oxford-900"
                   }`}
                 >
-                  <Icon className={`w-4 h-4 ${isActive ? "text-brass-400" : "text-slate-400"}`} />
+                  <Icon className={`w-3.5 h-3.5 ${isActive ? "text-brass-400" : "text-slate-400"}`} />
                   <span>{link.label}</span>
                   {link.badge && (
                     <span
@@ -167,7 +175,7 @@ export default function Navbar() {
           {/* Mobile Menu Button */}
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-oxford-800"
+            className="xl:hidden p-2 rounded-md text-slate-300 hover:text-white hover:bg-oxford-800"
           >
             {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
           </button>
@@ -175,7 +183,7 @@ export default function Navbar() {
 
         {/* Mobile Dropdown Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden border-t border-oxford-800 bg-oxford-950 px-4 py-4 space-y-2">
+          <div className="xl:hidden border-t border-oxford-800 bg-oxford-950 px-4 py-4 space-y-2">
             {navLinks.map((link) => {
               const Icon = link.icon;
               return (

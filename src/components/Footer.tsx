@@ -54,52 +54,25 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Column 1: Self Study Sanctuary */}
+          {/* Column 1: Explore & Services */}
           <div>
             <h4 className="font-serif text-sm font-semibold text-slate-100 mb-4 tracking-wide uppercase">
-              Study Space
+              Programs & CMS
             </h4>
             <ul className="space-y-2.5 text-xs">
+              <li>
+                <Link href="/services" className="hover:text-brass-300 transition-colors">
+                  All Services & Facilities
+                </Link>
+              </li>
               <li>
                 <Link href="/study-space" className="hover:text-brass-300 transition-colors">
                   Interactive Floor Seat Map
                 </Link>
               </li>
               <li>
-                <Link href="/study-space" className="hover:text-brass-300 transition-colors">
-                  Morning & Evening Shifts
-                </Link>
-              </li>
-              <li>
-                <Link href="/study-space" className="hover:text-brass-300 transition-colors">
-                  24/7 Reserved Dedicated Desks
-                </Link>
-              </li>
-              <li>
-                <Link href="/study-space" className="hover:text-brass-300 transition-colors">
-                  Ergonomic Chairs & Power Lockers
-                </Link>
-              </li>
-              <li>
-                <span className="text-slate-500">Dual Monitor Desks (Sold Out)</span>
-              </li>
-            </ul>
-          </div>
-
-          {/* Column 2: Coaching & Hostels */}
-          <div>
-            <h4 className="font-serif text-sm font-semibold text-slate-100 mb-4 tracking-wide uppercase">
-              Coaching & Living
-            </h4>
-            <ul className="space-y-2.5 text-xs">
-              <li>
                 <Link href="/coaching" className="hover:text-brass-300 transition-colors">
-                  Live Zoom Masterclasses
-                </Link>
-              </li>
-              <li>
-                <Link href="/coaching" className="hover:text-brass-300 transition-colors">
-                  DRM Watermarked Video Vault
+                  Zoom Live & DRM Coaching
                 </Link>
               </li>
               <li>
@@ -108,13 +81,42 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
-                <Link href="/hostel" className="hover:text-brass-300 transition-colors">
-                  Mess Menu & Meal QR Passes
+                <Link href="/offers" className="hover:text-brass-300 transition-colors">
+                  Scholarship Offers & Notices
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          {/* Column 2: Knowledge & Organization */}
+          <div>
+            <h4 className="font-serif text-sm font-semibold text-slate-100 mb-4 tracking-wide uppercase">
+              Organization
+            </h4>
+            <ul className="space-y-2.5 text-xs">
+              <li>
+                <Link href="/blogs" className="hover:text-brass-300 transition-colors">
+                  Blogs & Photo Essays
                 </Link>
               </li>
               <li>
-                <Link href="/hostel" className="hover:text-brass-300 transition-colors">
-                  Biometric Curfew & Gate Pass
+                <Link href="/resources" className="hover:text-brass-300 transition-colors">
+                  Free Notes & Exam Radar
+                </Link>
+              </li>
+              <li>
+                <Link href="/about" className="hover:text-brass-300 transition-colors">
+                  About Us & Faculty
+                </Link>
+              </li>
+              <li>
+                <Link href="/faq" className="hover:text-brass-300 transition-colors">
+                  Help Center & FAQs
+                </Link>
+              </li>
+              <li>
+                <Link href="/careers" className="hover:text-brass-300 transition-colors">
+                  Careers & Hiring
                 </Link>
               </li>
             </ul>
@@ -151,8 +153,19 @@ export default function Footer() {
         {/* Bottom Bar */}
         <div className="mt-12 pt-6 border-t border-oxford-800 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-400 gap-4">
           <p>© {new Date().getFullYear()} Chapter One Educational Systems. All rights reserved.</p>
-          <div className="flex items-center gap-6">
-            <span className="text-slate-400">Strict Anti-Piracy Watermarking Applied to All Lectures</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <Link href="/legal/privacy-policy" className="hover:text-white">
+              Privacy
+            </Link>
+            <Link href="/legal/terms" className="hover:text-white">
+              Terms
+            </Link>
+            <Link href="/legal/hostel-rules" className="hover:text-white">
+              Hostel Rules
+            </Link>
+            <Link href="/inquiry" className="text-emerald-400 hover:underline">
+              WhatsApp Inquiry
+            </Link>
             <Link href="/admin" className="text-brass-400 hover:underline font-mono">
               Staff Portal
             </Link>
