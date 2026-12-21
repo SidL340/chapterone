@@ -1,6 +1,7 @@
 import { mkdir, writeFile, unlink } from "fs/promises";
 import path from "path";
 import crypto from "crypto";
+import { put, del } from "@vercel/blob";
 
 const UPLOAD_ROOT = path.resolve(process.cwd(), "storage", "uploads");
 
@@ -43,21 +44,46 @@ export async function saveUploadedImage(params: {
   }
 
   const folder = sanitizeFolder(params.folder || "general");
-  const targetDir = path.join(UPLOAD_ROOT, folder);
-  await mkdir(targetDir, { recursive: true });
-
-  const safeBase = (file.name || "image")
-    .replace(/\.[^/.]+$/, "")
-    .toLowerCase()
-    .replace(/[^a-z0-9-_]/g, "-")
-    .replace(/-+/g, "-")
-    .slice(0, 40) || "photo";
+  const safeBase =
+    (file.name || "image")
+      .replace(/\.[^/.]+$/, "")
+      .toLowerCase()
+      .replace(/[^a-z0-9-_]/g, "-")
+      .replace(/-+/g, "-")
+      .slice(0, 40) || "photo";
 
   const uniqueName = `${Date.now()}-${crypto.randomBytes(4).toString("hex")}-${safeBase}${ext}`;
-  const fullPath = path.join(targetDir, uniqueName);
   const storageKey = `${folder}/${uniqueName}`;
-
   const buffer = Buffer.from(await file.arrayBuffer());
+
+  // Use Vercel Blob when running with BLOB_READ_WRITE_TOKEN (serverless Vercel deployments)
+  if (process.env.BLOB_READ_WRITE_TOKEN) {
+    const blob = await put(`chapterone/${storageKey}`, buffer, {
+      access: "public",
+      contentType: file.type,
+      addRandomSuffix: false,
+    });
+    return {
+      fileName: file.name || uniqueName,
+      storageKey,
+      publicUrl: blob.url,
+      mimeType: file.type,
+      bytes: file.size,
+      folder,
+    };
+  }
+
+  // Vercel serverless filesystem is ephemeral/read-only unless Blob is connected
+  if (process.env.VERCEL === "1") {
+    throw new Error(
+      "Vercel Blob is not connected yet (missing BLOB_READ_WRITE_TOKEN). Enable Blob in Vercel Storage or add photos via URL."
+    );
+  }
+
+  // Persistent local disk storage (Hostinger Cloud Node.js / local dev)
+  const targetDir = path.join(UPLOAD_ROOT, folder);
+  await mkdir(targetDir, { recursive: true });
+  const fullPath = path.join(targetDir, uniqueName);
   await writeFile(fullPath, buffer);
 
   return {
@@ -80,7 +106,23 @@ export function resolveSafeUploadPath(segments: string[]): string | null {
   return resolved;
 }
 
-export async function deleteStoredFile(storageKey: string): Promise<void> {
+export async function deleteStoredFile(
+  storageKey: string,
+  publicUrl?: string | null
+): Promise<void> {
+  if (
+    publicUrl &&
+    publicUrl.startsWith("https://") &&
+    process.env.BLOB_READ_WRITE_TOKEN
+  ) {
+    try {
+      await del(publicUrl);
+    } catch {
+      // Ignore if blob already removed
+    }
+    return;
+  }
+
   const segments = storageKey.split("/").filter(Boolean);
   const resolved = resolveSafeUploadPath(segments);
   if (!resolved) return;

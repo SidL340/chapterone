@@ -97,7 +97,7 @@ export async function DELETE(req: NextRequest) {
     return NextResponse.json({ error: "Media asset not found" }, { status: 404 });
   }
 
-  await deleteStoredFile(existing.storageKey);
+  await deleteStoredFile(existing.storageKey, existing.publicUrl);
   await prisma.mediaAsset.delete({ where: { id } });
 
   await recordAuditLog({

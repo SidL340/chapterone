@@ -34,6 +34,7 @@ Full engineering documentation, database design, AI layout specs, and phased imp
 - [03. Institutional Design System & AI Layout Engine](docs/03-DESIGN-SYSTEM-AND-AI-LAYOUT-ENGINE.md) — Anti-"vibe-coded" visual architecture and two-layer AI Design Auto-Adjuster specification.
 - [04. Phased Implementation Plan & Risk Register](docs/04-IMPLEMENTATION-PLAN-AND-ROADMAP.md) — Sprint-by-sprint roadmap (Phases 1–7), environment matrix, verification gates, and risk mitigations.
 - [05. Hostinger Cloud Deployment Guide](docs/05-HOSTINGER-CLOUD-DEPLOYMENT.md) — Production deployment on Hostinger Cloud Web Hosting with MySQL / MariaDB (`prisma/schema.mysql.prisma`).
+- [06. Temporary Vercel Deployment Plan](docs/06-VERCEL-TEMP-DEPLOYMENT.md) — Vercel PostgreSQL (`prisma/schema.postgres.prisma`) + Vercel Blob preview setup and smooth migration back to Hostinger.
 
 ---
 
@@ -80,8 +81,8 @@ npm start
 | `/` | One-frame responsive Homepage with live desk snapshot, tabbed Services/Shifts/Blogs/YouTube/Social hub, Google Map, and WhatsApp Inquiry. |
 | `/services` & `/services/[slug]` | Dynamic service catalog with AI-adapted multi-photo galleries, Lightbox, and direct WhatsApp inquiry. |
 | `/blogs` & `/blogs/[slug]` | Multi-photo editorial blogs, category filtering, Markdown rendering, and SEO metadata. |
-| `/study-space` | Transactional shift-based desk matrix (`MORNING`, `EVENING`, `NIGHT`, `FULL_DAY_24X7`) with conflict locking. |
-| `/coaching` | Protected DRM watermarked video player, IndexedDB offline watch-later cache, and batch inquiry. |
+| `/study-space` | Shift plans, pricing, sanctuary amenities & study room services showcase + WhatsApp inquiry (no self-booking). |
+| `/coaching` | Protected DRM watermarked video player, IndexedDB offline watch-later cache, and batch advertisement cards. |
 | `/resources` | Server-stamped PDF notes downloads (`%PDF-1.4` watermarked), YouTube channel feed, and Nepal exam timeline (Lok Sewa, CEE, IOE). |
 | `/offers` | Active scholarships, bundles, and notices with WhatsApp claim buttons. |
 | `/contact` & `/inquiry` | Admin-configured Google Maps campus locator and WhatsApp-connected admissions inquiry CRM. |

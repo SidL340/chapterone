@@ -4,6 +4,18 @@ import bcrypt from "bcryptjs";
 const prisma = new PrismaClient();
 
 async function main() {
+  const forceSeed = process.argv.includes("--force");
+  if (!forceSeed) {
+    const [existingSettings, branchCount] = await Promise.all([
+      prisma.siteSettings.findUnique({ where: { id: "default" } }),
+      prisma.branch.count(),
+    ]);
+    if (existingSettings && branchCount > 0) {
+      console.log("Chapter One database already seeded — skipping duplicate seed.");
+      return;
+    }
+  }
+
   console.log("Seeding Chapter One (Nepal) database...");
 
   const adminPasswordHash = await bcrypt.hash("Admin@ChapterOne2026", 10);

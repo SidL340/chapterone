@@ -21,17 +21,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     "/careers",
   ];
 
-  const [services, blogs, legalPages] = await Promise.all([
-    prisma.service.findMany({
-      where: { isPublished: true },
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.blogPost.findMany({
-      where: { status: "PUBLISHED" },
-      select: { slug: true, updatedAt: true },
-    }),
-    prisma.legalPage.findMany({ select: { slug: true, updatedAt: true } }),
-  ]);
+  let services: Array<{ slug: string; updatedAt: Date }> = [];
+  let blogs: Array<{ slug: string; updatedAt: Date }> = [];
+  let legalPages: Array<{ slug: string; updatedAt: Date }> = [];
+
+  try {
+    [services, blogs, legalPages] = await Promise.all([
+      prisma.service.findMany({
+        where: { isPublished: true },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.blogPost.findMany({
+        where: { status: "PUBLISHED" },
+        select: { slug: true, updatedAt: true },
+      }),
+      prisma.legalPage.findMany({ select: { slug: true, updatedAt: true } }),
+    ]);
+  } catch {
+    // Allow build-time sitemap generation before production DB schema is initialized
+  }
 
   return [
     ...staticPaths.map((p) => ({
