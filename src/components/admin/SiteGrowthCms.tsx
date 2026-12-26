@@ -141,13 +141,13 @@ export default function SiteGrowthCms({
   const [branches, setBranches] = useState<BranchItem[]>([]);
   const [editBranchId, setEditBranchId] = useState<string | null>(null);
   const [brName, setBrName] = useState("");
-  const [brCity, setBrCity] = useState("Kathmandu");
+  const [brCity, setBrCity] = useState("Lalitpur");
   const [brAddress, setBrAddress] = useState("");
-  const [brPhone, setBrPhone] = useState("+977 01-4438291");
-  const [brWa, setBrWa] = useState("9779800000001");
+  const [brPhone, setBrPhone] = useState("01-5417111 • 9765012316");
+  const [brWa, setBrWa] = useState("9779765012316");
   const [brEmbed, setBrEmbed] = useState("");
   const [brPlace, setBrPlace] = useState("");
-  const [brHours, setBrHours] = useState("Open 24/7 (Study Sanctuary)");
+  const [brHours, setBrHours] = useState("Open Daily 7:00 AM – 10:00 PM");
   const [brPrimary, setBrPrimary] = useState(false);
 
   // CRM & Org State

@@ -8,14 +8,17 @@ import {
   Zap,
   VolumeX,
   Lock,
+  Wind,
+  ShieldCheck,
+  Car,
 } from "lucide-react";
 
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Self-Study Space & Shifts | Chapter One",
+  title: "Self-Study Space & Packages | Chapter One Satdobato",
   description:
-    "Explore Chapter One reading room shifts, sanctuary facilities, dedicated power & Wi-Fi plans, and admissions info in Kathmandu.",
+    "Explore Chapter One Satdobato Fan Room (Rs. 3,000) & AC Room (Rs. 4,500) individual study cubicles, lockers, Wi-Fi & building photos. Daily 7 AM – 10 PM.",
 };
 
 export default async function StudySpacePage() {
@@ -32,38 +35,48 @@ export default async function StudySpacePage() {
     prisma.siteSettings.findUnique({ where: { id: "default" } }),
   ]);
 
-  const waNumber = settings?.admissionsWhatsapp || "9779800000001";
+  const waNumber = settings?.admissionsWhatsapp || "9779765012316";
 
   const amenities = [
     {
       icon: VolumeX,
-      title: "Soundproof Acoustic Isolation",
-      desc: "Specially calibrated sound-dampening acoustic wall panels and carpeted floors ensure zero distraction.",
+      title: "Quiet & Focus-Friendly Environment",
+      desc: "Peaceful, distraction-free study cubicles built for long exam sprints behind Sapana Ko Ghar, Satdobato.",
     },
     {
       icon: Armchair,
-      title: "Ergonomic High-Back Chairs",
-      desc: "Mesh lumbar posture support chairs engineered for 8+ hours of fatigue-free concentration.",
+      title: "Comfortable Seating & Birch Cubicles",
+      desc: "Individual curved maple study partitions with padded brown chairs and privacy panels.",
+    },
+    {
+      icon: Wind,
+      title: "AC & Fan Study Zones",
+      desc: "Choose regular Fan Zone (Rs. 3,000/mo) or climate-controlled AC Zone (Rs. 4,500/mo) halls.",
     },
     {
       icon: Zap,
-      title: "Individual Power & Warm Lamps",
-      desc: "Each desk is outfitted with individual spike-guarded 230V universal sockets and 4000K anti-glare lamps.",
+      title: "Bright Lighting & Charging Sockets",
+      desc: "Recessed ceiling lighting paired with warm under-shelf LED lamps and individual charging points.",
+    },
+    {
+      icon: ShieldCheck,
+      title: "CCTV Security & Clean Washroom",
+      desc: "24/7 monitored CCTV corridor access with spacious halls and hygienic washroom facilities.",
     },
     {
       icon: Wifi,
-      title: "Dual-ISP Gigabit Fiber Wi-Fi",
-      desc: "Unthrottled high-speed connection with failover backup to ensure uninterrupted online classes and tests.",
+      title: "High-Speed Wi-Fi & Reference Library",
+      desc: "Reliable study Wi-Fi plus wall bookshelves stocked with reference books for quick lookup.",
     },
     {
       icon: Lock,
-      title: "Personal Keypad Lockers",
-      desc: "Spacious individual lockers to securely store textbooks, tablets, and study folders overnight.",
+      title: "Personal Keypad & Metal Lockers",
+      desc: "Dedicated individual lockers to keep books and study material safe between daily sessions.",
     },
     {
       icon: Coffee,
-      title: "Refreshment Pantry Lounge",
-      desc: "Green tea, roasted coffee, hot water, and microwave facilities available 24/7.",
+      title: "Kitchen Facility & Parking Space",
+      desc: "On-site kitchen/pantry area plus bike and visitor parking less than 50m from main road.",
     },
   ];
 
@@ -102,48 +115,48 @@ export default async function StudySpacePage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
       {/* Page Header */}
       <div className="space-y-4 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oxford-900 border border-brass-400/30 text-xs font-mono text-brass-300">
-          <Armchair className="w-3.5 h-3.5" />
-          <span>Sanctuary Floor 1 & 2 • Putalisadak, Kathmandu</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sanctuary-forest/70 border border-sanctuary-sage/30 text-xs font-mono text-sanctuary-sage">
+          <Car className="w-3.5 h-3.5 text-brass-400" />
+          <span>Behind Sapana Ko Ghar, Satdobato • Daily 7:00 AM – 10:00 PM</span>
         </div>
         <h1 className="font-serif text-3xl sm:text-5xl font-bold text-slate-100">
-          Silent Reading Sanctuary & Study Plans
+          Silent Reading Sanctuary &amp; Study Packages
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Explore Morning, Evening, Night, and 24/7 Full-Day reading hall plans. No online booking required — inquire on WhatsApp and Chapter One assigns your personal study desk at campus.
+          Explore Chapter One Satdobato&apos;s Fan Room and AC Room study cubicles, individual lockers, and flexible daily timings. No online booking required — inquire on WhatsApp or visit our Satdobato desk to get your assigned seat.
         </p>
       </div>
 
-      {/* Shift Showcase & Study Space Services */}
+      {/* Packages Showcase, Real Building/Interior Photos & Services */}
       <SeatMatrix
         whatsappNumber={waNumber}
         studyServices={mappedServices}
         initialShifts={mappedShifts}
       />
 
-      {/* Sanctuary Amenities Grid */}
+      {/* Sanctuary Amenities Grid (Matches Official 3-Panel Brochure) */}
       <section className="pt-10 border-t border-oxford-800 space-y-8">
         <div>
           <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-400">
-            Uncompromising Standards
+            Official Campus Amenities
           </span>
           <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
-            Why Top Rankers Choose Chapter One
+            Why Scholars Choose Chapter One Satdobato
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {amenities.map((item, idx) => {
             const Icon = item.icon;
             return (
               <div
                 key={idx}
-                className="p-6 rounded-2xl bg-oxford-900/60 border border-oxford-800 space-y-3"
+                className="p-5 rounded-2xl bg-oxford-900/65 border border-oxford-800 space-y-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-oxford-800 border border-brass-400/20 flex items-center justify-center text-brass-400">
+                <div className="w-10 h-10 rounded-xl bg-sanctuary-forest/70 border border-brass-400/25 flex items-center justify-center text-brass-400">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="font-serif text-base font-bold text-slate-100">{item.title}</h4>
+                <h4 className="font-serif text-sm font-bold text-slate-100">{item.title}</h4>
                 <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
               </div>
             );

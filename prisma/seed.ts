@@ -16,7 +16,7 @@ async function main() {
     }
   }
 
-  console.log("Seeding Chapter One (Nepal) database...");
+  console.log("Seeding Chapter One (Satdobato, Lalitpur) database...");
 
   const adminPasswordHash = await bcrypt.hash("Admin@ChapterOne2026", 10);
   const studentPasswordHash = await bcrypt.hash("Student@2026", 10);
@@ -25,9 +25,9 @@ async function main() {
     where: { email: "admin@chapterone.edu.np" },
     update: {},
     create: {
-      name: "Sidharth Adhikari",
+      name: "Chapter One Desk Admin",
       email: "admin@chapterone.edu.np",
-      phone: "+9779800000001",
+      phone: "+9779765012316",
       passwordHash: adminPasswordHash,
       role: "SUPER_ADMIN",
       kycStatus: "VERIFIED",
@@ -51,31 +51,33 @@ async function main() {
     where: { email: "faculty@chapterone.edu.np" },
     update: {},
     create: {
-      name: "Er. Subash Koirala",
+      name: "Chapter One Science Faculty",
       email: "faculty@chapterone.edu.np",
-      phone: "+9779800000003",
+      phone: "+9779705012312",
       passwordHash: adminPasswordHash,
       role: "FACULTY",
       kycStatus: "VERIFIED",
     },
   });
 
-  // Primary Branch (Putalisadak, Kathmandu)
-  const kathmanduBranch = await prisma.branch.upsert({
-    where: { slug: "putalisadak-kathmandu" },
+  // Primary Branch (Satdobato, Lalitpur — Behind Sapana Ko Ghar)
+  const satdobatoBranch = await prisma.branch.upsert({
+    where: { slug: "satdobato-lalitpur" },
     update: {},
     create: {
-      name: "Chapter One — Putalisadak Campus",
-      slug: "putalisadak-kathmandu",
-      address: "Putalisadak Chowk, Opposite Shankar Dev Campus Road, Kathmandu 44600, Nepal",
-      city: "Kathmandu",
-      phone: "+977 01-4438291",
-      whatsappNumber: "9779800000001",
+      name: "Chapter One — Study Room (Satdobato)",
+      slug: "satdobato-lalitpur",
+      address:
+        "Satdobato (Behind Sapana Ko Ghar, <50m from Main Road), Lalitpur 44700, Nepal",
+      city: "Lalitpur",
+      phone: "01-5417111 | 9765012316 | 9705012312",
+      whatsappNumber: "9779765012316",
       email: "admissions@chapterone.edu.np",
       googleMapsEmbedUrl:
-        "https://maps.google.com/maps?q=Putalisadak,Kathmandu,Nepal&t=&z=15&ie=UTF8&iwloc=&output=embed",
-      googleMapsPlaceUrl: "https://maps.google.com/?q=Putalisadak+Kathmandu+Nepal",
-      openingHours: "Open 24/7 (Study Sanctuary) • Desk 6:00 AM – 8:00 PM",
+        "https://maps.google.com/maps?q=27.6580631,85.3242335&z=17&output=embed",
+      googleMapsPlaceUrl:
+        "https://www.google.com/maps/place/Chapter+One+-+Study+Room/@27.6580631,85.3242335,17z",
+      openingHours: "Open Daily 7:00 AM – 10:00 PM",
       isPrimary: true,
       isActive: true,
     },
@@ -88,17 +90,17 @@ async function main() {
     create: {
       id: "default",
       brandName: "Chapter One",
-      tagline: "Self-Study Sanctuary • Hybrid Coaching",
-      heroHeadline: "Silent Desks & Focused Coaching in One Sanctuary.",
+      tagline: "Every Great Journey Begins with Chapter One",
+      logoUrl: "/images/satdobato/logo.png",
+      heroHeadline: "Focused Study Cubicles & Tuition in Satdobato.",
       heroSubheadline:
-        "Assigned 24/7 study seats, online & offline tuition with protected video playback, plus free YouTube notes & exam updates.",
-      heroImageUrl:
-        "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?w=1200&auto=format&fit=crop&q=80",
-      admissionsWhatsapp: "9779800000001",
-      admissionsPhone: "+977 980-0000001",
+        "Peaceful, distraction-free Fan & AC reading rooms, personal lockers, reference books, and Class 6–Bachelor + Entrance tuition behind Sapana Ko Ghar.",
+      heroImageUrl: "/images/satdobato/study-cubicles.jpg",
+      admissionsWhatsapp: "9779765012316",
+      admissionsPhone: "01-5417111 / +977 9765012316",
       supportEmail: "admissions@chapterone.edu.np",
       footerBio:
-        "Chapter One provides quiet shift-based reading desks, hybrid tuition, and curated study notes in Kathmandu.",
+        "Chapter One Study Room & Tuition Centre provides individual birch study cubicles, lockers, reference library, and School/+2/Entrance tuition in Satdobato, Lalitpur.",
       currencyCode: "NPR",
       currencySymbol: "Rs.",
       activeThemePreset: "OXFORD_SANCTUARY",
@@ -109,37 +111,35 @@ async function main() {
           "HERO",
           "SERVICES",
           "STUDY_MATRIX",
+          "COACHING",
           "BLOGS",
           "YOUTUBE",
           "SOCIAL_SHOWCASE",
-          "EXAMS",
-          "TESTIMONIALS",
           "MAP_INQUIRY",
         ],
         autoGalleryAdaptation: true,
-        accentColor: "#B8863B",
+        accentColor: "#C9922B",
         contrastVerified: true,
       }),
-      seoTitle: "Chapter One Nepal | Self-Study Space, Coaching & Notes",
+      seoTitle: "Chapter One Satdobato | Study Room & Tuition Centre, Lalitpur",
       seoDescription:
-        "Quiet self-study reading desks, online & offline coaching videos, and free Lok Sewa, CEE & IOE notes in Kathmandu.",
+        "Individual Fan & AC study cubicles, personal lockers, reference books, and School/+2/Loksewa/IOE/Medical tuition behind Sapana Ko Ghar, Satdobato. Daily 7 AM – 10 PM.",
     },
   });
 
-  // Splash Notice & Offers
+  // Splash Notice & Offers (Matches Real Chapter One Banner & Brochure)
   await prisma.splashOffer.createMany({
     data: [
       {
-        title: "2083 Entrance & Lok Sewa Study Pass + Coaching Offer",
+        title: "Festive Offer: 20% Off on All Study Room Packages",
         subtitle:
-          "Save 20% on 24/7 Study Seat subscriptions paired with Hybrid Tuition enrollment.",
-        badgeText: "NEW INTAKE NOTICE",
-        bannerImageUrl:
-          "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&auto=format&fit=crop&q=80",
+          "Save 20% on Fan Room (Reg. Rs. 3,000) & AC Room (Reg. Rs. 4,500) individual study cubicles in Satdobato.",
+        badgeText: "20% OFF OFFER",
+        bannerImageUrl: "/images/satdobato/banner-hero.png",
         ctaLabel: "Inquire on WhatsApp",
         ctaUrl: "/offers",
         whatsappPrefillText:
-          "Namaste Chapter One! I want details about the Study Seat + Coaching Intake Offer.",
+          "Namaste Chapter One Satdobato! I want details about the 20% Festive Offer on Study Room packages.",
         type: "SPLASH_MODAL",
         targetPages: JSON.stringify(["/"]),
         expiresAt: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
@@ -148,26 +148,28 @@ async function main() {
         isActive: true,
       },
       {
-        title: "Free CEE, IOE & Lok Sewa Notes Updated on YouTube & Resources",
-        subtitle: "Watch marathon sessions & view handwritten PDF notes inside the portal.",
+        title:
+          "Satdobato Campus Open Daily 7:00 AM – 10:00 PM • 5.0★ Google Rating • 20% Festive Offer Active",
+        subtitle:
+          "Call 01-5417111 / 9765012316 or view study plans and free study tips.",
         badgeText: "NOTICE",
-        ctaLabel: "Open Notes",
-        ctaUrl: "/resources",
+        ctaLabel: "Study Plans",
+        ctaUrl: "/study-space",
         type: "TOP_TICKER",
         targetPages: JSON.stringify(["*"]),
         priority: 5,
         isActive: true,
       },
       {
-        title: "Morning & Night Shift Reading Desk Early-Bird Discount",
-        subtitle: "Flat Rs. 300/month off on 3-month reading sanctuary passes.",
-        badgeText: "STUDY OFFER",
-        bannerImageUrl:
-          "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=900&auto=format&fit=crop&q=80",
+        title: "Fan Room (Rs. 3,000) & AC Room (Rs. 4,500) • Walk-Ins Welcome",
+        subtitle:
+          "Spacious curved birch cubicles, personal lockers, reference library, kitchen facility & parking behind Sapana Ko Ghar.",
+        badgeText: "STUDY PACKAGE",
+        bannerImageUrl: "/images/satdobato/brochure.jpg",
         ctaLabel: "Inquire via WhatsApp",
         ctaUrl: "/study-space",
         whatsappPrefillText:
-          "Namaste Chapter One! I want details about the Morning & Night Shift Reading Desk offer.",
+          "Namaste Chapter One Satdobato! Please share details for Fan Room / AC Room packages.",
         type: "OFFER_CARD",
         targetPages: JSON.stringify(["/offers"]),
         expiresAt: new Date(Date.now() + 45 * 24 * 60 * 60 * 1000),
@@ -177,26 +179,26 @@ async function main() {
     ],
   });
 
-  // Dynamic Services (Self Study, Coaching, Notes/Mentorship)
+  // Dynamic Services Using Real Satdobato Building, Cubicle & Promo Photos
   const studyService = await prisma.service.create({
     data: {
-      slug: "silent-self-study-sanctuary",
-      title: "24/7 Silent Self-Study Sanctuary",
+      slug: "fan-and-ac-study-cubicles",
+      title: "Individual Study Room (Fan & AC Zones)",
       category: "STUDY_SPACE",
       shortSummary:
-        "Assigned study desks across 4 flexible shifts with ergonomic seating, power sockets, lockers, and dual fiber Wi-Fi.",
+        "Peaceful curved wood cubicles with power points, warm lighting, lockers, reference books, Wi-Fi, kitchen & parking.",
       fullDescription:
-        "Built for Lok Sewa, CEE, IOE, and CA aspirants who need quiet concentration. Choose Morning, Afternoon, Night, or 24/7 dedicated seating with biometric entry.",
-      priceLabel: "From Rs. 1,800",
+        "Built for students who are serious about their dreams behind Sapana Ko Ghar, Satdobato (<50m from main road). Open daily from 7:00 AM to 10:00 PM with dedicated Fan Zone (Rs. 3,000/mo) and AC Zone (Rs. 4,500/mo) study halls, 24/7 CCTV monitoring, and hygienic washrooms.",
+      priceLabel: "Rs. 3,000 / Rs. 4,500",
       billingCycle: "Monthly",
       featuresJson: JSON.stringify([
-        "Morning, Afternoon, Night & 24/7 Shifts",
-        "Ergonomic chairs & individual reading lamps",
-        "Personal keypad lockers & power sockets",
-        "Dual-ISP Wi-Fi & inverter power backup",
+        "Fan Room (Rs. 3,000/mo) & AC Room (Rs. 4,500/mo)",
+        "Curved wood cubicles, charging points & bright lighting",
+        "Personal lockers, reference books & high-speed Wi-Fi",
+        "24/7 CCTV security, clean washroom, parking & kitchen",
       ]),
       whatsappTemplate:
-        "Namaste Chapter One! I want to inquire about reserving a seat in the Study Sanctuary.",
+        "Namaste Chapter One Satdobato! I want to inquire about the Fan / AC Study Room package.",
       layoutStyle: "AUTO_AI",
       isFeatured: true,
       displayOrder: 1,
@@ -207,50 +209,74 @@ async function main() {
     data: [
       {
         serviceId: studyService.id,
-        url: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=1000&auto=format&fit=crop&q=80",
-        caption: "Main Silent Reading Hall",
-        altText: "Quiet reading sanctuary desks at Chapter One",
+        url: "/images/satdobato/study-cubicles.jpg",
+        caption: "AC & Fan Study Cubicles with Warm Under-Shelf Lighting",
+        altText: "Individual curved study cubicles at Chapter One Satdobato",
         isCover: true,
         sortOrder: 0,
       },
       {
         serviceId: studyService.id,
-        url: "https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?w=900&auto=format&fit=crop&q=80",
-        caption: "Partitioned Desks with Warm Lamps",
-        altText: "Dedicated study desk with lamp",
+        url: "/images/satdobato/interior-bookshelves.jpg",
+        caption: "Reference Library Shelves Inside Study Hall",
+        altText: "Bookshelves on forest-green striped wall at Chapter One",
         isCover: false,
         sortOrder: 1,
       },
       {
         serviceId: studyService.id,
-        url: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=900&auto=format&fit=crop&q=80",
-        caption: "Peer Discussion Lounge",
-        altText: "Study lounge area",
+        url: "/images/satdobato/entrance-signage.jpg",
+        caption: "Main Entrance Door Signage (01-5417111 • 9765012316)",
+        altText: "Chapter One Study Room and Tuition Center entrance",
         isCover: false,
         sortOrder: 2,
+      },
+      {
+        serviceId: studyService.id,
+        url: "/images/satdobato/building-exterior.jpg",
+        caption: "Satdobato Building Exterior (Behind Sapana Ko Ghar)",
+        altText: "Chapter One building exterior in Satdobato Lalitpur",
+        isCover: false,
+        sortOrder: 3,
+      },
+      {
+        serviceId: studyService.id,
+        url: "/images/satdobato/interior-corridor.jpg",
+        caption: "Acoustic Interior Corridor",
+        altText: "Clean study hall corridor at Chapter One Satdobato",
+        isCover: false,
+        sortOrder: 4,
+      },
+      {
+        serviceId: studyService.id,
+        url: "/images/satdobato/brochure.jpg",
+        caption: "Official 3-Panel Package & Amenities Brochure",
+        altText: "Chapter One Study Room brochure",
+        isCover: false,
+        sortOrder: 5,
       },
     ],
   });
 
-  const coachingService = await prisma.service.create({
+  const tuitionService = await prisma.service.create({
     data: {
-      slug: "hybrid-tuition-and-coaching",
-      title: "Online & Offline Tuition Classes",
+      slug: "school-plus2-and-bachelor-tuition",
+      title: "School, +2 Science/Mgmt & Bachelor Tuition",
       category: "COACHING",
       shortSummary:
-        "Focused classroom & recorded online tuition for Lok Sewa, IOE, and CEE with protected playback & watch-later vault.",
+        "Clear, subject-focused tuition from Class 6 to Bachelor all subjects, SEE, and +2 Science/Management (NEB Physics & Math).",
       fullDescription:
-        "Attend physical classes at our Putalisadak campus or revise anytime online. All video sessions feature forensic student watermarks, anti-screenshot guardrails, and in-portal offline caching.",
-      priceLabel: "From Rs. 3,500",
+        "At Chapter One Tuition Centre in Satdobato, experienced educators make learning easier through clear explanations, concept building, and exam-focused preparation across school levels (Class 6 to SEE), +2 Science & Management (NEB Mathematics and Physics), and Bachelor subjects, supported by our protected revision lecture vault.",
+      priceLabel: "From Rs. 3,000",
       billingCycle: "Monthly",
       featuresJson: JSON.stringify([
-        "In-person & online recorded masterclasses",
-        "Anti-screenshot & dynamic forensic watermarking",
-        "Save lectures to watch later inside the website",
-        "Handwritten PDF notes & weekly mock drills",
+        "Tuition from Class 6 to Bachelor (All Subjects)",
+        "+2 Science & Management • NEB Physics & Mathematics",
+        "Concept clarity, regular tests & personal guidance",
+        "Protected revision video player & PDF study notes",
       ]),
       whatsappTemplate:
-        "Namaste Chapter One! Please share details on upcoming Coaching Batches.",
+        "Namaste Chapter One Satdobato! Please share timings & details for Tuition Classes.",
       layoutStyle: "AUTO_AI",
       isFeatured: true,
       displayOrder: 2,
@@ -260,43 +286,43 @@ async function main() {
   await prisma.servicePhoto.createMany({
     data: [
       {
-        serviceId: coachingService.id,
-        url: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=1000&auto=format&fit=crop&q=80",
-        caption: "Classroom & Smartboard Lectures",
-        altText: "Instructor teaching coaching batch",
+        serviceId: tuitionService.id,
+        url: "/images/satdobato/banner-hero.png",
+        caption: "Study Space & Tuition Centre — Focus, Learn, Grow",
+        altText: "Chapter One Satdobato tuition centre banner",
         isCover: true,
         sortOrder: 0,
       },
       {
-        serviceId: coachingService.id,
-        url: "https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=900&auto=format&fit=crop&q=80",
-        caption: "Protected Online Revision Portal",
-        altText: "Student revising online classes",
+        serviceId: tuitionService.id,
+        url: "/images/satdobato/study-cubicles.jpg",
+        caption: "Bright AC Tuition & Focused Revision Hall with Whiteboard",
+        altText: "AC classroom whiteboard and cubicles",
         isCover: false,
         sortOrder: 1,
       },
     ],
   });
 
-  const mentorshipService = await prisma.service.create({
+  const entranceService = await prisma.service.create({
     data: {
-      slug: "exam-mentorship-and-notes-pass",
-      title: "Exam Mentorship, Notes & Mock Series",
+      slug: "competitive-and-entrance-preparation",
+      title: "Competitive & Entrance Prep Hub",
       category: "MENTORSHIP",
       shortSummary:
-        "Curated handwritten PDF notes, YouTube marathon guides, past-year solved banks, and weekly test evaluations.",
+        "Dedicated environment & guidance tailored for Loksewa, IOE Engineering, Medical (CEE), CA & University learners.",
       fullDescription:
-        "Designed for self-study aspirants who want structured direction, stamped revision sheets, and personalized mentor feedback on weekly mock exams.",
-      priceLabel: "From Rs. 1,200",
+        "Ideal for Loksewa preparation, IOE engineering entrance, Medical (CEE) entrance, CA Foundation & Intermediate, +2 boards, and university students seeking distraction-free self-study paired with structured notes, exam timelines, and reference textbooks.",
+      priceLabel: "From Rs. 2,250",
       billingCycle: "Monthly",
       featuresJson: JSON.stringify([
-        "Full access to stamped PDF note library",
-        "Weekly OMR & subjective answer evaluation",
-        "1-on-1 faculty doubt clearing sessions",
-        "Lok Sewa, CEE & IOE exam radar alerts",
+        "Loksewa, IOE Engineering & Medical (CEE) Prep",
+        "CA Foundation & Intermediate focused study zone",
+        "Reference textbooks, formula sheets & PYQ guides",
+        "Quiet long-hour atmosphere (7:00 AM – 10:00 PM)",
       ]),
       whatsappTemplate:
-        "Namaste Chapter One! I want to inquire about Exam Mentorship & Mock Tests.",
+        "Namaste Chapter One Satdobato! I want to inquire about Entrance / Loksewa / CA study space & support.",
       layoutStyle: "AUTO_AI",
       isFeatured: true,
       displayOrder: 3,
@@ -306,35 +332,35 @@ async function main() {
   await prisma.servicePhoto.createMany({
     data: [
       {
-        serviceId: mentorshipService.id,
-        url: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=1000&auto=format&fit=crop&q=80",
-        caption: "Printed & Digital Revision Compendiums",
-        altText: "Academic study notes and books",
+        serviceId: entranceService.id,
+        url: "/images/satdobato/brochure.jpg",
+        caption: "Entrance & Serious Learners Packages Overview",
+        altText: "Chapter One entrance preparation brochure",
         isCover: true,
         sortOrder: 0,
       },
       {
-        serviceId: mentorshipService.id,
-        url: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=900&auto=format&fit=crop&q=80",
-        caption: "Guided Answer-Writing Practice",
-        altText: "Student writing exam answers",
+        serviceId: entranceService.id,
+        url: "/images/satdobato/building-window-sign.jpg",
+        caption: "Satdobato Campus Exterior Window Banner",
+        altText: "Chapter One exterior signboard on Satdobato building",
         isCover: false,
         sortOrder: 1,
       },
     ],
   });
 
-  // Blogs with Several Photos
+  // Blogs Matching Real Articles on chapteronestudyroom.blogspot.com + Real Campus Photos
   const blog1 = await prisma.blogPost.create({
     data: {
-      slug: "how-to-crack-lok-sewa-and-entrance-with-10-hour-deep-work",
-      title: "How Top Rankers Structure Deep-Work Study Shifts Without Burnout",
+      slug: "how-to-concentrate-on-studies-students-nepal",
+      title: "How to Concentrate on Studies: 10 Practical Tips for Students in Nepal",
       excerpt:
-        "Inside the morning-to-night focus routine used by Chapter One aspirants preparing for Lok Sewa, CEE, and IOE.",
+        "Actionable focus techniques for SEE, +2 NEB, IOE, Medical, and Loksewa students to eliminate distractions and build deep study habits.",
       contentMarkdown:
-        "### Why Environment Beats Willpower\n\nPreparing in a noisy room breaks momentum. At Chapter One, scholars use **90-minute focus sprints** inside acoustically dampened reading halls.\n\n### The 3-Block Framework\n- **Morning Shift:** Conceptual reading & tough numericals.\n- **Afternoon Shift:** Tuition class & note consolidation.\n- **Evening Shift:** Past Year Question (PYQ) drills & active recall.",
-      category: "Study Strategy",
-      tagsJson: JSON.stringify(["Lok Sewa", "Deep Work", "CEE", "IOE"]),
+        "### Why Environment Drives Deep Focus\n\nStaying focused at home can be hard when surrounded by phones and noise. Stepping into a dedicated reading cubicle trains your brain to enter study mode immediately.\n\n### Practical Habits Used at Chapter One Satdobato\n- **Dedicated Study Cubicle:** Keep phones away and work inside distraction-free individual partitions.\n- **90-Minute Focus Blocks:** Pair active note-taking with short breaks in our pantry area.\n- **Consistent Daily Schedule:** Make use of our daily **7:00 AM – 10:00 PM** study hours.",
+      category: "Study Tips",
+      tagsJson: JSON.stringify(["Concentrate", "Nepal Students", "Satdobato"]),
       readingMinutes: 5,
       galleryLayout: "AUTO_AI",
       status: "PUBLISHED",
@@ -346,41 +372,33 @@ async function main() {
     data: [
       {
         blogId: blog1.id,
-        url: "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=1000&auto=format&fit=crop&q=80",
-        caption: "Morning revision block with handwritten notes",
-        altText: "Student writing exam notes",
+        url: "/images/satdobato/blog-concentrate.png",
+        caption: "10 Practical Concentration Tips for Nepali Students",
+        altText: "How to Concentrate on Studies banner",
         isCover: true,
         sortOrder: 0,
       },
       {
         blogId: blog1.id,
-        url: "https://images.unsplash.com/photo-1513258496099-48168024aec0?w=900&auto=format&fit=crop&q=80",
-        caption: "Focused digital mock test review",
-        altText: "Student studying on laptop",
+        url: "/images/satdobato/study-cubicles.jpg",
+        caption: "Quiet individual cubicles at Chapter One Satdobato",
+        altText: "Study cubicles inside Chapter One",
         isCover: false,
         sortOrder: 1,
-      },
-      {
-        blogId: blog1.id,
-        url: "https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?w=900&auto=format&fit=crop&q=80",
-        caption: "Structured textbook & PYQ library",
-        altText: "Academic textbooks",
-        isCover: false,
-        sortOrder: 2,
       },
     ],
   });
 
   const blog2 = await prisma.blogPost.create({
     data: {
-      slug: "inside-chapter-one-putalisadak-campus-photo-tour",
-      title: "Inside Chapter One Putalisadak: A Tour of Our Reading Halls & Studios",
+      slug: "how-to-make-study-routine-students-nepal",
+      title: "How to Make a Study Routine That Actually Works for Students in Nepal",
       excerpt:
-        "See our soundproof study desks, keypad lockers, and hybrid recording setup in Kathmandu.",
+        "Build a sustainable daily routine balancing school or college hours, tuition classes, and focused self-study time.",
       contentMarkdown:
-        "### Built for Serious Scholars\n\nEvery desk is outfitted with glare-free warm lighting, backup power, and high-speed fiber Wi-Fi so your study routine never drops.\n\n### Integrated Notes & Video Library\nPair your physical desk shift with Chapter One's protected lecture archive and free YouTube exam breakdowns.",
-      category: "Campus Tour",
-      tagsJson: JSON.stringify(["Kathmandu", "Study Room", "Campus Tour"]),
+        "### Structure Beats Last-Minute Cramming\n\nWhether you are preparing for **+2 NEB Physics & Math**, **CEE**, **IOE**, **CA**, or **Loksewa**, a realistic daily timetable beats erratic 14-hour cramming.\n\n### Sample Routine Inside Chapter One\n- **Morning (7 AM – 12 PM):** Toughest concept study & problem solving.\n- **Midday / Afternoon:** Subject tuition & classroom doubts.\n- **Evening (4 PM – 10 PM):** Revision, mock questions & locker storage before heading home.",
+      category: "Study Routine",
+      tagsJson: JSON.stringify(["Routine", "NEB", "Entrance Prep"]),
       readingMinutes: 4,
       galleryLayout: "AUTO_AI",
       status: "PUBLISHED",
@@ -392,68 +410,122 @@ async function main() {
     data: [
       {
         blogId: blog2.id,
-        url: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=1000&auto=format&fit=crop&q=80",
-        caption: "Collaborative group mentoring lounge",
-        altText: "Students studying together",
+        url: "/images/satdobato/blog-routine.png",
+        caption: "How to Build a Sustainable Daily Study Routine",
+        altText: "Study routine guide for students in Nepal",
         isCover: true,
         sortOrder: 0,
       },
       {
         blogId: blog2.id,
-        url: "https://images.unsplash.com/photo-1497633762265-9d179a990aa6?w=900&auto=format&fit=crop&q=80",
-        caption: "Silent Floor 1 Sanctuary",
-        altText: "Silent reading room",
+        url: "/images/satdobato/interior-bookshelves.jpg",
+        caption: "On-site wall reference library for daily revision",
+        altText: "Chapter One reference bookshelves",
         isCover: false,
         sortOrder: 1,
       },
     ],
   });
 
-  // Social Links & Showcase
+  const blog3 = await prisma.blogPost.create({
+    data: {
+      slug: "inside-chapter-one-satdobato-building-and-study-halls",
+      title: "Inside Chapter One Satdobato: Building Tour, Cubicles & Study Tips",
+      excerpt:
+        "Take a photo walk inside our olive-green Satdobato campus behind Sapana Ko Ghar — Fan & AC cubicles, lockers, corridor, and entrance landmarks.",
+      contentMarkdown:
+        "### Easy to Find Behind Sapana Ko Ghar\n\nLocated less than 50 meters from the main Satdobato road, look for the multi-story olive-green building and our midnight-navy & gold **CHAPTER ONE — STUDY ROOM & TUITION CENTER** signage.\n\n### Highlights Inside\n- **Forest-Green & White Interior:** Calming acoustics and clean tiled reading zones.\n- **Fan & AC Packages:** Transparent Rs. 3,000 (Fan) and Rs. 4,500 (AC) plans with lockers, kitchen, and parking.",
+      category: "Campus Tour",
+      tagsJson: JSON.stringify(["Satdobato", "Lalitpur", "Campus Tour"]),
+      readingMinutes: 4,
+      galleryLayout: "AUTO_AI",
+      status: "PUBLISHED",
+      authorId: adminUser.id,
+    },
+  });
+
+  await prisma.blogPhoto.createMany({
+    data: [
+      {
+        blogId: blog3.id,
+        url: "/images/satdobato/building-exterior.jpg",
+        caption: "Campus Building Exterior behind Sapana Ko Ghar, Satdobato",
+        altText: "Chapter One Satdobato building",
+        isCover: true,
+        sortOrder: 0,
+      },
+      {
+        blogId: blog3.id,
+        url: "/images/satdobato/entrance-signage.jpg",
+        caption: "Entrance Gate Signage & Glass Doors",
+        altText: "Chapter One entrance signboard",
+        isCover: false,
+        sortOrder: 1,
+      },
+      {
+        blogId: blog3.id,
+        url: "/images/satdobato/interior-corridor.jpg",
+        caption: "Signature Green & White Striped Study Hallway",
+        altText: "Chapter One hallway inside campus",
+        isCover: false,
+        sortOrder: 2,
+      },
+      {
+        blogId: blog3.id,
+        url: "/images/satdobato/blog-study-tips.png",
+        caption: "10 Effective Study Tips Poster",
+        altText: "Effective study tips graphic",
+        isCover: false,
+        sortOrder: 3,
+      },
+    ],
+  });
+
+  // Real Official Social Links & Showcase (@study.chapterone)
   await prisma.socialLink.createMany({
     data: [
       {
-        platform: "YOUTUBE",
-        label: "Chapter One Official",
-        handle: "@ChapterOneNepal",
-        url: "https://youtube.com",
-        followerCountText: "185K+ Subscribers",
+        platform: "FACEBOOK",
+        label: "Facebook Page",
+        handle: "@study.chapterone",
+        url: "https://www.facebook.com/study.chapterone",
+        followerCountText: "Chapter One - Study Room",
         isFeaturedInShowcase: true,
         sortOrder: 1,
       },
       {
         platform: "INSTAGRAM",
         label: "Instagram",
-        handle: "@chapterone.nepal",
-        url: "https://instagram.com",
-        followerCountText: "42K+ Followers",
+        handle: "@study.chapterone",
+        url: "https://www.instagram.com/study.chapterone",
+        followerCountText: "Campus Highlights",
         isFeaturedInShowcase: true,
         sortOrder: 2,
       },
       {
-        platform: "FACEBOOK",
-        label: "Facebook",
-        handle: "/ChapterOneAcademyNP",
-        url: "https://facebook.com",
-        followerCountText: "68K+ Community",
+        platform: "TIKTOK",
+        label: "TikTok",
+        handle: "@study.chapterone",
+        url: "https://www.tiktok.com/@study.chapterone",
+        followerCountText: "Daily Study Clips",
         isFeaturedInShowcase: true,
         sortOrder: 3,
       },
       {
-        platform: "TELEGRAM",
-        label: "Telegram Notes",
-        handle: "t.me/ChapterOneNotes",
-        url: "https://t.me",
-        followerCountText: "35K+ Aspirants",
+        platform: "YOUTUBE",
+        label: "Google 5.0★ Reviews",
+        handle: "14 Five-Star Reviews",
+        url: "https://share.google/ExZLFi6WiaVMDP9tr",
+        followerCountText: "5.0 ★ Verified",
         isFeaturedInShowcase: true,
         sortOrder: 4,
       },
       {
         platform: "WHATSAPP_CHANNEL",
-        label: "WhatsApp Desk",
-        handle: "+977 980-0000001",
-        url: "https://wa.me/9779800000001",
-        followerCountText: "Instant Support",
+        label: "WhatsApp Admissions",
+        handle: "01-5417111 • 9765012316",
+        url: "https://wa.me/9779765012316",
+        followerCountText: "Direct Campus Desk",
         isFeaturedInShowcase: true,
         sortOrder: 5,
       },
@@ -463,79 +535,80 @@ async function main() {
   await prisma.socialShowcaseItem.createMany({
     data: [
       {
-        platform: "INSTAGRAM",
-        title: "5:30 AM Morning Shift Inside Putalisadak",
-        postUrl: "https://instagram.com",
-        thumbnailUrl:
-          "https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&auto=format&fit=crop&q=80",
-        caption: "48 ergonomic desks locked in for Lok Sewa & CEE prep.",
-        publishedLabel: "Reel • 48K views",
+        platform: "FACEBOOK",
+        title: "Welcome Inside Chapter One Satdobato (Behind Sapana Ko Ghar)",
+        postUrl: "https://www.facebook.com/study.chapterone",
+        thumbnailUrl: "/images/satdobato/entrance-signage.jpg",
+        caption: "Open daily 7:00 AM – 10:00 PM • Call 01-5417111 / 9765012316.",
+        publishedLabel: "@study.chapterone • Campus Tour",
         sortOrder: 1,
       },
       {
-        platform: "YOUTUBE",
-        title: "Lok Sewa Constitution Articles Trick (15-Min Marathon)",
-        postUrl: "https://youtube.com",
-        thumbnailUrl:
-          "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=700&auto=format&fit=crop&q=80",
-        caption: "Free PDF notes attached inside Chapter One Resources.",
-        publishedLabel: "Video • 112K views",
+        platform: "INSTAGRAM",
+        title: "Curved Birch Cubicles & Peaceful Study Environment",
+        postUrl: "https://www.instagram.com/study.chapterone",
+        thumbnailUrl: "/images/satdobato/study-cubicles.jpg",
+        caption: "Dedicated Fan & AC zones built for serious learners.",
+        publishedLabel: "Reel • Satdobato Hall",
         sortOrder: 2,
       },
       {
         platform: "FACEBOOK",
-        title: "2082 IOE & CEE Top 50 Scholars Felicitation",
-        postUrl: "https://facebook.com",
-        thumbnailUrl:
-          "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=700&auto=format&fit=crop&q=80",
-        caption: "Celebrating student toppers at Putalisadak Campus.",
-        publishedLabel: "Album • 2.4K likes",
+        title: "Festive 20% Off — Fan Room & AC Room Packages",
+        postUrl: "https://chapteronestudyroom.blogspot.com/",
+        thumbnailUrl: "/images/satdobato/banner-hero.png",
+        caption: "Individual spaces, lockers, reference books, parking & kitchen.",
+        publishedLabel: "Official Offer Banner",
         sortOrder: 3,
       },
     ],
   });
 
-  // Study Shifts & 48 Desks
+  // Study Packages & Daily Shifts (Matching Real Brochure & Campus Hours 7 AM - 10 PM)
   const shiftData = [
     {
       code: "MORNING",
-      name: "Morning Focus",
-      timeRange: "06:00 AM – 12:00 PM",
-      startHour: 6,
-      endHour: 12,
-      monthlyPrice: 1800,
-      badgeText: "High Energy",
-      description: "Quiet morning hours with complimentary hot tea/coffee.",
+      name: "Morning / Half-Day",
+      timeRange: "07:00 AM – 02:30 PM",
+      startHour: 7,
+      endHour: 14,
+      monthlyPrice: 2250,
+      badgeText: "Promo Plan",
+      description:
+        "Quiet daytime study cubicle with charging socket, Wi-Fi, reference library & locker access.",
     },
     {
       code: "EVENING",
-      name: "Afternoon Shift",
-      timeRange: "12:00 PM – 06:00 PM",
-      startHour: 12,
-      endHour: 18,
-      monthlyPrice: 1900,
-      badgeText: "Peak Focus",
-      description: "Ideal for college students and post-class revision.",
+      name: "Afternoon / Evening",
+      timeRange: "02:30 PM – 10:00 PM",
+      startHour: 14,
+      endHour: 22,
+      monthlyPrice: 2250,
+      badgeText: "After College",
+      description:
+        "Ideal post-college & evening session under warm under-shelf desk lighting until 10:00 PM.",
     },
     {
       code: "NIGHT",
-      name: "Night Syndicate",
-      timeRange: "06:00 PM – 12:00 AM",
-      startHour: 18,
-      endHour: 24,
-      monthlyPrice: 2000,
-      badgeText: "Pin-Drop Silence",
-      description: "Warm eye-comfort reading lamps and 24/7 campus security.",
+      name: "Fan Room Full Day",
+      timeRange: "07:00 AM – 10:00 PM",
+      startHour: 7,
+      endHour: 22,
+      monthlyPrice: 3000,
+      badgeText: "Fan Zone Reg.",
+      description:
+        "Regular Rs. 3,000 package — full-day individual cubicle in Fan Zone (20% festive offer eligible).",
     },
     {
       code: "FULL_DAY_24X7",
-      name: "24x7 Dedicated Desk",
-      timeRange: "Round-the-Clock (24 Hours)",
-      startHour: 0,
-      endHour: 24,
-      monthlyPrice: 3500,
-      badgeText: "Reserved Desk",
-      description: "Permanent personal desk with locker & dedicated power socket.",
+      name: "AC Room Full Day",
+      timeRange: "07:00 AM – 10:00 PM",
+      startHour: 7,
+      endHour: 22,
+      monthlyPrice: 4500,
+      badgeText: "AC Zone Reg.",
+      description:
+        "Regular Rs. 4,500 package — climate-controlled AC hall with birch cubicle, locker & kitchen access.",
     },
   ];
 
@@ -554,15 +627,13 @@ async function main() {
     for (let col = 1; col <= 8; col++) {
       const isWindow = col === 1 || col === 8;
       const isLocker = r === 0 || r === 5;
-      const isDual = r === 2 && (col === 4 || col === 5);
       let tier = "STANDARD";
-      if (isDual) tier = "DUAL_MONITOR";
-      else if (isWindow) tier = "WINDOW_VIEW";
+      if (isWindow) tier = "WINDOW_VIEW";
       else if (isLocker) tier = "LOCKER_ATTACHED";
 
       const seat = await prisma.studySeat.create({
         data: {
-          branchId: kathmanduBranch.id,
+          branchId: satdobatoBranch.id,
           seatNumber: `${rows[r]}${col}`,
           floor: 1,
           row: rows[r],
@@ -570,46 +641,44 @@ async function main() {
           tier,
           hasPowerSocket: true,
           hasReadingLamp: true,
-          hasErgoChair: tier !== "STANDARD",
+          hasErgoChair: true,
         },
       });
 
-      const hash = (r * 8 + col) % 7;
-      if (hash === 2 || hash === 5) {
+      // Sample campus-assigned desk for the seeded demo student
+      if (rows[r] === "A" && col === 3) {
         await prisma.seatBooking.create({
           data: {
             userId: studentUser.id,
             seatId: seat.id,
-            shiftId: shiftMap["MORNING"],
+            shiftId: shiftMap["FULL_DAY_24X7"],
             startDate: new Date(),
             endDate: new Date(Date.now() + 30 * 24 * 60 * 60 * 1000),
-            monthlyAmount: 1800,
-            qrTokenSecret: `CH1-${seat.seatNumber}-MORNING`,
+            monthlyAmount: 4500,
+            qrTokenSecret: `CH1-SAT-${seat.seatNumber}-AC`,
           },
         });
       }
     }
   }
 
-  // Coaching Batches & Recorded Lectures (NO Zoom)
+  // Coaching Batches & Protected Recorded Lectures (School, +2 Science/Mgmt, Entrance)
   const b1 = await prisma.coachingBatch.create({
     data: {
-      title: "Lok Sewa Kharidar & Nayab Subba Foundation 2083",
-      targetExam: "Lok Sewa Aayog (PSC Nepal)",
-      instructorName: "Prof. Madhav Pokharel",
-      instructorTitle: "Governance Specialist (15+ yrs exp)",
-      instructorAvatar:
-        "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=200&auto=format&fit=crop&q=80",
-      mode: "ONLINE_HYBRID",
-      nextClassTitle: "Constitution of Nepal 2072 & Federal Governance",
-      nextClassTime: "Sun–Fri • 06:30 PM – 08:00 PM",
+      title: "+2 Science & Management Tuition (NEB Physics & Mathematics)",
+      targetExam: "+2 NEB / Grade 11 & 12",
+      instructorName: "Chapter One Senior Faculty",
+      instructorTitle: "NEB Concept & Numerical Specialists",
+      instructorAvatar: "/images/satdobato/logo.png",
+      mode: "OFFLINE_CAMPUS",
+      nextClassTitle: "NEB Calculus, Mechanics & Electrostatics Revision",
+      nextClassTime: "Daily Batches • Morning & Afternoon",
       nextClassDuration: 90,
       isLiveNow: false,
-      totalStudents: 280,
+      totalStudents: 85,
       monthlyFee: 3500,
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1541872703-74c5e44368f9?w=600&auto=format&fit=crop&q=80",
-      scheduleText: "Sun–Fri • Classroom + Recorded Portal",
+      thumbnailUrl: "/images/satdobato/banner-hero.png",
+      scheduleText: "Satdobato Classroom + Revision Vault",
     },
   });
 
@@ -621,83 +690,81 @@ async function main() {
     data: [
       {
         batchId: b1.id,
-        title: "Fundamental Rights & Constitutional Remedies (Part 3)",
-        subject: "Nepali Polity & Law",
-        durationLabel: "1 hr 24 mins",
-        recordedDate: "28 Mangsir 2083",
-        streamUrl: "demo://constitutional-part-3",
+        title: "NEB Physics: Gauss Law & Electrostatic Numericals Drill",
+        subject: "+2 Physics",
+        durationLabel: "1 hr 15 mins",
+        recordedDate: "Satdobato Hall Session",
+        streamUrl: "demo://neb-physics-gauss",
         allowOfflineSave: true,
         hasNotesAttached: true,
-        notesTitle: "Constitution_Part3_Handwritten_Notes.pdf",
+        notesTitle: "NEB_Physics_Formula_Sheet.pdf",
       },
       {
         batchId: b1.id,
-        title: "IQ & Quantitative Aptitude Shortcuts for First Paper",
-        subject: "IQ & Reasoning",
-        durationLabel: "1 hr 10 mins",
-        recordedDate: "25 Mangsir 2083",
-        streamUrl: "demo://iq-aptitude",
+        title: "NEB Mathematics & IQ: Fast Integral & Entrance Shortcuts",
+        subject: "+2 / Entrance Math",
+        durationLabel: "1 hr 05 mins",
+        recordedDate: "Satdobato Hall Session",
+        streamUrl: "demo://neb-math-shortcuts",
         allowOfflineSave: true,
         hasNotesAttached: true,
-        notesTitle: "IQ_Rapid_Tricks_Workbook.pdf",
+        notesTitle: "NEB_Calculus_Revision_Notes.pdf",
       },
     ],
   });
 
   await prisma.coachingBatch.create({
     data: {
-      title: "IOE Engineering & CEE Medical Entrance Intensive",
-      targetExam: "IOE / CEE Nepal 2083",
-      instructorName: "Er. Subash Koirala",
-      instructorTitle: "Pulchowk Campus Alum • Physics & Calculus",
-      instructorAvatar:
-        "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=200&auto=format&fit=crop&q=80",
-      mode: "OFFLINE_CAMPUS",
-      nextClassTitle: "Electrostatics & Gauss Law Multi-Concept Numericals",
-      nextClassTime: "Sun–Fri • 07:00 AM – 09:00 AM",
-      nextClassDuration: 120,
+      title: "School (Class 6–10 SEE) & Entrance Study Hub (Loksewa / IOE / Medical / CA)",
+      targetExam: "Class 6–Bachelor & Competitive Prep",
+      instructorName: "Chapter One Academic Team",
+      instructorTitle: "All Subjects Tuition & Competitive Mentors",
+      instructorAvatar: "/images/satdobato/logo.png",
+      mode: "ONLINE_HYBRID",
+      nextClassTitle: "Board & Competitive Strategy + Concept Building",
+      nextClassTime: "Sun–Fri • Flexible School & College Slots",
+      nextClassDuration: 90,
       isLiveNow: false,
-      totalStudents: 215,
-      monthlyFee: 4500,
-      thumbnailUrl:
-        "https://images.unsplash.com/photo-1635070041078-e363dbe005cb?w=600&auto=format&fit=crop&q=80",
-      scheduleText: "Sun–Fri • 07:00 AM – 09:00 AM",
+      totalStudents: 110,
+      monthlyFee: 3000,
+      thumbnailUrl: "/images/satdobato/study-cubicles.jpg",
+      scheduleText: "Satdobato Campus • 7:00 AM – 10:00 PM",
     },
   });
 
   await prisma.noteResource.createMany({
     data: [
       {
-        title: "Lok Sewa GK & Samasamayik 2083 Master Compendium",
-        exam: "Lok Sewa Aayog",
-        subject: "General Knowledge",
-        type: "HANDWRITTEN_NOTES",
-        pagesCount: 54,
-        fileSize: "5.8 MB",
-        isFree: true,
-        downloadCount: 4120,
-        youtubeVideoId: "yt-np-1",
-      },
-      {
-        title: "IOE & CEE Physics High-Yield Formula Handbook",
-        exam: "IOE / CEE Entrance",
-        subject: "Physics",
+        title: "NEB +2 Physics & Mathematics High-Yield Formula Handbook",
+        exam: "+2 NEB / IOE / CEE",
+        subject: "Physics & Math",
         type: "FORMULA_SHEET",
-        pagesCount: 24,
+        pagesCount: 28,
         fileSize: "2.4 MB",
         isFree: true,
-        downloadCount: 6890,
-        youtubeVideoId: "yt-np-2",
+        downloadCount: 1840,
+        youtubeVideoId: "yt-ch1-1",
       },
       {
-        title: "10-Year Solved CEE Biology & Zoology Question Bank",
-        exam: "CEE Medical",
-        subject: "Biology",
+        title: "How to Concentrate & Build a Study Routine (Chapter One Guide)",
+        exam: "SEE / +2 / Entrance",
+        subject: "Study Strategy",
+        type: "HANDWRITTEN_NOTES",
+        pagesCount: 16,
+        fileSize: "1.8 MB",
+        isFree: true,
+        downloadCount: 2410,
+        youtubeVideoId: "yt-ch1-2",
+      },
+      {
+        title: "Loksewa, IOE & CA Rapid Practice Question Bank",
+        exam: "Loksewa / IOE / CA",
+        subject: "Aptitude & Core",
         type: "PYQ_SOLUTION",
-        pagesCount: 98,
-        fileSize: "11.2 MB",
-        isFree: false,
-        downloadCount: 1940,
+        pagesCount: 64,
+        fileSize: "6.1 MB",
+        isFree: true,
+        downloadCount: 1320,
       },
     ],
   });
@@ -705,36 +772,36 @@ async function main() {
   await prisma.examAlert.createMany({
     data: [
       {
-        examName: "Lok Sewa Aayog — Nayab Subba",
-        conductingBody: "Public Service Commission Nepal",
-        category: "GOVT_CIVIL",
-        applicationDeadline: "2083 Poush 28",
-        admitCardDate: "2083 Magh 20",
-        examDate: "2083 Falgun 09",
-        resultDate: "2083 Chaitra 15",
-        officialNotificationUrl: "https://psc.gov.np",
-        status: "REGISTRATION_OPEN",
-      },
-      {
-        examName: "MECEE-BL (CEE Medical Entrance)",
-        conductingBody: "Medical Education Commission",
-        category: "MEDICAL",
-        applicationDeadline: "2083 Magh 15",
-        admitCardDate: "2083 Falgun 10",
-        examDate: "2083 Falgun 22",
-        resultDate: "2083 Chaitra 05",
-        officialNotificationUrl: "https://mec.gov.np",
+        examName: "NEB +2 Final Board Examination",
+        conductingBody: "National Examination Board (NEB)",
+        category: "+2 BOARD",
+        applicationDeadline: "Campus Desk Support",
+        admitCardDate: "Baishakh",
+        examDate: "Baishakh / Jestha",
+        resultDate: "Shrawan",
+        officialNotificationUrl: "https://neb.gov.np",
         status: "UPCOMING",
       },
       {
-        examName: "IOE BE/B.Arch Entrance Exam",
-        conductingBody: "Institute of Engineering, TU",
-        category: "ENGINEERING",
-        applicationDeadline: "2083 Bhadra 15",
-        admitCardDate: "2083 Bhadra 25",
-        examDate: "2083 Ashoj 04",
-        resultDate: "2083 Ashoj 18",
+        examName: "IOE & CEE Entrance Preparation",
+        conductingBody: "TU IOE / Medical Education Commission",
+        category: "ENTRANCE",
+        applicationDeadline: "Ongoing Study Batches",
+        admitCardDate: "Per Official Notice",
+        examDate: "2083 Intake",
+        resultDate: "Merit List",
         officialNotificationUrl: "https://entrance.ioe.edu.np",
+        status: "REGISTRATION_OPEN",
+      },
+      {
+        examName: "Lok Sewa & CA Foundation Cycles",
+        conductingBody: "PSC Nepal / ICAN",
+        category: "COMPETITIVE",
+        applicationDeadline: "Year-Round Seats",
+        admitCardDate: "Scheduled",
+        examDate: "Monthly Mock Cycles",
+        resultDate: "Per Notice",
+        officialNotificationUrl: "https://psc.gov.np",
         status: "UPCOMING",
       },
     ],
@@ -743,63 +810,61 @@ async function main() {
   await prisma.youTubeVideo.createMany({
     data: [
       {
-        videoCode: "yt-np-1",
-        title: "Nepal Current Affairs & Budget 2083/84 Revision",
-        thumbnailUrl:
-          "https://images.unsplash.com/photo-1434030216411-0b793f4b4173?w=600&auto=format&fit=crop&q=80",
-        viewsLabel: "118K views",
-        publishedText: "4 days ago",
-        duration: "32:14",
-        category: "Lok Sewa GK",
+        videoCode: "yt-ch1-1",
+        title: "Inside Chapter One Satdobato: Study Cubicles & Amenities",
+        thumbnailUrl: "/images/satdobato/study-cubicles.jpg",
+        viewsLabel: "Featured Campus",
+        publishedText: "Satdobato, Lalitpur",
+        duration: "02:30",
+        category: "Campus Tour",
       },
       {
-        videoCode: "yt-np-2",
-        title: "Top 50 IOE & CEE Physics Numericals Solved",
-        thumbnailUrl:
-          "https://images.unsplash.com/photo-1509228468518-180dd4864904?w=600&auto=format&fit=crop&q=80",
-        viewsLabel: "76K views",
-        publishedText: "1 week ago",
-        duration: "58:40",
-        category: "Entrance Marathon",
+        videoCode: "yt-ch1-2",
+        title: "How to Concentrate on Studies & Make a Working Routine",
+        thumbnailUrl: "/images/satdobato/blog-concentrate.png",
+        viewsLabel: "Official Study Guide",
+        publishedText: "Chapter One Blog",
+        duration: "10 Tips",
+        category: "Study Strategy",
       },
       {
-        videoCode: "yt-np-3",
-        title: "Constitution of Nepal 2072 Memory Tricks",
-        thumbnailUrl:
-          "https://images.unsplash.com/photo-1457369804613-52c61a468e7d?w=600&auto=format&fit=crop&q=80",
-        viewsLabel: "194K views",
-        publishedText: "2 weeks ago",
-        duration: "41:20",
-        category: "Governance",
+        videoCode: "yt-ch1-3",
+        title: "School Level to +2 Science & Entrance Study Roadmap",
+        thumbnailUrl: "/images/satdobato/banner-hero.png",
+        viewsLabel: "Academic Briefing",
+        publishedText: "Satdobato Tuition",
+        duration: "Guide",
+        category: "Tuition & Prep",
       },
     ],
   });
 
+  // Real Google Maps Verified Reviewer Feedback (5.0★)
   await prisma.testimonial.createMany({
     data: [
       {
-        studentName: "Prashant Paudel",
-        examAndRank: "IOE Pulchowk Rank 24",
+        studentName: "Ram Ajay Yadav",
+        examAndRank: "Google 5.0★ Verified Reviewer",
         quote:
-          "Joining a 24x7 desk at Chapter One Putalisadak transformed my consistency. Zero noise and zero power interruptions.",
+          "Peaceful, clean, and comfortable study environment behind Sapana Ko Ghar in Satdobato — zero distraction for serious exam preparation.",
         vertical: "STUDY_SPACE",
         rating: 5,
         sortOrder: 1,
       },
       {
-        studentName: "Sushmita Adhikari",
-        examAndRank: "Lok Sewa Section Officer",
+        studentName: "Pravash Ghimire",
+        examAndRank: "Google 5.0★ Verified Reviewer",
         quote:
-          "The YouTube notes combined with Chapter One's recorded revision sessions helped me master the entire Constitution rapidly.",
+          "Well-lit curved cubicles, lockers, and focused academic atmosphere that makes 10+ hour daily study effortless.",
         vertical: "COACHING",
         rating: 5,
         sortOrder: 2,
       },
       {
-        studentName: "Roshan Karki",
-        examAndRank: "CEE MBBS Scholarship",
+        studentName: "Puso Yadav",
+        examAndRank: "Google 5.0★ Verified Reviewer",
         quote:
-          "Having a reserved study seat plus weekly mock evaluations kept me ahead throughout my preparation.",
+          "Great location near Satdobato main road with supportive tuition guidance and helpful staff.",
         vertical: "MENTORSHIP",
         rating: 5,
         sortOrder: 3,
@@ -810,23 +875,21 @@ async function main() {
   await prisma.facultyMember.createMany({
     data: [
       {
-        name: "Prof. Madhav Pokharel",
-        designation: "Lead Mentor — Lok Sewa & Public Administration",
-        bio: "15+ years mentoring civil service aspirants across Nepal.",
-        subjects: "Nepali Polity, Governance, Public Management",
-        experienceYears: 15,
-        avatarUrl:
-          "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=300&auto=format&fit=crop&q=80",
+        name: "Chapter One — +2 Science & Math Faculty",
+        designation: "NEB Physics, Mathematics & Entrance Instructors",
+        bio: "Dedicated classroom educators helping Class 11/12, SEE, and entrance aspirants build strong problem-solving fundamentals.",
+        subjects: "NEB Mathematics, Physics, Entrance Numericals",
+        experienceYears: 10,
+        avatarUrl: "/images/satdobato/logo.png",
         sortOrder: 1,
       },
       {
-        name: "Er. Subash Koirala",
-        designation: "Head of Science & Engineering Entrance",
-        bio: "IOE Pulchowk alumnus specializing in high-speed problem solving.",
-        subjects: "Physics, Applied Calculus, Mechanics",
-        experienceYears: 9,
-        avatarUrl:
-          "https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=300&auto=format&fit=crop&q=80",
+        name: "Chapter One — School & Foundation Mentors",
+        designation: "Class 6 to Bachelor Subject Specialists",
+        bio: "Personalized concept support for school students, +2 Management, CA Foundation, and university courses.",
+        subjects: "Science, Accountancy, Economics, Foundation Subjects",
+        experienceYears: 8,
+        avatarUrl: "/images/satdobato/logo.png",
         sortOrder: 2,
       },
     ],
@@ -835,23 +898,23 @@ async function main() {
   await prisma.faqItem.createMany({
     data: [
       {
-        question: "How does seat assignment work in the Chapter One Self-Study Sanctuary?",
+        question: "Where is Chapter One Study Room located and what are the hours?",
         answer:
-          "Browse our study shift plans online and inquire on WhatsApp or visit our Putalisadak desk — Chapter One assigns your dedicated study seat directly.",
+          "We are located in Satdobato, Lalitpur (behind Sapana Ko Ghar, less than 50m from the main road). We are open daily from 7:00 AM to 10:00 PM.",
         category: "STUDY_ROOM",
         sortOrder: 1,
       },
       {
-        question: "Can I save online coaching videos to watch later without internet?",
+        question: "What are the Fan Room and AC Room fees, and how is a desk allotted?",
         answer:
-          "Yes. Our coaching player lets you save lectures inside the browser app cache for offline revision, while external downloads and screenshots are blocked.",
-        category: "DRM_TECH",
+          "Regular monthly packages are Rs. 3,000 for Fan Room and Rs. 4,500 for AC Room (check our active 20% festive offer). No online booking is needed — contact 01-5417111 or WhatsApp 9765012316 and our campus desk assigns your cubicle.",
+        category: "STUDY_ROOM",
         sortOrder: 2,
       },
       {
-        question: "How do admissions and inquiries work?",
+        question: "What tuition classes and entrance preparation do you offer?",
         answer:
-          "Submit your inquiry from any page to save your request and connect directly with our Putalisadak campus desk via WhatsApp.",
+          "We offer academic tuition from Class 6 to Bachelor (all subjects), specialized +2 Science & Management (NEB Mathematics & Physics), plus study zones tailored for Loksewa, IOE, Medical, and CA aspirants.",
         category: "GENERAL",
         sortOrder: 3,
       },
@@ -861,20 +924,20 @@ async function main() {
   await prisma.jobOpening.createMany({
     data: [
       {
-        title: "Senior CEE Biology / Chemistry Faculty",
-        department: "Academic Coaching",
-        location: "Putalisadak, Kathmandu",
-        employmentType: "Full-time",
+        title: "+2 NEB Physics & Mathematics Tuition Instructor",
+        department: "Tuition Centre",
+        location: "Satdobato, Lalitpur",
+        employmentType: "Part-time / Full-time",
         description:
-          "Conduct classroom & recorded sessions, author notes PDFs, and mentor entrance aspirants.",
+          "Lead small-batch +2 Science & Management tuition classes with clear concept explanations and regular problem sets.",
       },
       {
-        title: "Evening Study Sanctuary Operations Coordinator",
+        title: "Study Sanctuary Front-Desk Coordinator",
         department: "Campus Operations",
-        location: "Putalisadak, Kathmandu",
+        location: "Satdobato, Lalitpur",
         employmentType: "Full-time",
         description:
-          "Maintain reading hall silence discipline, biometric desk pass check-ins, and student assistance.",
+          "Welcome walk-in students behind Sapana Ko Ghar, maintain silent hall discipline, and manage cubicle & locker allotments (7 AM – 10 PM shifts).",
       },
     ],
   });
@@ -885,34 +948,34 @@ async function main() {
         slug: "privacy-policy",
         title: "Privacy Policy & Data Protection",
         contentMarkdown:
-          "### Data Usage\nChapter One collects your name, phone number, and email strictly for study seat allotment, coaching access, and forensic anti-piracy watermarking.",
+          "### Data Usage\nChapter One Study Room (Satdobato, Lalitpur) collects your name and phone number strictly for desk allotment, tuition admission follow-up via WhatsApp, and student portal security.",
       },
       {
         slug: "terms",
-        title: "Terms of Service & Academic Code",
+        title: "Terms of Service & Study Room Code",
         contentMarkdown:
-          "### Campus Conduct\nSilence must be maintained inside reading zones at all times. Attempting to record, screenshot, or redistribute protected lectures is strictly prohibited.",
+          "### Campus Conduct\nPin-drop silence must be maintained inside reading cubicles at all times (7:00 AM – 10:00 PM). Attempting to capture or redistribute protected portal materials is strictly prohibited.",
       },
     ],
   });
 
   await prisma.inquiry.create({
     data: {
-      studentName: "Rabin Basnet",
-      phone: "+9779849001122",
-      email: "rabin@example.com",
-      branchId: kathmanduBranch.id,
+      studentName: "Sujan Maharjan",
+      phone: "+9779841002233",
+      email: "sujan@example.com",
+      branchId: satdobatoBranch.id,
       vertical: "STUDY_SPACE",
-      targetExam: "Lok Sewa Nayab Subba",
-      preferredMode: "Morning Focus Shift",
-      message: "Looking for a Morning Shift desk starting this Sunday.",
+      targetExam: "IOE / +2 Science",
+      preferredMode: "AC Room Package (20% Offer)",
+      message: "Looking to visit behind Sapana Ko Ghar tomorrow morning for an AC study cubicle.",
       sourcePage: "/inquiry",
       whatsappSent: true,
       status: "NEW",
     },
   });
 
-  console.log("Database seed completed successfully.");
+  console.log("Database seed (Chapter One Satdobato) completed successfully.");
 }
 
 main()

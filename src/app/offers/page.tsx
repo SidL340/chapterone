@@ -6,9 +6,9 @@ import { Megaphone, Sparkles, Clock, MessageCircle, ArrowRight } from "lucide-re
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Offers, Scholarships & Campus Notices | Chapter One Nepal",
+  title: "Offers & Notices | Chapter One Study Room Satdobato",
   description:
-    "Active early-bird discounts, scholarship batches, hostel+study bundles, and official campus notices from Chapter One.",
+    "Active Festive 20% Off study room packages, Fan & AC cubicle offers, and official notices from Chapter One Satdobato.",
 };
 
 export default async function OffersPage() {
@@ -24,7 +24,7 @@ export default async function OffersPage() {
     prisma.siteSettings.findUnique({ where: { id: "default" } }),
   ]);
 
-  const waNumber = settings?.admissionsWhatsapp || "9779800000001";
+  const waNumber = settings?.admissionsWhatsapp || "9779765012316";
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
@@ -37,7 +37,7 @@ export default async function OffersPage() {
           Official Offers & Admissions Notices
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Claim seasonal fee rebates, combined Study Room + Hostel bundles, and early-bird coaching scholarships directly via WhatsApp.
+          Explore active seasonal offers including 20% off study room packages and special Satdobato admission notices directly via WhatsApp.
         </p>
       </div>
 

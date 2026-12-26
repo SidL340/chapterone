@@ -32,7 +32,7 @@ export default async function ServicesPage({
   ]);
 
   const aiConfig = parseAiDesignConfig(settings?.aiDesignConfigJson);
-  const waNumber = settings?.admissionsWhatsapp || "9779800000001";
+  const waNumber = settings?.admissionsWhatsapp || "9779765012316";
   const categories = ["ALL", "STUDY_SPACE", "COACHING", "MENTORSHIP", "LOCKER"];
 
   return (

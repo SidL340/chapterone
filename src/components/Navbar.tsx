@@ -4,7 +4,6 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useState, useEffect } from "react";
 import {
-  BookOpen,
   Armchair,
   GraduationCap,
   FileText,
@@ -60,18 +59,18 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
               <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
-              Putalisadak Campus Open 24/7
+              Satdobato, Lalitpur • Daily 7:00 AM – 10:00 PM
             </span>
             <span className="text-oxford-700">|</span>
-            <span>Silent Study Desks • Online & Offline Tuition • Free YouTube Notes</span>
+            <span>Fan &amp; AC Study Cubicles • School to Entrance Tuition • 5.0★ Rated</span>
           </div>
           <div className="flex items-center gap-4">
             <a
-              href="tel:+9779800000001"
+              href="tel:+9779765012316"
               className="flex items-center gap-1 hover:text-brass-400 transition-colors"
             >
               <Phone className="w-3 h-3 text-brass-400" />
-              <span>+977 980-0000001</span>
+              <span>01-5417111 • 9765012316</span>
             </a>
             <span className="text-oxford-700">|</span>
             <Link href="/inquiry" className="text-brass-400 hover:underline font-semibold">
@@ -82,17 +81,11 @@ export default function Navbar() {
 
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
-            <div className="w-8 h-8 sm:w-9 sm:h-9 rounded-lg bg-gradient-to-br from-brass-500 to-oxford-800 border border-brass-400/40 flex items-center justify-center shadow-md">
-              <BookOpen className="w-4 h-4 text-amber-100" />
-            </div>
-            <div>
-              <span className="font-serif text-base sm:text-lg tracking-tight text-slate-50 font-bold block leading-none">
-                CHAPTER ONE
-              </span>
-              <span className="text-[9px] text-slate-400 font-mono tracking-wider uppercase">
-                Study Sanctuary & Academy
-              </span>
-            </div>
+            <img
+              src="/images/satdobato/logo.png"
+              alt="Chapter One Study Room Satdobato"
+              className="h-10 w-auto rounded-lg border border-brass-400/35 shadow-md object-contain"
+            />
           </Link>
 
           <nav className="hidden lg:flex items-center gap-1">

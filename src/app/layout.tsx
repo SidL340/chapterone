@@ -5,16 +5,15 @@ import Footer from "@/components/Footer";
 import SplashOfferOverlay from "@/components/SplashOfferOverlay";
 
 export const metadata: Metadata = {
-  title: "Chapter One Nepal | 24/7 Self-Study Sanctuary, Coaching & Notes",
+  title: "Chapter One Satdobato | Study Room & Tuition Centre, Lalitpur",
   description:
-    "Nepal's unified academic hub featuring silent 24/7 shift-based study desks, online & offline coaching with protected video playback, and free YouTube notes.",
+    "Focused Fan & AC study cubicles, lockers, reference books, and School to Entrance tuition behind Sapana Ko Ghar, Satdobato. Daily 7:00 AM – 10:00 PM.",
   keywords: [
-    "study room kathmandu",
-    "reading room nepal",
-    "chapter one",
-    "lok sewa coaching",
-    "cee ioe coaching",
-    "desk booking",
+    "chapter one study room satdobato",
+    "study room lalitpur",
+    "tuition centre satdobato",
+    "loksewa ioe medical study room",
+    "chapter one lalitpur",
   ],
 };
 

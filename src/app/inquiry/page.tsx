@@ -26,7 +26,7 @@ export default async function InquiryPage() {
           Start Your Chapter One Inquiry
         </h1>
         <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
-          Need help choosing a quiet study shift or coaching batch? Submit this short form and connect directly with our Putalisadak desk on WhatsApp.
+          Need help picking a Fan or AC study room plan or Class 6–Bachelor / Entrance tuition batch? Submit this form and connect directly with our Satdobato desk on WhatsApp.
         </p>
       </div>
 
@@ -34,22 +34,22 @@ export default async function InquiryPage() {
         <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 flex items-center gap-3">
           <Armchair className="w-5 h-5 text-brass-400 shrink-0" />
           <div>
-            <p className="font-bold text-slate-100">Study Room Shifts</p>
-            <p className="text-slate-400">From Rs. 1,800/mo</p>
+            <p className="font-bold text-slate-100">Fan &amp; AC Study Rooms</p>
+            <p className="text-slate-400">Fan Rs. 3,000 • AC Rs. 4,500</p>
           </div>
         </div>
         <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 flex items-center gap-3">
           <GraduationCap className="w-5 h-5 text-rose-400 shrink-0" />
           <div>
-            <p className="font-bold text-slate-100">Online & Offline Tuition</p>
-            <p className="text-slate-400">Protected Video Vault</p>
+            <p className="font-bold text-slate-100">Tuition &amp; Entrance Prep</p>
+            <p className="text-slate-400">Class 6–Bachelor • +2 • Entrance</p>
           </div>
         </div>
         <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 flex items-center gap-3">
           <FileText className="w-5 h-5 text-sky-400 shrink-0" />
           <div>
-            <p className="font-bold text-slate-100">YouTube & Notes</p>
-            <p className="text-slate-400">Lok Sewa • CEE • IOE</p>
+            <p className="font-bold text-slate-100">Reference Books &amp; Notes</p>
+            <p className="text-slate-400">Loksewa • IOE • Medical • CA</p>
           </div>
         </div>
       </div>

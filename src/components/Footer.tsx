@@ -1,46 +1,57 @@
 import Link from "next/link";
-import { BookOpen, Phone, Mail, MapPin, Youtube, Send, ShieldCheck } from "lucide-react";
+import { Phone, MapPin, ShieldCheck, Globe, Share2, Star, Clock } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-oxford-800 bg-oxford-950 text-slate-400">
+    <footer className="border-t-2 border-sanctuary-forest bg-oxford-950 text-slate-400">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
-            <Link href="/" className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-brass-500 to-oxford-800 border border-brass-400/40 flex items-center justify-center">
-                <BookOpen className="w-4 h-4 text-amber-100" />
-              </div>
-              <span className="font-serif text-lg tracking-tight text-slate-100 font-bold">
-                CHAPTER ONE
-              </span>
+            <Link href="/" className="inline-block">
+              <img
+                src="/images/satdobato/logo.png"
+                alt="Chapter One Study Room Satdobato"
+                className="h-11 w-auto rounded-lg border border-brass-400/35 object-contain"
+              />
             </Link>
-            <p className="text-xs text-slate-400 leading-relaxed">
-              Silent 24/7 reading sanctuary, protected online/offline coaching, and curated YouTube exam resources in Kathmandu.
+            <p className="text-xs text-slate-300 font-serif italic">
+              &ldquo;Every Great Journey Begins with Chapter One&rdquo;
             </p>
-            <div className="flex items-center gap-2.5 pt-1">
+            <p className="text-xs text-slate-400 leading-relaxed">
+              Quiet Fan &amp; AC individual study cubicles, lockers, reference books, and School to Entrance tuition behind Sapana Ko Ghar, Satdobato.
+            </p>
+            <div className="flex items-center gap-2 pt-1">
               <a
-                href="https://youtube.com"
-                target="_blank"
-                rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-rose-400 hover:text-white hover:bg-rose-600 transition-colors"
-                title="YouTube"
-              >
-                <Youtube className="w-4 h-4" />
-              </a>
-              <a
-                href="https://t.me"
+                href="https://www.facebook.com/study.chapterone"
                 target="_blank"
                 rel="noreferrer"
                 className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-sky-400 hover:text-white hover:bg-sky-600 transition-colors"
-                title="Telegram"
+                title="Facebook @study.chapterone"
               >
-                <Send className="w-4 h-4" />
+                <Share2 className="w-4 h-4" />
               </a>
               <a
-                href="tel:+9779800000001"
+                href="https://share.google/ExZLFi6WiaVMDP9tr"
+                target="_blank"
+                rel="noreferrer"
+                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-amber-400 hover:text-white hover:bg-amber-600 transition-colors"
+                title="Google Reviews (5.0★)"
+              >
+                <Star className="w-4 h-4" />
+              </a>
+              <a
+                href="https://chapteronestudyroom.blogspot.com/"
+                target="_blank"
+                rel="noreferrer"
                 className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-emerald-400 hover:text-white hover:bg-emerald-600 transition-colors"
-                title="Call Admissions"
+                title="Official Blog"
+              >
+                <Globe className="w-4 h-4" />
+              </a>
+              <a
+                href="tel:+9779765012316"
+                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-brass-400 hover:text-white hover:bg-brass-600 transition-colors"
+                title="Call 9765012316"
               >
                 <Phone className="w-4 h-4" />
               </a>
@@ -54,22 +65,22 @@ export default function Footer() {
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/services" className="hover:text-brass-300">
-                  Services & Facilities
+                  Services &amp; Facilities
                 </Link>
               </li>
               <li>
                 <Link href="/study-space" className="hover:text-brass-300">
-                  Study Space & Plans
+                  Study Room (Fan &amp; AC)
                 </Link>
               </li>
               <li>
                 <Link href="/coaching" className="hover:text-brass-300">
-                  Coaching & Video Vault
+                  Tuition &amp; Protected Vault
                 </Link>
               </li>
               <li>
                 <Link href="/offers" className="hover:text-brass-300">
-                  Offers & Notices
+                  20% Festive Offer &amp; Notices
                 </Link>
               </li>
             </ul>
@@ -77,22 +88,22 @@ export default function Footer() {
 
           <div>
             <h4 className="font-serif text-xs font-semibold text-slate-100 mb-3 tracking-wide uppercase">
-              Resources & Info
+              Resources &amp; Info
             </h4>
             <ul className="space-y-2 text-xs">
               <li>
                 <Link href="/blogs" className="hover:text-brass-300">
-                  Blogs & Articles
+                  Study Blogs &amp; Tips
                 </Link>
               </li>
               <li>
                 <Link href="/resources" className="hover:text-brass-300">
-                  Notes & Exam Alerts
+                  Notes &amp; Exam Alerts
                 </Link>
               </li>
               <li>
                 <Link href="/about" className="hover:text-brass-300">
-                  About & Faculty
+                  About &amp; Reviews
                 </Link>
               </li>
               <li>
@@ -110,20 +121,20 @@ export default function Footer() {
 
           <div>
             <h4 className="font-serif text-xs font-semibold text-slate-100 mb-3 tracking-wide uppercase">
-              Campus & Support
+              Satdobato Campus
             </h4>
             <ul className="space-y-2 text-xs">
               <li className="flex items-start gap-2">
                 <MapPin className="w-3.5 h-3.5 text-brass-400 shrink-0 mt-0.5" />
-                <span>Putalisadak Chowk, Kathmandu, Nepal</span>
+                <span>Satdobato, Lalitpur (Behind Sapana Ko Ghar)</span>
               </li>
               <li className="flex items-center gap-2">
                 <Phone className="w-3.5 h-3.5 text-brass-400 shrink-0" />
-                <span>+977 01-4438291</span>
+                <span className="font-mono">01-5417111 • 9765012316</span>
               </li>
               <li className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-brass-400 shrink-0" />
-                <span>admissions@chapterone.edu.np</span>
+                <Clock className="w-3.5 h-3.5 text-brass-400 shrink-0" />
+                <span>Daily: 7:00 AM – 10:00 PM</span>
               </li>
               <li className="pt-1">
                 <Link
@@ -139,7 +150,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-8 pt-5 border-t border-oxford-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-3">
-          <p>© {new Date().getFullYear()} Chapter One Nepal. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} Chapter One Study Room, Satdobato. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/legal/privacy-policy" className="hover:text-white">
               Privacy
@@ -148,7 +159,7 @@ export default function Footer() {
               Terms
             </Link>
             <Link href="/contact" className="hover:text-white">
-              Campus Map
+              Satdobato Map
             </Link>
             <Link href="/admin" className="text-brass-400 hover:underline font-mono">
               Admin CMS

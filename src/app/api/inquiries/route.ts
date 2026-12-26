@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
       branch?.whatsappNumber ||
       settings?.admissionsWhatsapp ||
       process.env.WHATSAPP_ADMISSIONS_NUMBER ||
-      "9779800000001";
+      "9779765012316";
 
     const whatsappSummary = [
       `Namaste Chapter One! New Inquiry:`,

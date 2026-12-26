@@ -33,7 +33,7 @@ export default async function AboutPage() {
           Built for Disciplined Scholars Across Nepal
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Chapter One brings together quiet 24/7 self-study rooms, senior examination faculty, and safe, nutritious boys hostel living under one roof in Kathmandu.
+          Every Great Journey Begins with Chapter One. Located behind Sapana Ko Ghar in Satdobato, Lalitpur, we unite peaceful Fan &amp; AC reading cubicles, reference libraries, and School to Entrance tuition under one roof.
         </p>
       </div>
 

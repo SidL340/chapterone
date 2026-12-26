@@ -44,8 +44,41 @@ interface SeatMatrixProps {
   initialShifts?: ApiShift[];
 }
 
+const SATDOBATO_PHOTOS = [
+  {
+    src: "/images/satdobato/study-cubicles.jpg",
+    title: "Inside Study Hall (AC & Fan Zones)",
+    caption: "Individual curved wood partitions with warm under-shelf lamps",
+  },
+  {
+    src: "/images/satdobato/building-exterior.jpg",
+    title: "Campus Building Exterior",
+    caption: "Olive-green building behind Sapana Ko Ghar (<50m from main road)",
+  },
+  {
+    src: "/images/satdobato/entrance-signage.jpg",
+    title: "Main Entrance Door",
+    caption: "Chapter One Study Room & Tuition Center entrance",
+  },
+  {
+    src: "/images/satdobato/interior-bookshelves.jpg",
+    title: "Wall Reference Bookshelves",
+    caption: "Forest-green & white striped walls with reference textbooks",
+  },
+  {
+    src: "/images/satdobato/interior-corridor.jpg",
+    title: "Quiet Study Hallway",
+    caption: "Acoustic partition corridor with natural daylight",
+  },
+  {
+    src: "/images/satdobato/brochure.jpg",
+    title: "Official Brochure & Packages",
+    caption: "Fan Room Rs. 3,000 • AC Room Rs. 4,500 • School to Entrance Tuition",
+  },
+];
+
 export default function SeatMatrix({
-  whatsappNumber = "9779800000001",
+  whatsappNumber = "9779765012316",
   studyServices = [],
   initialShifts = [],
 }: SeatMatrixProps) {
@@ -72,25 +105,25 @@ export default function SeatMatrix({
 
   return (
     <div className="w-full space-y-12">
-      {/* Study Shift Plans Showcase (Pricing kept, No Self-Booking) */}
+      {/* Study Room Packages Showcase (Fan & AC Rooms + Timings) */}
       <div className="space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
           <div>
             <span className="text-[11px] font-mono uppercase tracking-widest text-brass-400 font-bold">
-              Shift Plans & Tuition Rates
+              Packages &amp; Timings (Festive 20% Off Available)
             </span>
             <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
-              Self-Study Sanctuary Shifts
+              Study Room Plans in Satdobato
             </h2>
           </div>
           <p className="text-xs text-slate-400">
-            Desks are assigned offline by our Putalisadak desk after admission.
+            Walk-ins welcome daily 7:00 AM – 10:00 PM • Desks allotted by campus staff.
           </p>
         </div>
 
         {loading ? (
           <div className="p-6 rounded-2xl bg-oxford-900 border border-oxford-800 text-xs text-slate-400">
-            Loading study shift plans...
+            Loading study room packages...
           </div>
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
@@ -101,10 +134,10 @@ export default function SeatMatrix({
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <span className="px-2.5 py-0.5 rounded bg-oxford-950 border border-brass-400/30 text-[10px] font-mono uppercase font-bold text-brass-300">
+                    <span className="px-2.5 py-0.5 rounded bg-sanctuary-forest border border-sanctuary-sage/30 text-[10px] font-mono uppercase font-bold text-sanctuary-sage">
                       {shift.badgeText}
                     </span>
-                    <span className="font-mono text-sm font-bold text-emerald-400 shrink-0">
+                    <span className="font-mono text-sm font-bold text-brass-300 shrink-0">
                       Rs. {shift.monthlyPrice.toLocaleString()}/mo
                     </span>
                   </div>
@@ -113,7 +146,7 @@ export default function SeatMatrix({
                     <h3 className="font-serif text-lg font-bold text-slate-100">
                       {shift.name}
                     </h3>
-                    <p className="text-xs font-mono text-brass-300 mt-1 flex items-center gap-1.5">
+                    <p className="text-xs font-mono text-emerald-300 mt-1 flex items-center gap-1.5">
                       <Clock className="w-3.5 h-3.5 text-brass-400 shrink-0" />
                       <span>{shift.timeRange}</span>
                     </p>
@@ -127,7 +160,7 @@ export default function SeatMatrix({
                 <a
                   href={buildWhatsAppUrl(
                     whatsappNumber,
-                    `Namaste Chapter One! I would like to inquire about the ${shift.name} (${shift.timeRange} - Rs. ${shift.monthlyPrice.toLocaleString()}/mo).`
+                    `Namaste Chapter One Satdobato! I want to inquire about the ${shift.name} (${shift.timeRange} - Rs. ${shift.monthlyPrice.toLocaleString()}/mo).`
                   )}
                   target="_blank"
                   rel="noreferrer"
@@ -142,18 +175,60 @@ export default function SeatMatrix({
         )}
       </div>
 
+      {/* Real Building & Interior Photo Tour */}
+      <div className="space-y-4">
+        <div className="flex items-center justify-between gap-2">
+          <div>
+            <span className="text-[11px] font-mono uppercase tracking-widest text-brass-400 font-bold">
+              Real Building, Interior &amp; Brochure
+            </span>
+            <h2 className="font-serif text-2xl font-bold text-slate-100 mt-0.5">
+              Inside Satdobato Reading Hall
+            </h2>
+          </div>
+          <Link
+            href="/contact"
+            className="text-xs font-semibold text-brass-400 hover:underline inline-flex items-center gap-1 shrink-0"
+          >
+            <span>Google Map Directions</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {SATDOBATO_PHOTOS.map((item, idx) => (
+            <div
+              key={idx}
+              className="rounded-2xl bg-oxford-900/80 border border-oxford-800 overflow-hidden shadow-lg"
+            >
+              <div className="relative aspect-[16/10] bg-black">
+                <img
+                  src={item.src}
+                  alt={item.title}
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="p-4 space-y-1">
+                <h3 className="font-serif text-sm font-bold text-slate-100">{item.title}</h3>
+                <p className="text-xs text-slate-400">{item.caption}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
       {/* Campus-Managed Assignment Notice Banner */}
-      <div className="p-5 sm:p-6 rounded-2xl bg-oxford-900/70 border border-brass-400/25 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 rounded-2xl bg-sanctuary-forest/40 border border-sanctuary-sage/25 flex flex-col md:flex-row md:items-center justify-between gap-4">
         <div className="flex items-start gap-3">
-          <div className="w-10 h-10 rounded-xl bg-oxford-800 border border-brass-400/30 flex items-center justify-center text-brass-400 shrink-0">
+          <div className="w-10 h-10 rounded-xl bg-oxford-900 border border-brass-400/35 flex items-center justify-center text-brass-400 shrink-0">
             <Armchair className="w-5 h-5" />
           </div>
           <div className="space-y-1">
             <h3 className="font-serif text-base sm:text-lg font-bold text-slate-100">
-              How Seat Allotment Works
+              How Desk Allotment Works at Chapter One
             </h3>
-            <p className="text-xs text-slate-300 leading-relaxed max-w-2xl">
-              No online reservation or booking is required. Message us on WhatsApp or visit our Putalisadak reading hall, pick a shift package, and our team assigns your personal desk directly — visible anytime inside your read-only Student Portal.
+            <p className="text-xs text-slate-200 leading-relaxed max-w-2xl">
+              No online reservation is needed. Call `01-5417111` / WhatsApp `9765012316` or drop by behind Sapana Ko Ghar, Satdobato — choose Fan or AC zone, and our desk assigns your personal study cubicle directly (viewable read-only in Student Portal).
             </p>
           </div>
         </div>
@@ -168,13 +243,13 @@ export default function SeatMatrix({
         </Link>
       </div>
 
-      {/* Study Room & Locker Service Showcase Cards */}
+      {/* Study Room Service Catalog Cards */}
       {studyServices.length > 0 && (
         <div className="space-y-5">
           <div className="flex items-center justify-between gap-3">
             <div>
               <span className="text-[11px] font-mono uppercase tracking-widest text-brass-400 font-bold">
-                Featured Facilities & Passes
+                Programs &amp; Passes
               </span>
               <h2 className="font-serif text-2xl font-bold text-slate-100 mt-0.5">
                 Study Space Services
@@ -256,13 +331,13 @@ export default function SeatMatrix({
                     href={`/services/${svc.slug}`}
                     className="flex-1 py-2.5 px-3 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-slate-100 border border-oxford-700 text-xs font-semibold text-center"
                   >
-                    Photos & Details
+                    Photos &amp; Details
                   </Link>
                   <a
                     href={buildWhatsAppUrl(
                       whatsappNumber,
                       svc.whatsappTemplate ||
-                        `Namaste Chapter One! I want details about ${svc.title} (${svc.priceLabel}).`
+                        `Namaste Chapter One Satdobato! I want details about ${svc.title} (${svc.priceLabel}).`
                     )}
                     target="_blank"
                     rel="noreferrer"

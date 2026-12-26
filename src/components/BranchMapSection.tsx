@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { MapPin, Phone, Clock, MessageCircle, ExternalLink } from "lucide-react";
+import { MapPin, Phone, Clock, MessageCircle, ExternalLink, Star } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
 interface BranchData {
@@ -50,14 +50,49 @@ export default function BranchMapSection({ branches }: { branches: BranchData[] 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
         <div className="lg:col-span-5 relative z-10 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
-            <span className="text-[10px] font-mono uppercase tracking-widest text-brass-400 font-bold">
-              Campus Location • {active.city}
-            </span>
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-brass-400 font-bold">
+                Campus Location • {active.city}
+              </span>
+              <a
+                href="https://share.google/ExZLFi6WiaVMDP9tr"
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-1 text-[10px] font-mono text-amber-300 hover:underline"
+              >
+                <Star className="w-3 h-3 fill-amber-400 text-amber-400" />
+                <span>5.0★ Reviews</span>
+              </a>
+            </div>
             <h3 className="font-serif text-2xl font-bold text-slate-100">
               {active.name}
             </h3>
 
-            <div className="space-y-2.5 text-xs text-slate-300 pt-2">
+            {/* Building & Entrance Quick Visual Cue */}
+            <div className="grid grid-cols-2 gap-2 pt-1">
+              <div className="relative h-20 rounded-lg overflow-hidden border border-oxford-700">
+                <img
+                  src="/images/satdobato/building-exterior.jpg"
+                  alt="Building behind Sapana Ko Ghar"
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-mono text-white">
+                  Building
+                </span>
+              </div>
+              <div className="relative h-20 rounded-lg overflow-hidden border border-oxford-700">
+                <img
+                  src="/images/satdobato/entrance-signage.jpg"
+                  alt="Chapter One entrance door banner"
+                  className="w-full h-full object-cover"
+                />
+                <span className="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-black/75 text-[9px] font-mono text-brass-300">
+                  Entrance Sign
+                </span>
+              </div>
+            </div>
+
+            <div className="space-y-2 text-xs text-slate-300 pt-1">
               <p className="flex items-start gap-2.5">
                 <MapPin className="w-4 h-4 text-brass-400 shrink-0 mt-0.5" />
                 <span>{active.address}</span>
@@ -94,14 +129,14 @@ export default function BranchMapSection({ branches }: { branches: BranchData[] 
                 rel="noreferrer"
                 className="py-2.5 px-4 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-slate-200 border border-oxford-700 text-xs font-semibold flex items-center gap-1.5"
               >
-                <span>Directions</span>
+                <span>Open Maps</span>
                 <ExternalLink className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
         </div>
 
-        <div className="lg:col-span-7 relative z-0 rounded-2xl overflow-hidden border border-oxford-800 bg-oxford-900 h-[260px] sm:h-[320px] lg:h-[340px]">
+        <div className="lg:col-span-7 relative z-0 rounded-2xl overflow-hidden border border-oxford-800 bg-oxford-900 h-[280px] sm:h-[340px] lg:h-[380px]">
           {active.googleMapsEmbedUrl ? (
             <iframe
               title={`Google Map - ${active.name}`}
@@ -112,7 +147,7 @@ export default function BranchMapSection({ branches }: { branches: BranchData[] 
             />
           ) : (
             <div className="h-full flex items-center justify-center p-8 text-xs text-slate-400">
-              Google Map embed can be configured from Admin Hub → Google Map & Branches.
+              Google Map embed can be configured from Admin Hub → Google Map &amp; Branches.
             </div>
           )}
         </div>

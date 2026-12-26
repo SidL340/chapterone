@@ -227,8 +227,8 @@ export default function CoachingPage() {
                   <div className="flex items-center gap-2">
                     <a
                       href={buildWhatsAppUrl(
-                        "9779800000001",
-                        `Namaste Chapter One! I want admission details for: ${batch.title}.`
+                        "9779765012316",
+                        `Namaste Chapter One Satdobato! I want admission details for: ${batch.title}.`
                       )}
                       target="_blank"
                       rel="noreferrer"

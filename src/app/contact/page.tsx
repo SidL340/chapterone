@@ -7,9 +7,9 @@ import { MapPin } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Contact & Campus Locations | Chapter One Nepal",
+  title: "Contact & Satdobato Campus Map | Chapter One Study Room",
   description:
-    "Visit Chapter One Putalisadak Kathmandu campus, check Google Maps directions, or message our admissions team on WhatsApp.",
+    "Visit Chapter One Study Room & Tuition Centre behind Sapana Ko Ghar, Satdobato, Lalitpur. View Google Maps directions or call 01-5417111 / 9765012316.",
 };
 
 export default async function ContactPage() {
@@ -39,7 +39,7 @@ export default async function ContactPage() {
           Visit Chapter One or Connect Instantly
         </h1>
         <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Tour our silent reading halls and coaching classrooms in Putalisadak, or connect directly with our admissions counselor via WhatsApp.
+          Tour our quiet Fan &amp; AC study cubicles and tuition classrooms behind Sapana Ko Ghar in Satdobato, Lalitpur (<span className="font-mono text-brass-300">Daily 7:00 AM – 10:00 PM</span>), or connect via WhatsApp.
         </p>
       </div>
 

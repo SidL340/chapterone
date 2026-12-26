@@ -65,7 +65,7 @@ export default function ServicesBlogsCms({
   const [svcCategory, setSvcCategory] = useState("STUDY_SPACE");
   const [svcSummary, setSvcSummary] = useState("");
   const [svcDesc, setSvcDesc] = useState("");
-  const [svcPrice, setSvcPrice] = useState("From Rs. 1,800");
+  const [svcPrice, setSvcPrice] = useState("Rs. 3,000 – Rs. 4,500");
   const [svcCycle, setSvcCycle] = useState("Monthly");
   const [svcFeatures, setSvcFeatures] = useState(
     "Dedicated ergonomic desk\nHigh-speed dual fiber Wi-Fi\nBackup power & lockers"
@@ -125,7 +125,7 @@ export default function ServicesBlogsCms({
     setSvcCategory("STUDY_SPACE");
     setSvcSummary("");
     setSvcDesc("");
-    setSvcPrice("From Rs. 1,800");
+    setSvcPrice("Rs. 3,000 – Rs. 4,500");
     setSvcCycle("Monthly");
     setSvcFeatures("");
     setSvcWhatsapp("Namaste Chapter One! I want details about this service.");

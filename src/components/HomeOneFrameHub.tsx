@@ -8,6 +8,7 @@ import {
   Newspaper,
   Youtube,
   Share2,
+  Camera,
   ArrowRight,
   Clock,
   Images,
@@ -16,7 +17,13 @@ import {
 } from "lucide-react";
 import { buildWhatsAppUrl } from "@/lib/utils";
 
-type HubTab = "SERVICES" | "SHIFTS" | "BLOGS" | "YOUTUBE_EXAMS" | "SOCIAL";
+type HubTab =
+  | "SERVICES"
+  | "SHIFTS"
+  | "CAMPUS"
+  | "BLOGS"
+  | "YOUTUBE_EXAMS"
+  | "SOCIAL";
 
 interface HomeOneFrameHubProps {
   defaultTab?: HubTab;
@@ -80,6 +87,39 @@ interface HomeOneFrameHubProps {
   }>;
 }
 
+const CAMPUS_PHOTOS = [
+  {
+    src: "/images/satdobato/study-cubicles.jpg",
+    title: "Curved Birch Study Cubicles",
+    sub: "Warm shelf LED glow & AC comfort",
+  },
+  {
+    src: "/images/satdobato/building-exterior.jpg",
+    title: "Satdobato Campus Building",
+    sub: "Behind Sapana Ko Ghar (<50m from Ring Road)",
+  },
+  {
+    src: "/images/satdobato/entrance-signage.jpg",
+    title: "Main Entrance Signage",
+    sub: "Glass door & forest-green/white corridor",
+  },
+  {
+    src: "/images/satdobato/interior-bookshelves.jpg",
+    title: "Wall Reference Library",
+    sub: "Subject books & exam resources",
+  },
+  {
+    src: "/images/satdobato/banner-hero.png",
+    title: "Study Space & Tuition Center",
+    sub: "School, +2 Science/Mgmt, Entrance Prep",
+  },
+  {
+    src: "/images/satdobato/brochure.jpg",
+    title: "Official 3-Panel Brochure",
+    sub: "Fan Rs. 3,000 • AC Rs. 4,500 • Amenities",
+  },
+];
+
 export default function HomeOneFrameHub({
   defaultTab = "SERVICES",
   whatsappNumber,
@@ -95,15 +135,16 @@ export default function HomeOneFrameHub({
 
   const tabs: Array<{ id: HubTab; label: string; icon: typeof Briefcase }> = [
     { id: "SERVICES", label: "Services", icon: Briefcase },
-    { id: "SHIFTS", label: "Study Shifts", icon: Armchair },
-    { id: "BLOGS", label: "Blogs", icon: Newspaper },
-    { id: "YOUTUBE_EXAMS", label: "YouTube & Exams", icon: Youtube },
+    { id: "SHIFTS", label: "Packages & Shifts", icon: Armchair },
+    { id: "CAMPUS", label: "Campus Photos", icon: Camera },
+    { id: "BLOGS", label: "Study Blogs", icon: Newspaper },
+    { id: "YOUTUBE_EXAMS", label: "Notes & Exams", icon: Youtube },
     { id: "SOCIAL", label: "Social Media", icon: Share2 },
   ];
 
   return (
     <section className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div className="rounded-2xl border border-oxford-800 bg-oxford-900/60 p-4 sm:p-6 shadow-xl space-y-5">
+      <div className="rounded-2xl border border-oxford-800 bg-oxford-900/65 p-4 sm:p-6 shadow-xl space-y-5">
         {/* Compact Header + Scrollable Mobile Tabs */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-oxford-800 pb-3">
           <div className="flex items-center gap-1.5 overflow-x-auto pb-1 sm:pb-0">
@@ -132,7 +173,7 @@ export default function HomeOneFrameHub({
             href={
               activeTab === "SERVICES"
                 ? "/services"
-                : activeTab === "SHIFTS"
+                : activeTab === "SHIFTS" || activeTab === "CAMPUS"
                 ? "/study-space"
                 : activeTab === "BLOGS"
                 ? "/blogs"
@@ -153,7 +194,7 @@ export default function HomeOneFrameHub({
             {services.slice(0, 3).map((svc) => (
               <div
                 key={svc.id}
-                className="rounded-xl bg-oxford-950/80 border border-oxford-800 overflow-hidden flex flex-col justify-between"
+                className="rounded-xl bg-oxford-950/85 border border-oxford-800 overflow-hidden flex flex-col justify-between"
               >
                 <div>
                   {svc.coverUrl && (
@@ -172,9 +213,9 @@ export default function HomeOneFrameHub({
                     </Link>
                   )}
                   <div className="p-4 space-y-1.5">
-                    <div className="flex items-center justify-between text-[11px] font-mono">
-                      <span className="text-brass-300">{svc.category.replace("_", " ")}</span>
-                      <span className="text-emerald-400 font-bold">{svc.priceLabel}</span>
+                    <div className="flex items-center justify-between text-[11px] font-mono gap-2">
+                      <span className="text-brass-300 truncate">{svc.category.replace("_", " ")}</span>
+                      <span className="text-emerald-400 font-bold shrink-0">{svc.priceLabel}</span>
                     </div>
                     <h3 className="font-serif text-base font-bold text-slate-100 line-clamp-1">
                       {svc.title}
@@ -187,12 +228,12 @@ export default function HomeOneFrameHub({
                     href={`/services/${svc.slug}`}
                     className="flex-1 py-2 rounded-lg bg-oxford-900 border border-oxford-700 text-xs font-semibold text-center text-slate-200 hover:border-brass-400"
                   >
-                    Details
+                    Details &amp; Photos
                   </Link>
                   <a
                     href={buildWhatsAppUrl(
                       whatsappNumber,
-                      svc.whatsappTemplate || `Namaste! Inquiring about ${svc.title}.`
+                      svc.whatsappTemplate || `Namaste Chapter One! Inquiring about ${svc.title}.`
                     )}
                     target="_blank"
                     rel="noreferrer"
@@ -207,7 +248,7 @@ export default function HomeOneFrameHub({
           </div>
         )}
 
-        {/* Tab 2: Study Shifts Summary + Seat Map Link */}
+        {/* Tab 2: Packages & Study Shifts Showcase */}
         {activeTab === "SHIFTS" && (
           <div className="space-y-4">
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -216,23 +257,23 @@ export default function HomeOneFrameHub({
                   key={s.id}
                   className="p-4 rounded-xl bg-oxford-950 border border-oxford-800 space-y-1.5"
                 >
-                  <div className="flex items-center justify-between text-[10px] font-mono">
+                  <div className="flex items-center justify-between text-[10px] font-mono gap-1">
                     <span className="text-brass-300 font-bold">{s.badgeText}</span>
-                    <span className="text-emerald-400 font-bold">
+                    <span className="text-emerald-400 font-bold shrink-0">
                       Rs. {s.monthlyPrice.toLocaleString()}/mo
                     </span>
                   </div>
                   <h4 className="font-serif text-sm font-bold text-slate-100">{s.name}</h4>
                   <p className="text-[11px] font-mono text-slate-400 flex items-center gap-1">
-                    <Clock className="w-3 h-3 text-brass-400" />
-                    {s.timeRange}
+                    <Clock className="w-3 h-3 text-brass-400 shrink-0" />
+                    <span>{s.timeRange}</span>
                   </p>
                 </div>
               ))}
             </div>
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl bg-oxford-950/70 border border-brass-400/20">
-              <p className="text-xs text-slate-300">
-                Browse Reading Sanctuary photos, facilities & shift rates — desks assigned at campus after WhatsApp inquiry.
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-4 rounded-xl bg-sanctuary-forest/35 border border-sanctuary-sage/25">
+              <p className="text-xs text-slate-200">
+                Regular Fan Room (Rs. 3,000) &amp; AC Room (Rs. 4,500) plans • Festive 20% Off active • Desks allotted directly at Satdobato desk.
               </p>
               <Link
                 href="/study-space"
@@ -244,7 +285,31 @@ export default function HomeOneFrameHub({
           </div>
         )}
 
-        {/* Tab 3: Blogs Summary */}
+        {/* Tab 3: Real Satdobato Building, Cubicles & Brochure Gallery */}
+        {activeTab === "CAMPUS" && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+            {CAMPUS_PHOTOS.map((photo, idx) => (
+              <div
+                key={idx}
+                className="rounded-xl bg-oxford-950 border border-oxford-800 overflow-hidden"
+              >
+                <div className="relative aspect-[16/10] bg-black">
+                  <img
+                    src={photo.src}
+                    alt={photo.title}
+                    className="w-full h-full object-cover"
+                  />
+                </div>
+                <div className="p-3">
+                  <h4 className="font-serif text-sm font-bold text-slate-100">{photo.title}</h4>
+                  <p className="text-[11px] text-slate-400">{photo.sub}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        )}
+
+        {/* Tab 4: Study Blogs Summary */}
         {activeTab === "BLOGS" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {blogs.slice(0, 3).map((b) => (
@@ -283,7 +348,7 @@ export default function HomeOneFrameHub({
           </div>
         )}
 
-        {/* Tab 4: YouTube & Exams Compact Grid */}
+        {/* Tab 5: Notes & Exam Dates Compact Grid */}
         {activeTab === "YOUTUBE_EXAMS" && (
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -337,7 +402,7 @@ export default function HomeOneFrameHub({
           </div>
         )}
 
-        {/* Tab 5: Social Media Showcase */}
+        {/* Tab 6: Social Media Showcase */}
         {activeTab === "SOCIAL" && (
           <div className="space-y-4">
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-2.5">

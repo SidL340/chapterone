@@ -35,12 +35,12 @@ interface SiteSettingsState {
 export default function AiDesignStudio() {
   const [settings, setSettings] = useState<SiteSettingsState>({
     brandName: "Chapter One",
-    tagline: "Sanctuary • Academy • Living",
+    tagline: "Every Great Journey Begins with Chapter One",
     heroHeadline: "",
     heroSubheadline: "",
     heroImageUrl: "",
-    admissionsWhatsapp: "9779800000001",
-    admissionsPhone: "+977 980-0000001",
+    admissionsWhatsapp: "9779765012316",
+    admissionsPhone: "01-5417111 • 9765012316",
     supportEmail: "admissions@chapterone.edu.np",
     footerBio: "",
     seoTitle: "",
@@ -66,7 +66,7 @@ export default function AiDesignStudio() {
             heroHeadline: d.settings.heroHeadline || "",
             heroSubheadline: d.settings.heroSubheadline || "",
             heroImageUrl: d.settings.heroImageUrl || "",
-            admissionsWhatsapp: d.settings.admissionsWhatsapp || "9779800000001",
+            admissionsWhatsapp: d.settings.admissionsWhatsapp || "9779765012316",
             admissionsPhone: d.settings.admissionsPhone || "",
             supportEmail: d.settings.supportEmail || "",
             footerBio: d.settings.footerBio || "",
@@ -360,7 +360,7 @@ export default function AiDesignStudio() {
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label className="block text-slate-400 mb-1">
-                Admissions WhatsApp (Digits e.g. 9779800000001)
+                Admissions WhatsApp (Digits e.g. 9779765012316)
               </label>
               <input
                 type="text"

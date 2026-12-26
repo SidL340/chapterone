@@ -25,7 +25,7 @@ export default function SplashOfferOverlay() {
   const pathname = usePathname();
   const [ticker, setTicker] = useState<SplashOfferItem | null>(null);
   const [modalOffer, setModalOffer] = useState<SplashOfferItem | null>(null);
-  const [whatsappNumber, setWhatsappNumber] = useState("9779800000001");
+  const [whatsappNumber, setWhatsappNumber] = useState("9779765012316");
   const [modalVisible, setModalVisible] = useState(false);
 
   useEffect(() => {
