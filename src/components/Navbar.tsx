@@ -54,37 +54,39 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full border-b border-oxford-800 bg-oxford-950/90 backdrop-blur-md">
-        <div className="hidden md:flex items-center justify-between px-6 py-1 text-[11px] border-b border-oxford-800/60 bg-oxford-900/60 text-slate-400">
+      <header className="sticky top-0 z-40 w-full border-b-2 border-classroom-forest bg-white/95 backdrop-blur-md shadow-sm">
+        {/* Top Classroom Forest-Green Paint Band */}
+        <div className="hidden md:flex items-center justify-between px-6 py-1.5 text-[11px] bg-classroom-forest text-[#D9EAE0]">
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1.5 text-emerald-400 font-medium">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-pulse" />
+            <span className="flex items-center gap-1.5 text-white font-semibold">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-300 animate-pulse" />
               Satdobato, Lalitpur • Daily 7:00 AM – 10:00 PM
             </span>
-            <span className="text-oxford-700">|</span>
+            <span className="text-white/30">|</span>
             <span>Fan &amp; AC Study Cubicles • School to Entrance Tuition • 5.0★ Rated</span>
           </div>
           <div className="flex items-center gap-4">
             <a
               href="tel:+9779765012316"
-              className="flex items-center gap-1 hover:text-brass-400 transition-colors"
+              className="flex items-center gap-1 text-white hover:text-brass-300 transition-colors"
             >
-              <Phone className="w-3 h-3 text-brass-400" />
+              <Phone className="w-3 h-3 text-brass-300" />
               <span>01-5417111 • 9765012316</span>
             </a>
-            <span className="text-oxford-700">|</span>
-            <Link href="/inquiry" className="text-brass-400 hover:underline font-semibold">
+            <span className="text-white/30">|</span>
+            <Link href="/inquiry" className="text-brass-300 hover:underline font-semibold">
               Inquire on WhatsApp →
             </Link>
           </div>
         </div>
 
+        {/* Crisp White Painted Main Navbar Stripe */}
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-14 flex items-center justify-between gap-3">
           <Link href="/" className="flex items-center gap-2.5 group shrink-0">
             <img
               src="/images/satdobato/logo.png"
               alt="Chapter One Study Room Satdobato"
-              className="h-10 w-auto rounded-lg border border-brass-400/35 shadow-md object-contain"
+              className="h-10 w-auto rounded-lg border border-classroom-forest/25 shadow-sm object-contain"
             />
           </Link>
 
@@ -98,12 +100,14 @@ export default function Navbar() {
                   href={link.href}
                   className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-xs font-medium transition-all ${
                     isActive
-                      ? "text-slate-50 bg-oxford-800 border border-oxford-700"
-                      : "text-slate-300 hover:text-white hover:bg-oxford-900"
+                      ? "text-classroom-forest font-bold bg-classroom-mint border border-classroom-mintBorder"
+                      : "text-classroom-bodyInk hover:text-classroom-forestDark hover:bg-classroom-mint/60"
                   }`}
                 >
                   <Icon
-                    className={`w-3.5 h-3.5 ${isActive ? "text-brass-400" : "text-slate-400"}`}
+                    className={`w-3.5 h-3.5 ${
+                      isActive ? "text-classroom-forest" : "text-classroom-sageInk"
+                    }`}
                   />
                   <span>{link.label}</span>
                 </Link>
@@ -116,14 +120,14 @@ export default function Navbar() {
               <div className="hidden sm:flex items-center gap-2">
                 <Link
                   href="/portal"
-                  className="px-3 py-1.5 rounded-lg bg-oxford-800 hover:bg-oxford-700 border border-brass-400/30 text-brass-300 text-xs font-semibold"
+                  className="px-3 py-1.5 rounded-lg bg-classroom-mint hover:bg-classroom-mintDeep border border-classroom-mintBorder text-classroom-forest text-xs font-bold"
                 >
                   My Portal
                 </Link>
                 <button
                   type="button"
                   onClick={() => setAuthOpen(true)}
-                  className="w-8 h-8 rounded-full bg-oxford-800 border border-brass-400/40 flex items-center justify-center text-xs font-bold text-brass-300"
+                  className="w-8 h-8 rounded-full bg-classroom-forest text-brass-300 border border-brass-400/50 flex items-center justify-center text-xs font-bold"
                   title={`${currentUser.name} (${currentUser.role})`}
                 >
                   {currentUser.name
@@ -138,9 +142,9 @@ export default function Navbar() {
               <button
                 type="button"
                 onClick={() => setAuthOpen(true)}
-                className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md bg-brass-500 hover:bg-brass-600 text-oxford-950"
+                className="hidden sm:flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-bold uppercase tracking-wider rounded-md bg-classroom-forest hover:bg-classroom-forestHover text-white shadow-sm"
               >
-                <LogIn className="w-3.5 h-3.5" />
+                <LogIn className="w-3.5 h-3.5 text-brass-300" />
                 <span>Sign In</span>
               </button>
             )}
@@ -148,7 +152,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="lg:hidden p-2 rounded-md text-slate-200 hover:bg-oxford-800 border border-oxford-800"
+              className="lg:hidden p-2 rounded-md text-classroom-forestDark hover:bg-classroom-mint border border-classroom-mintBorder"
               aria-label="Toggle Menu"
             >
               {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -157,7 +161,7 @@ export default function Navbar() {
         </div>
 
         {mobileMenuOpen && (
-          <div className="lg:hidden border-t border-oxford-800 bg-oxford-950 px-4 py-3 space-y-2 max-h-[80vh] overflow-y-auto">
+          <div className="lg:hidden border-t border-classroom-mintBorder bg-white px-4 py-3 space-y-2 max-h-[80vh] overflow-y-auto shadow-lg">
             <div className="grid grid-cols-2 gap-2">
               {navLinks.map((link) => {
                 const Icon = link.icon;
@@ -169,23 +173,23 @@ export default function Navbar() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={`flex items-center gap-2 p-2.5 rounded-lg text-xs font-medium border ${
                       isActive
-                        ? "bg-oxford-800 border-brass-400/40 text-white"
-                        : "bg-oxford-900/60 border-oxford-800 text-slate-200"
+                        ? "bg-classroom-mint border-classroom-forest/40 text-classroom-forestDark font-bold"
+                        : "bg-classroom-cream border-classroom-mintBorder text-classroom-bodyInk"
                     }`}
                   >
-                    <Icon className="w-4 h-4 text-brass-400 shrink-0" />
+                    <Icon className="w-4 h-4 text-classroom-forest shrink-0" />
                     <span>{link.label}</span>
                   </Link>
                 );
               })}
             </div>
 
-            <div className="pt-2 border-t border-oxford-800 flex gap-2">
+            <div className="pt-2 border-t border-classroom-mintBorder flex gap-2">
               {currentUser && (
                 <Link
                   href="/portal"
                   onClick={() => setMobileMenuOpen(false)}
-                  className="flex-1 text-center py-2.5 text-xs font-bold uppercase rounded-lg bg-oxford-800 border border-brass-400/30 text-brass-300"
+                  className="flex-1 text-center py-2.5 text-xs font-bold uppercase rounded-lg bg-classroom-mint border border-classroom-mintBorder text-classroom-forest"
                 >
                   My Portal
                 </Link>
@@ -196,9 +200,9 @@ export default function Navbar() {
                   setMobileMenuOpen(false);
                   setAuthOpen(true);
                 }}
-                className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold uppercase rounded-lg bg-brass-500 text-oxford-950"
+                className="flex-1 flex items-center justify-center gap-1.5 py-2.5 text-xs font-bold uppercase rounded-lg bg-classroom-forest text-white"
               >
-                <LogIn className="w-3.5 h-3.5" />
+                <LogIn className="w-3.5 h-3.5 text-brass-300" />
                 <span>{currentUser ? "Account" : "Sign In"}</span>
               </button>
             </div>

@@ -42,14 +42,14 @@ export default function SocialShowcaseSection({
     <div className="space-y-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div>
-          <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-400">
+          <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-700">
             Community & Broadcasts
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-slate-100 mt-1">
+          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-classroom-forestDark mt-1">
             Chapter One Social Showcase
           </h2>
         </div>
-        <p className="text-xs sm:text-sm text-slate-400 max-w-md">
+        <p className="text-xs sm:text-sm text-classroom-sageInk max-w-md">
           Daily exam updates, short video concepts, student ranker celebrations, and campus reels managed directly by our editorial team.
         </p>
       </div>
@@ -65,17 +65,17 @@ export default function SocialShowcaseSection({
                 href={s.url}
                 target="_blank"
                 rel="noreferrer"
-                className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 hover:border-brass-400/50 transition-all flex flex-col justify-between gap-2 group"
+                className="p-4 rounded-xl bg-white border-2 border-classroom-mintBorder hover:border-classroom-forest shadow-sm transition-all flex flex-col justify-between gap-2 group"
               >
                 <div className="flex items-center justify-between">
-                  <Icon className="w-5 h-5 text-brass-400 group-hover:scale-110 transition-transform" />
-                  <ExternalLink className="w-3.5 h-3.5 text-slate-500 group-hover:text-slate-200" />
+                  <Icon className="w-5 h-5 text-classroom-forest group-hover:scale-110 transition-transform" />
+                  <ExternalLink className="w-3.5 h-3.5 text-classroom-sageInk group-hover:text-classroom-forest" />
                 </div>
                 <div>
-                  <p className="font-bold text-xs text-slate-100">{s.label}</p>
-                  <p className="text-[11px] font-mono text-slate-400 truncate">{s.handle}</p>
+                  <p className="font-bold text-xs text-classroom-forestDark">{s.label}</p>
+                  <p className="text-[11px] font-mono text-classroom-sageInk truncate">{s.handle}</p>
                   {s.followerCountText && (
-                    <p className="text-[10px] font-mono text-emerald-400 mt-1">
+                    <p className="text-[10px] font-mono font-bold text-emerald-700 mt-1">
                       {s.followerCountText}
                     </p>
                   )}
@@ -97,7 +97,7 @@ export default function SocialShowcaseSection({
                 href={item.postUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-2xl bg-oxford-900/80 border border-oxford-800 hover:border-brass-400/50 overflow-hidden shadow-lg flex flex-col group transition-all"
+                className="rounded-2xl bg-white border-2 border-classroom-mintBorder hover:border-classroom-forest overflow-hidden shadow-md flex flex-col group transition-all"
               >
                 {item.thumbnailUrl && (
                   <div className="relative aspect-[16/10] w-full overflow-hidden bg-black">
@@ -106,7 +106,7 @@ export default function SocialShowcaseSection({
                       alt={item.title}
                       className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     />
-                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-oxford-950/85 border border-oxford-800 text-[10px] font-mono font-bold text-brass-300 flex items-center gap-1.5">
+                    <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md bg-classroom-forestDark/90 border border-classroom-forest text-[10px] font-mono font-bold text-brass-300 flex items-center gap-1.5">
                       <Icon className="w-3 h-3" />
                       <span>{item.platform}</span>
                     </span>
@@ -115,20 +115,20 @@ export default function SocialShowcaseSection({
                 <div className="p-5 space-y-2 flex-1 flex flex-col justify-between">
                   <div>
                     {item.publishedLabel && (
-                      <p className="text-[10px] font-mono text-slate-400 mb-1">
+                      <p className="text-[10px] font-mono text-classroom-sageInk mb-1">
                         {item.publishedLabel}
                       </p>
                     )}
-                    <h4 className="font-serif text-base font-bold text-slate-100 group-hover:text-brass-200">
+                    <h4 className="font-serif text-base font-bold text-classroom-forestDark group-hover:text-classroom-forest">
                       {item.title}
                     </h4>
                     {item.caption && (
-                      <p className="text-xs text-slate-400 mt-1.5 line-clamp-2">
+                      <p className="text-xs text-classroom-bodyInk mt-1.5 line-clamp-2">
                         {item.caption}
                       </p>
                     )}
                   </div>
-                  <span className="text-[11px] font-semibold text-brass-400 inline-flex items-center gap-1 pt-2">
+                  <span className="text-[11px] font-bold text-classroom-forest inline-flex items-center gap-1 pt-2">
                     <span>View Post</span>
                     <ExternalLink className="w-3 h-3" />
                   </span>

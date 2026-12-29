@@ -38,23 +38,23 @@ export default async function ServicesPage({
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-oxford-800 pb-8">
+      <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 border-b-2 border-classroom-mintBorder pb-8">
         <div className="space-y-3 max-w-2xl">
-          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oxford-900 border border-brass-400/30 text-xs font-mono text-brass-300">
+          <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-classroom-mint border border-classroom-mintBorder text-xs font-mono font-bold text-classroom-forest">
             <Briefcase className="w-3.5 h-3.5" />
             <span>Dynamic Service Catalog • {services.length} Programs</span>
           </span>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-slate-100">
+          <h1 className="font-serif text-4xl sm:text-5xl font-bold text-classroom-forestDark">
             Chapter One Services & Programs
           </h1>
-          <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+          <p className="text-sm sm:text-base text-classroom-bodyInk leading-relaxed">
             Study shifts, coaching batches, and exam mentorship programs managed with multi-photo facility previews.
           </p>
         </div>
 
         <Link
           href="/inquiry"
-          className="px-5 py-3 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 self-start md:self-auto"
+          className="px-5 py-3 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs uppercase tracking-wider inline-flex items-center gap-2 self-start md:self-auto shadow-md"
         >
           <span>Custom Bundle Inquiry</span>
           <ArrowRight className="w-4 h-4" />
@@ -69,8 +69,8 @@ export default async function ServicesPage({
             href={cat === "ALL" ? "/services" : `/services?category=${cat}`}
             className={`px-3.5 py-2 rounded-lg text-xs font-semibold uppercase tracking-wider transition-all ${
               activeCategory === cat
-                ? "bg-brass-500 text-oxford-950 font-bold"
-                : "bg-oxford-900 border border-oxford-800 text-slate-300 hover:text-white"
+                ? "bg-classroom-forest text-white font-bold shadow-sm"
+                : "bg-white border border-classroom-mintBorder text-classroom-forest hover:bg-classroom-mint"
             }`}
           >
             {cat === "ALL" ? "All Services" : cat.replace("_", " ")}
@@ -80,7 +80,7 @@ export default async function ServicesPage({
 
       {/* Orphan-Free AI Adaptive Grid */}
       {services.length === 0 ? (
-        <div className="p-12 rounded-2xl bg-oxford-900 border border-oxford-800 text-center text-sm text-slate-400">
+        <div className="p-12 rounded-2xl bg-white border-2 border-classroom-mintBorder text-center text-sm text-classroom-sageInk">
           No published services found in this category.
         </div>
       ) : (
@@ -102,20 +102,20 @@ export default async function ServicesPage({
             return (
               <div
                 key={svc.id}
-                className={`${colClass} rounded-2xl bg-oxford-900/90 border border-oxford-800 hover:border-brass-400/50 overflow-hidden shadow-xl flex flex-col justify-between transition-all`}
+                className={`${colClass} rounded-2xl bg-white border-2 border-classroom-mintBorder hover:border-classroom-forest overflow-hidden shadow-md flex flex-col justify-between transition-all`}
               >
                 <div>
                   {cover && (
                     <Link
                       href={`/services/${svc.slug}`}
-                      className="block relative aspect-[16/10] w-full bg-oxford-950 overflow-hidden group"
+                      className="block relative aspect-[16/10] w-full bg-classroom-cream overflow-hidden group"
                     >
                       <img
                         src={cover.url}
                         alt={cover.altText || svc.title}
                         className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                       />
-                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-oxford-950/85 border border-oxford-800 text-[10px] font-mono text-brass-300">
+                      <div className="absolute top-3 left-3 px-2.5 py-1 rounded bg-classroom-forestDark/90 border border-classroom-forest text-[10px] font-mono text-brass-300 font-bold">
                         {svc.category.replace("_", " ")}
                       </div>
                       {svc.photos.length > 1 && (
@@ -129,21 +129,21 @@ export default async function ServicesPage({
 
                   <div className="p-6 space-y-3">
                     <div className="flex items-baseline justify-between gap-2">
-                      <span className="font-mono text-sm font-bold text-emerald-400">
+                      <span className="font-mono text-sm font-bold text-emerald-700">
                         {svc.priceLabel}
                       </span>
-                      <span className="text-[11px] font-mono text-slate-400">
+                      <span className="text-[11px] font-mono text-classroom-sageInk">
                         / {svc.billingCycle}
                       </span>
                     </div>
 
                     <Link href={`/services/${svc.slug}`}>
-                      <h2 className="font-serif text-xl font-bold text-slate-100 hover:text-brass-200 transition-colors">
+                      <h2 className="font-serif text-xl font-bold text-classroom-forestDark hover:text-classroom-forest transition-colors">
                         {svc.title}
                       </h2>
                     </Link>
 
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-classroom-bodyInk leading-relaxed">
                       {svc.shortSummary}
                     </p>
 
@@ -152,9 +152,9 @@ export default async function ServicesPage({
                         {features.slice(0, 3).map((feat, fIdx) => (
                           <li
                             key={fIdx}
-                            className="text-[11px] text-slate-400 flex items-start gap-2"
+                            className="text-[11px] text-classroom-bodyInk flex items-start gap-2"
                           >
-                            <CheckCircle2 className="w-3.5 h-3.5 text-brass-400 shrink-0 mt-0.5" />
+                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-700 shrink-0 mt-0.5" />
                             <span>{feat}</span>
                           </li>
                         ))}
@@ -166,7 +166,7 @@ export default async function ServicesPage({
                 <div className="p-5 pt-0 flex items-center gap-2">
                   <Link
                     href={`/services/${svc.slug}`}
-                    className="flex-1 py-2.5 px-3 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-slate-100 border border-oxford-700 text-xs font-semibold text-center"
+                    className="flex-1 py-2.5 px-3 rounded-xl bg-classroom-mint hover:bg-classroom-mintDeep text-classroom-forest border border-classroom-mintBorder text-xs font-bold text-center"
                   >
                     View Gallery & Details
                   </Link>

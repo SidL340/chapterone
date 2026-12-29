@@ -89,16 +89,16 @@ export default function SplashOfferOverlay() {
     <>
       {/* Admin-Managed Top Notice Ticker */}
       {ticker && !pathname.startsWith("/admin") && (
-        <div className="bg-brass-500 text-oxford-950 px-4 py-1.5 text-xs font-medium">
+        <div className="bg-brass-400 text-classroom-forestDark px-4 py-1.5 text-xs font-medium border-b border-brass-500">
           <div className="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2 text-center">
-            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-slate-950 text-amber-300 font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
-              <Megaphone className="w-3 h-3" />
+            <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-classroom-forest text-white font-mono text-[10px] font-bold uppercase tracking-wider shrink-0">
+              <Megaphone className="w-3 h-3 text-brass-300" />
               {ticker.badgeText || "NOTICE"}
             </span>
             <span className="font-semibold">{ticker.title}</span>
             <Link
               href={ticker.ctaUrl || "/offers"}
-              className="underline font-bold hover:text-oxford-800 inline-flex items-center gap-1"
+              className="underline font-bold hover:text-black inline-flex items-center gap-1"
             >
               <span>{ticker.ctaLabel}</span>
               <ArrowRight className="w-3 h-3" />
@@ -109,48 +109,47 @@ export default function SplashOfferOverlay() {
 
       {/* Admin-Managed Splash Notice & Offer Modal */}
       {modalVisible && modalOffer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-oxford-950/85 backdrop-blur-sm">
-          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border border-brass-400/40 bg-oxford-900 shadow-2xl text-slate-100">
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-classroom-forestDark/65 backdrop-blur-sm">
+          <div className="relative w-full max-w-md max-h-[90vh] overflow-y-auto rounded-2xl border-2 border-classroom-forest/25 bg-white shadow-2xl text-classroom-forestDark">
             <button
               type="button"
               onClick={dismissModal}
-              className="absolute top-3 right-3 z-10 p-1.5 rounded-full bg-black/60 hover:bg-black/80 text-white border border-white/20"
+              className="absolute top-3 right-3 z-10 p-1.5 rounded-full bg-black/70 hover:bg-black text-white border border-white/25"
               aria-label="Close notice"
             >
               <X className="w-4 h-4" />
             </button>
 
             {modalOffer.bannerImageUrl && (
-              <div className="relative aspect-[16/8] w-full bg-oxford-950">
+              <div className="relative aspect-[16/8] w-full bg-classroom-cream">
                 <img
                   src={modalOffer.bannerImageUrl}
                   alt={modalOffer.title}
                   className="w-full h-full object-cover"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-oxford-900 via-transparent to-transparent" />
               </div>
             )}
 
             <div className="p-6 sm:p-7 space-y-4">
               {modalOffer.badgeText && (
-                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-brass-500/20 border border-brass-400/40 text-[10px] font-mono font-bold uppercase tracking-wider text-brass-300">
-                  <Sparkles className="w-3 h-3" />
+                <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-classroom-mint border border-classroom-mintBorder text-[10px] font-mono font-bold uppercase tracking-wider text-classroom-forest">
+                  <Sparkles className="w-3 h-3 text-brass-600" />
                   {modalOffer.badgeText}
                 </span>
               )}
 
-              <h3 className="font-serif text-2xl font-bold text-slate-50 leading-snug">
+              <h3 className="font-serif text-2xl font-bold text-classroom-forestDark leading-snug">
                 {modalOffer.title}
               </h3>
 
               {modalOffer.subtitle && (
-                <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                <p className="text-xs sm:text-sm text-classroom-bodyInk leading-relaxed">
                   {modalOffer.subtitle}
                 </p>
               )}
 
               {modalOffer.expiresAt && (
-                <p className="text-[11px] font-mono text-amber-300 flex items-center gap-1.5">
+                <p className="text-[11px] font-mono text-brass-700 font-semibold flex items-center gap-1.5">
                   <Clock className="w-3.5 h-3.5" />
                   <span>
                     Valid until:{" "}
@@ -183,7 +182,7 @@ export default function SplashOfferOverlay() {
                 <Link
                   href={modalOffer.ctaUrl || "/study-space"}
                   onClick={dismissModal}
-                  className="py-2.5 px-4 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
+                  className="py-2.5 px-4 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs uppercase tracking-wider flex items-center justify-center gap-1.5 transition-colors"
                 >
                   <span>View Details</span>
                   <ArrowRight className="w-4 h-4" />

@@ -30,16 +30,16 @@ export default async function ContactPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-16">
-      <div className="space-y-3 max-w-3xl border-b border-oxford-800 pb-8">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oxford-900 border border-brass-400/30 text-xs font-mono text-brass-300">
+      <div className="space-y-3 max-w-3xl border-b-2 border-classroom-mintBorder pb-8">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-classroom-mint border border-classroom-mintBorder text-xs font-mono font-bold text-classroom-forest">
           <MapPin className="w-3.5 h-3.5" />
           <span>Campus Visits & Admissions Support</span>
         </span>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-slate-100">
+        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-classroom-forestDark">
           Visit Chapter One or Connect Instantly
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
-          Tour our quiet Fan &amp; AC study cubicles and tuition classrooms behind Sapana Ko Ghar in Satdobato, Lalitpur (<span className="font-mono text-brass-300">Daily 7:00 AM – 10:00 PM</span>), or connect via WhatsApp.
+        <p className="text-sm sm:text-base text-classroom-bodyInk leading-relaxed">
+          Tour our quiet Fan &amp; AC study cubicles and tuition classrooms behind Sapana Ko Ghar in Satdobato, Lalitpur (<span className="font-mono font-bold text-classroom-forest">Daily 7:00 AM – 10:00 PM</span>), or connect via WhatsApp.
         </p>
       </div>
 
@@ -47,12 +47,12 @@ export default async function ContactPage() {
       <BranchMapSection branches={branches} />
 
       {/* Contact Inquiry Form */}
-      <section className="p-6 sm:p-10 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-6">
+      <section className="p-6 sm:p-10 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-md space-y-6">
         <div>
-          <h2 className="font-serif text-2xl font-bold text-slate-100">
+          <h2 className="font-serif text-2xl font-bold text-classroom-forestDark">
             Send a Direct Inquiry (Connected to WhatsApp)
           </h2>
-          <p className="text-xs text-slate-400 mt-1">
+          <p className="text-xs text-classroom-sageInk mt-1">
             Every form submission logs directly into our admissions queue and lets you open a pre-filled WhatsApp chat in one click.
           </p>
         </div>

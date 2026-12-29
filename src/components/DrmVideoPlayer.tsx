@@ -190,12 +190,12 @@ export default function DrmVideoPlayer({
   return (
     <div className="w-full space-y-4">
       <div
-        className="relative aspect-video w-full rounded-2xl overflow-hidden bg-oxford-950 border border-oxford-800 shadow-2xl select-none"
+        className="relative aspect-video w-full rounded-2xl overflow-hidden bg-[#0E261C] border-2 border-classroom-forest shadow-xl select-none"
         onContextMenu={(e) => e.preventDefault()}
       >
         {useInteractiveStage ? (
-          <div className="absolute inset-0 bg-gradient-to-br from-oxford-950 via-oxford-900 to-slate-950 flex flex-col items-center justify-center p-6 text-center space-y-3">
-            <div className="w-12 h-12 rounded-xl bg-oxford-800 border border-brass-400/30 flex items-center justify-center text-brass-400">
+          <div className="absolute inset-0 bg-gradient-to-br from-[#0E261C] via-[#153D2C] to-[#0A1F16] flex flex-col items-center justify-center p-6 text-center space-y-3">
+            <div className="w-12 h-12 rounded-xl bg-white/10 border border-brass-400/40 flex items-center justify-center text-brass-300">
               <BookOpen className="w-6 h-6" />
             </div>
             <div className="space-y-1 max-w-lg">
@@ -342,22 +342,22 @@ export default function DrmVideoPlayer({
       </div>
 
       {offlineMsg && (
-        <div className="p-2.5 rounded-lg bg-emerald-950/50 border border-emerald-800/50 text-emerald-300 text-xs font-mono">
+        <div className="p-2.5 rounded-lg bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs font-mono">
           {offlineMsg}
         </div>
       )}
 
-      <div className="p-4 rounded-xl bg-oxford-900/80 border border-oxford-800 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+      <div className="p-4 rounded-xl bg-white border border-classroom-mintBorder flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs shadow-sm">
         <div>
-          <h4 className="font-serif text-base font-bold text-slate-100">{lecture.title}</h4>
-          <p className="text-slate-400 mt-0.5">
-            Subject: <strong className="text-slate-200">{lecture.subject}</strong> • Recorded:{" "}
+          <h4 className="font-serif text-base font-bold text-classroom-forestDark">{lecture.title}</h4>
+          <p className="text-classroom-sageInk mt-0.5">
+            Subject: <strong className="text-classroom-forestDark">{lecture.subject}</strong> • Recorded:{" "}
             {lecture.date}
           </p>
         </div>
 
-        <div className="flex items-center gap-2 p-2 rounded-lg bg-oxford-950 border border-oxford-800 text-[11px] text-slate-400 font-mono">
-          <Lock className="w-3.5 h-3.5 text-brass-400 shrink-0" />
+        <div className="flex items-center gap-2 p-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-[11px] text-classroom-bodyInk font-mono">
+          <Lock className="w-3.5 h-3.5 text-brass-700 shrink-0" />
           <span>{watermarkLabel.sessionTag} • External Download Blocked</span>
         </div>
       </div>

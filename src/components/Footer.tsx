@@ -3,7 +3,10 @@ import { Phone, MapPin, ShieldCheck, Globe, Share2, Star, Clock } from "lucide-r
 
 export default function Footer() {
   return (
-    <footer className="border-t-2 border-sanctuary-forest bg-oxford-950 text-slate-400">
+    <footer className="bg-classroom-forest text-[#D8E7DF]">
+      {/* Signature Crisp White & Forest Wall Stripe Band */}
+      <div className="classroom-wall-band h-5 w-full opacity-95" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
           <div className="space-y-3">
@@ -11,13 +14,13 @@ export default function Footer() {
               <img
                 src="/images/satdobato/logo.png"
                 alt="Chapter One Study Room Satdobato"
-                className="h-11 w-auto rounded-lg border border-brass-400/35 object-contain"
+                className="h-11 w-auto rounded-lg border border-brass-400/50 object-contain"
               />
             </Link>
-            <p className="text-xs text-slate-300 font-serif italic">
+            <p className="text-xs text-white font-serif italic">
               &ldquo;Every Great Journey Begins with Chapter One&rdquo;
             </p>
-            <p className="text-xs text-slate-400 leading-relaxed">
+            <p className="text-xs text-[#C4DDD0] leading-relaxed">
               Quiet Fan &amp; AC individual study cubicles, lockers, reference books, and School to Entrance tuition behind Sapana Ko Ghar, Satdobato.
             </p>
             <div className="flex items-center gap-2 pt-1">
@@ -25,7 +28,7 @@ export default function Footer() {
                 href="https://www.facebook.com/study.chapterone"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-sky-400 hover:text-white hover:bg-sky-600 transition-colors"
+                className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-white hover:bg-white hover:text-classroom-forest transition-colors"
                 title="Facebook @study.chapterone"
               >
                 <Share2 className="w-4 h-4" />
@@ -34,7 +37,7 @@ export default function Footer() {
                 href="https://share.google/ExZLFi6WiaVMDP9tr"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-amber-400 hover:text-white hover:bg-amber-600 transition-colors"
+                className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-brass-300 hover:bg-brass-400 hover:text-classroom-forestDark transition-colors"
                 title="Google Reviews (5.0★)"
               >
                 <Star className="w-4 h-4" />
@@ -43,14 +46,14 @@ export default function Footer() {
                 href="https://chapteronestudyroom.blogspot.com/"
                 target="_blank"
                 rel="noreferrer"
-                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-emerald-400 hover:text-white hover:bg-emerald-600 transition-colors"
+                className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-emerald-200 hover:bg-white hover:text-classroom-forest transition-colors"
                 title="Official Blog"
               >
                 <Globe className="w-4 h-4" />
               </a>
               <a
                 href="tel:+9779765012316"
-                className="w-8 h-8 rounded-lg bg-oxford-900 border border-oxford-800 flex items-center justify-center text-brass-400 hover:text-white hover:bg-brass-600 transition-colors"
+                className="w-8 h-8 rounded-lg bg-white/10 border border-white/20 flex items-center justify-center text-brass-300 hover:bg-brass-400 hover:text-classroom-forestDark transition-colors"
                 title="Call 9765012316"
               >
                 <Phone className="w-4 h-4" />
@@ -59,7 +62,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif text-xs font-semibold text-slate-100 mb-3 tracking-wide uppercase">
+            <h4 className="font-serif text-xs font-bold text-white mb-3 tracking-wide uppercase">
               Programs
             </h4>
             <ul className="space-y-2 text-xs">
@@ -87,7 +90,7 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif text-xs font-semibold text-slate-100 mb-3 tracking-wide uppercase">
+            <h4 className="font-serif text-xs font-bold text-white mb-3 tracking-wide uppercase">
               Resources &amp; Info
             </h4>
             <ul className="space-y-2 text-xs">
@@ -120,26 +123,26 @@ export default function Footer() {
           </div>
 
           <div>
-            <h4 className="font-serif text-xs font-semibold text-slate-100 mb-3 tracking-wide uppercase">
+            <h4 className="font-serif text-xs font-bold text-white mb-3 tracking-wide uppercase">
               Satdobato Campus
             </h4>
             <ul className="space-y-2 text-xs">
               <li className="flex items-start gap-2">
-                <MapPin className="w-3.5 h-3.5 text-brass-400 shrink-0 mt-0.5" />
+                <MapPin className="w-3.5 h-3.5 text-brass-300 shrink-0 mt-0.5" />
                 <span>Satdobato, Lalitpur (Behind Sapana Ko Ghar)</span>
               </li>
               <li className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-brass-400 shrink-0" />
+                <Phone className="w-3.5 h-3.5 text-brass-300 shrink-0" />
                 <span className="font-mono">01-5417111 • 9765012316</span>
               </li>
               <li className="flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-brass-400 shrink-0" />
+                <Clock className="w-3.5 h-3.5 text-brass-300 shrink-0" />
                 <span>Daily: 7:00 AM – 10:00 PM</span>
               </li>
               <li className="pt-1">
                 <Link
                   href="/inquiry"
-                  className="inline-flex items-center gap-1.5 text-emerald-400 hover:underline font-semibold"
+                  className="inline-flex items-center gap-1.5 text-brass-300 hover:underline font-semibold"
                 >
                   <ShieldCheck className="w-3.5 h-3.5" />
                   <span>WhatsApp Inquiry Desk →</span>
@@ -149,7 +152,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-8 pt-5 border-t border-oxford-800 flex flex-col sm:flex-row items-center justify-between text-[11px] text-slate-400 gap-3">
+        <div className="mt-8 pt-5 border-t border-white/15 flex flex-col sm:flex-row items-center justify-between text-[11px] text-[#C4DDD0] gap-3">
           <p>© {new Date().getFullYear()} Chapter One Study Room, Satdobato. All rights reserved.</p>
           <div className="flex flex-wrap items-center gap-4">
             <Link href="/legal/privacy-policy" className="hover:text-white">
@@ -161,7 +164,7 @@ export default function Footer() {
             <Link href="/contact" className="hover:text-white">
               Satdobato Map
             </Link>
-            <Link href="/admin" className="text-brass-400 hover:underline font-mono">
+            <Link href="/admin" className="text-brass-300 hover:underline font-mono">
               Admin CMS
             </Link>
           </div>

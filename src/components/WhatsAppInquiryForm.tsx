@@ -68,15 +68,15 @@ export default function WhatsAppInquiryForm({
 
   if (submittedWhatsappUrl) {
     return (
-      <div className="p-6 rounded-2xl bg-emerald-950/50 border border-emerald-700/60 space-y-4 text-center">
-        <div className="w-12 h-12 mx-auto rounded-full bg-emerald-900/70 flex items-center justify-center text-emerald-300">
+      <div className="p-6 rounded-2xl bg-emerald-50 border-2 border-emerald-200 space-y-4 text-center">
+        <div className="w-12 h-12 mx-auto rounded-full bg-emerald-100 flex items-center justify-center text-emerald-700">
           <CheckCircle2 className="w-6 h-6" />
         </div>
         <div className="space-y-1">
-          <h4 className="font-serif text-xl font-bold text-slate-100">
+          <h4 className="font-serif text-xl font-bold text-classroom-forestDark">
             Inquiry Recorded!
           </h4>
-          <p className="text-xs text-slate-300 max-w-md mx-auto">
+          <p className="text-xs text-classroom-bodyInk max-w-md mx-auto">
             Your details have been saved in Chapter One&apos;s admissions desk. Click below to start your pre-filled WhatsApp chat immediately.
           </p>
         </div>
@@ -99,7 +99,7 @@ export default function WhatsAppInquiryForm({
               setSubmittedWhatsappUrl(null);
               setMessage("");
             }}
-            className="px-4 py-2.5 rounded-xl bg-oxford-900 border border-oxford-700 text-xs text-slate-300 hover:text-white"
+            className="px-4 py-2.5 rounded-xl bg-white border border-classroom-mintBorder text-xs text-classroom-forest font-semibold hover:bg-classroom-mint"
           >
             Send Another Inquiry
           </button>
@@ -111,13 +111,13 @@ export default function WhatsAppInquiryForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4 text-xs">
       {serviceTitle && (
-        <div className="p-3 rounded-lg bg-oxford-950 border border-brass-400/30 text-brass-300 font-mono text-[11px]">
+        <div className="p-3 rounded-lg bg-classroom-mint border border-classroom-mintBorder text-classroom-forest font-mono font-bold text-[11px]">
           Inquiring About: <strong>{serviceTitle}</strong>
         </div>
       )}
 
       {error && (
-        <div className="p-3 rounded-lg bg-rose-950/70 border border-rose-700/60 text-rose-200 flex items-center gap-2">
+        <div className="p-3 rounded-lg bg-rose-50 border border-rose-200 text-rose-800 flex items-center gap-2">
           <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
           <span>{error}</span>
         </div>
@@ -125,19 +125,19 @@ export default function WhatsAppInquiryForm({
 
       <div className={`grid grid-cols-1 ${compact ? "" : "sm:grid-cols-2"} gap-3`}>
         <div>
-          <label className="block text-slate-300 font-medium mb-1">Full Name *</label>
+          <label className="block text-classroom-forestDark font-semibold mb-1">Full Name *</label>
           <input
             type="text"
             required
             value={studentName}
             onChange={(e) => setStudentName(e.target.value)}
             placeholder="e.g. Sandip Adhikari"
-            className="w-full px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brass-400"
+            className="w-full px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark placeholder-classroom-sageInk/70 focus:outline-none focus:border-classroom-forest"
           />
         </div>
 
         <div>
-          <label className="block text-slate-300 font-medium mb-1">
+          <label className="block text-classroom-forestDark font-semibold mb-1">
             WhatsApp / Phone Number *
           </label>
           <input
@@ -146,7 +146,7 @@ export default function WhatsAppInquiryForm({
             value={phone}
             onChange={(e) => setPhone(e.target.value)}
             placeholder="+977 9841234567"
-            className="w-full px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 font-mono placeholder-slate-500 focus:outline-none focus:border-brass-400"
+            className="w-full px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark font-mono placeholder-classroom-sageInk/70 focus:outline-none focus:border-classroom-forest"
           />
         </div>
       </div>
@@ -154,11 +154,11 @@ export default function WhatsAppInquiryForm({
       {!compact && (
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div>
-            <label className="block text-slate-300 font-medium mb-1">Interested In</label>
+            <label className="block text-classroom-forestDark font-semibold mb-1">Interested In</label>
             <select
               value={vertical}
               onChange={(e) => setVertical(e.target.value as typeof vertical)}
-              className="w-full px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+              className="w-full px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
             >
               <option value="STUDY_SPACE">Self-Study Room / Desk</option>
               <option value="COACHING">Tuition / Coaching Batch</option>
@@ -168,31 +168,31 @@ export default function WhatsAppInquiryForm({
           </div>
 
           <div>
-            <label className="block text-slate-300 font-medium mb-1">Target Exam</label>
+            <label className="block text-classroom-forestDark font-semibold mb-1">Target Exam</label>
             <input
               type="text"
               value={targetExam}
               onChange={(e) => setTargetExam(e.target.value)}
               placeholder="Lok Sewa / CEE / IOE / +2"
-              className="w-full px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 placeholder-slate-500"
+              className="w-full px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark placeholder-classroom-sageInk/70"
             />
           </div>
 
           <div>
-            <label className="block text-slate-300 font-medium mb-1">Email (Optional)</label>
+            <label className="block text-classroom-forestDark font-semibold mb-1">Email (Optional)</label>
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              className="w-full px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 placeholder-slate-500"
+              className="w-full px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark placeholder-classroom-sageInk/70"
             />
           </div>
         </div>
       )}
 
       <div>
-        <label className="block text-slate-300 font-medium mb-1">
+        <label className="block text-classroom-forestDark font-semibold mb-1">
           Preferred Shift or Course Questions
         </label>
         <textarea
@@ -200,7 +200,7 @@ export default function WhatsAppInquiryForm({
           value={message}
           onChange={(e) => setMessage(e.target.value)}
           placeholder="Tell us your preferred study shift, coaching batch, or questions..."
-          className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 placeholder-slate-500 focus:outline-none focus:border-brass-400"
+          className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark placeholder-classroom-sageInk/70 focus:outline-none focus:border-classroom-forest"
         />
       </div>
 

@@ -23,15 +23,15 @@ export default async function CareersPage() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
-      <div className="space-y-3 border-b border-oxford-800 pb-8">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oxford-900 border border-brass-400/30 text-xs font-mono text-brass-300">
+      <div className="space-y-3 border-b-2 border-classroom-mintBorder pb-8">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-classroom-mint border border-classroom-mintBorder text-xs font-mono font-bold text-classroom-forest">
           <Briefcase className="w-3.5 h-3.5" />
           <span>Join Our Academic Team</span>
         </span>
-        <h1 className="font-serif text-4xl font-bold text-slate-100">
+        <h1 className="font-serif text-4xl font-bold text-classroom-forestDark">
           Careers at Chapter One
         </h1>
-        <p className="text-sm text-slate-300">
+        <p className="text-sm text-classroom-bodyInk">
           We hire passionate Lok Sewa, CEE, and IOE educators as well as dedicated campus operations staff.
         </p>
       </div>
@@ -40,25 +40,25 @@ export default async function CareersPage() {
         {jobs.map((job) => (
           <div
             key={job.id}
-            className="p-6 rounded-2xl bg-oxford-900 border border-oxford-800 flex flex-col md:flex-row md:items-center justify-between gap-6"
+            className="p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm flex flex-col md:flex-row md:items-center justify-between gap-6"
           >
             <div className="space-y-2 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 text-[10px] font-mono">
-                <span className="px-2 py-0.5 rounded bg-oxford-800 text-brass-300">
+                <span className="px-2 py-0.5 rounded bg-classroom-mint text-classroom-forest font-bold">
                   {job.department}
                 </span>
-                <span className="px-2 py-0.5 rounded bg-oxford-950 text-slate-300 border border-oxford-800">
+                <span className="px-2 py-0.5 rounded bg-classroom-cream text-classroom-bodyInk border border-classroom-birchBorder">
                   {job.employmentType}
                 </span>
-                <span className="flex items-center gap-1 text-slate-400">
+                <span className="flex items-center gap-1 text-classroom-sageInk">
                   <MapPin className="w-3 h-3" />
                   {job.location}
                 </span>
               </div>
-              <h2 className="font-serif text-xl font-bold text-slate-100">
+              <h2 className="font-serif text-xl font-bold text-classroom-forestDark">
                 {job.title}
               </h2>
-              <p className="text-xs text-slate-300 leading-relaxed">
+              <p className="text-xs text-classroom-bodyInk leading-relaxed">
                 {job.description}
               </p>
             </div>

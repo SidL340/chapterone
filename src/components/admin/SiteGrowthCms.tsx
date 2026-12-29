@@ -340,8 +340,8 @@ export default function SiteGrowthCms({
   return (
     <div className="space-y-6">
       {statusMessage && (
-        <div className="p-3 rounded-xl bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
           <span>{statusMessage}</span>
         </div>
       )}
@@ -349,9 +349,9 @@ export default function SiteGrowthCms({
       {/* 1. SPLASH NOTICES & OFFERS */}
       {section === "OFFERS" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-6 p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4">
-            <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-              <Megaphone className="w-4 h-4 text-brass-400" />
+          <div className="lg:col-span-6 p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4">
+            <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+              <Megaphone className="w-4 h-4 text-classroom-forest" />
               <span>Active Splash Popups, Tickers & Offers ({offers.length})</span>
             </h3>
 
@@ -359,42 +359,42 @@ export default function SiteGrowthCms({
               {offers.map((o) => (
                 <div
                   key={o.id}
-                  className="p-4 rounded-xl bg-oxford-950 border border-oxford-800 space-y-2 text-xs"
+                  className="p-4 rounded-xl bg-classroom-cream border border-classroom-birchBorder space-y-2 text-xs"
                 >
                   <div className="flex items-start justify-between gap-2">
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded bg-oxford-800 text-brass-300 font-mono text-[10px]">
+                        <span className="px-2 py-0.5 rounded bg-classroom-mint text-classroom-forest font-mono font-bold text-[10px]">
                           {o.type}
                         </span>
                         <span
                           className={`px-2 py-0.5 rounded font-mono text-[10px] ${
                             o.isActive
-                              ? "bg-emerald-950 text-emerald-400 border border-emerald-800"
-                              : "bg-slate-900 text-slate-500"
+                              ? "bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold"
+                              : "bg-white text-classroom-sageInk border border-classroom-mintBorder"
                           }`}
                         >
                           {o.isActive ? "ACTIVE" : "PAUSED"}
                         </span>
                       </div>
-                      <h4 className="font-serif text-sm font-bold text-slate-100 mt-1.5">
+                      <h4 className="font-serif text-sm font-bold text-classroom-forestDark mt-1.5">
                         {o.title}
                       </h4>
-                      {o.subtitle && <p className="text-slate-400 mt-0.5">{o.subtitle}</p>}
+                      {o.subtitle && <p className="text-classroom-sageInk mt-0.5">{o.subtitle}</p>}
                     </div>
 
                     <div className="flex items-center gap-1.5">
                       <button
                         type="button"
                         onClick={() => handleToggleOffer(o)}
-                        className="px-2 py-1 rounded bg-oxford-800 hover:bg-oxford-700 text-slate-200 text-[11px]"
+                        className="px-2 py-1 rounded bg-classroom-mint hover:bg-classroom-mintDeep text-classroom-forest font-semibold text-[11px]"
                       >
                         {o.isActive ? "Pause" : "Activate"}
                       </button>
                       <button
                         type="button"
                         onClick={() => handleDeleteOffer(o.id)}
-                        className="p-1.5 rounded bg-rose-950/60 text-rose-400 hover:text-white"
+                        className="p-1.5 rounded bg-rose-50 hover:bg-rose-100 border border-rose-200 text-rose-700"
                       >
                         <Trash2 className="w-3.5 h-3.5" />
                       </button>
@@ -407,15 +407,15 @@ export default function SiteGrowthCms({
 
           <form
             onSubmit={handleCreateOffer}
-            className="lg:col-span-6 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 text-xs"
+            className="lg:col-span-6 p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4 text-xs"
           >
-            <h3 className="font-serif text-xl font-bold text-slate-100 border-b border-oxford-800 pb-3">
+            <h3 className="font-serif text-xl font-bold text-classroom-forestDark border-b border-classroom-mintBorder pb-3">
               Publish Splash Notice or Promotional Offer
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Display Format</label>
+                <label className="block text-classroom-sageInk mb-1">Display Format</label>
                 <select
                   value={offerType}
                   onChange={(e) =>
@@ -423,7 +423,7 @@ export default function SiteGrowthCms({
                       e.target.value as "SPLASH_MODAL" | "TOP_TICKER" | "OFFER_CARD"
                     )
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="SPLASH_MODAL">Popup Splash Modal (On Visit)</option>
                   <option value="TOP_TICKER">Sticky Top Notice Bar</option>
@@ -431,94 +431,94 @@ export default function SiteGrowthCms({
                 </select>
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Badge Label</label>
+                <label className="block text-classroom-sageInk mb-1">Badge Label</label>
                 <input
                   type="text"
                   value={offerBadge}
                   onChange={(e) => setOfferBadge(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">Notice / Offer Headline</label>
+              <label className="block text-classroom-sageInk mb-1">Notice / Offer Headline</label>
               <input
                 type="text"
                 required
                 value={offerTitle}
                 onChange={(e) => setOfferTitle(e.target.value)}
                 placeholder="e.g. Magh Intake 20% Scholarship on 24/7 Desks"
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">Subtitle / Details</label>
+              <label className="block text-classroom-sageInk mb-1">Subtitle / Details</label>
               <textarea
                 rows={2}
                 value={offerSubtitle}
                 onChange={(e) => setOfferSubtitle(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Banner Image URL (Optional)</label>
+                <label className="block text-classroom-sageInk mb-1">Banner Image URL (Optional)</label>
                 <input
                   type="url"
                   value={offerBanner}
                   onChange={(e) => setOfferBanner(e.target.value)}
                   placeholder="https://..."
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Expiry Date (Optional)</label>
+                <label className="block text-classroom-sageInk mb-1">Expiry Date (Optional)</label>
                 <input
                   type="date"
                   value={offerExpiry}
                   onChange={(e) => setOfferExpiry(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Button Label</label>
+                <label className="block text-classroom-sageInk mb-1">Button Label</label>
                 <input
                   type="text"
                   value={offerCtaLabel}
                   onChange={(e) => setOfferCtaLabel(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Target Page URL</label>
+                <label className="block text-classroom-sageInk mb-1">Target Page URL</label>
                 <input
                   type="text"
                   value={offerCtaUrl}
                   onChange={(e) => setOfferCtaUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">WhatsApp Pre-filled Message</label>
+              <label className="block text-classroom-sageInk mb-1">WhatsApp Pre-filled Message</label>
               <input
                 type="text"
                 value={offerWaText}
                 onChange={(e) => setOfferWaText(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <button
               type="submit"
-              className="w-full py-2.5 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold uppercase tracking-wider"
+              className="w-full py-2.5 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase tracking-wider"
             >
               Publish Splash / Offer
             </button>
@@ -530,9 +530,9 @@ export default function SiteGrowthCms({
       {section === "SOCIAL" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Social Profile Links */}
-          <div className="lg:col-span-6 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-5">
-            <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-              <Share2 className="w-4 h-4 text-brass-400" />
+          <div className="lg:col-span-6 p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-5">
+            <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+              <Share2 className="w-4 h-4 text-classroom-forest" />
               <span>Social Media Channels ({socialLinks.length})</span>
             </h3>
 
@@ -540,16 +540,16 @@ export default function SiteGrowthCms({
               {socialLinks.map((s) => (
                 <div
                   key={s.id}
-                  className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder flex items-center justify-between gap-2"
                 >
                   <div>
-                    <span className="text-[10px] font-mono text-brass-300 font-bold">
+                    <span className="text-[10px] font-mono text-classroom-forest font-bold font-bold">
                       {s.platform}
                     </span>
-                    <p className="font-bold text-slate-100">
+                    <p className="font-bold text-classroom-forestDark">
                       {s.label} ({s.handle})
                     </p>
-                    <p className="text-[11px] text-slate-400 truncate max-w-xs">{s.url}</p>
+                    <p className="text-[11px] text-classroom-sageInk truncate max-w-xs">{s.url}</p>
                   </div>
                   <button
                     type="button"
@@ -560,7 +560,7 @@ export default function SiteGrowthCms({
                       notify("Social link removed.");
                       loadSectionData();
                     }}
-                    className="p-1.5 rounded bg-rose-950/60 text-rose-400"
+                    className="p-1.5 rounded bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -568,13 +568,13 @@ export default function SiteGrowthCms({
               ))}
             </div>
 
-            <form onSubmit={handleCreateSocialLink} className="space-y-3 pt-4 border-t border-oxford-800 text-xs">
-              <h4 className="font-semibold text-slate-200">Add Social Channel Link</h4>
+            <form onSubmit={handleCreateSocialLink} className="space-y-3 pt-4 border-t border-classroom-mintBorder text-xs">
+              <h4 className="font-semibold text-classroom-forestDark">Add Social Channel Link</h4>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={socPlatform}
                   onChange={(e) => setSocPlatform(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="YOUTUBE">YouTube</option>
                   <option value="INSTAGRAM">Instagram</option>
@@ -590,7 +590,7 @@ export default function SiteGrowthCms({
                   value={socLabel}
                   onChange={(e) => setSocLabel(e.target.value)}
                   placeholder="Display Name"
-                  className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div className="grid grid-cols-2 gap-2">
@@ -600,14 +600,14 @@ export default function SiteGrowthCms({
                   value={socHandle}
                   onChange={(e) => setSocHandle(e.target.value)}
                   placeholder="@chapterone.nepal"
-                  className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <input
                   type="text"
                   value={socFollowers}
                   onChange={(e) => setSocFollowers(e.target.value)}
                   placeholder="e.g. 50K+ Followers"
-                  className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <input
@@ -616,11 +616,11 @@ export default function SiteGrowthCms({
                 value={socUrl}
                 onChange={(e) => setSocUrl(e.target.value)}
                 placeholder="https://instagram.com/chapterone.nepal"
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
               <button
                 type="submit"
-                className="w-full py-2 rounded-lg bg-brass-500 text-oxford-950 font-bold uppercase"
+                className="w-full py-2 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase"
               >
                 Add Social Link
               </button>
@@ -628,8 +628,8 @@ export default function SiteGrowthCms({
           </div>
 
           {/* Social Showcase Feed Cards */}
-          <div className="lg:col-span-6 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-5">
-            <h3 className="font-serif text-lg font-bold text-slate-100">
+          <div className="lg:col-span-6 p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-5">
+            <h3 className="font-serif text-lg font-bold text-classroom-forestDark">
               Social Media Showcase Highlights ({showcaseItems.length})
             </h3>
 
@@ -637,7 +637,7 @@ export default function SiteGrowthCms({
               {showcaseItems.map((item) => (
                 <div
                   key={item.id}
-                  className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 flex items-center justify-between gap-2"
+                  className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder flex items-center justify-between gap-2"
                 >
                   <div className="flex items-center gap-3">
                     {item.thumbnailUrl && (
@@ -651,7 +651,7 @@ export default function SiteGrowthCms({
                       <span className="text-[10px] font-mono text-sky-400">
                         {item.platform} • {item.publishedLabel}
                       </span>
-                      <p className="font-bold text-slate-100">{item.title}</p>
+                      <p className="font-bold text-classroom-forestDark">{item.title}</p>
                     </div>
                   </div>
                   <button
@@ -663,7 +663,7 @@ export default function SiteGrowthCms({
                       notify("Showcase card deleted.");
                       loadSectionData();
                     }}
-                    className="p-1.5 rounded bg-rose-950/60 text-rose-400"
+                    className="p-1.5 rounded bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
                   </button>
@@ -671,13 +671,13 @@ export default function SiteGrowthCms({
               ))}
             </div>
 
-            <form onSubmit={handleCreateShowcase} className="space-y-3 pt-4 border-t border-oxford-800 text-xs">
-              <h4 className="font-semibold text-slate-200">Add Showcase Highlight Card</h4>
+            <form onSubmit={handleCreateShowcase} className="space-y-3 pt-4 border-t border-classroom-mintBorder text-xs">
+              <h4 className="font-semibold text-classroom-forestDark">Add Showcase Highlight Card</h4>
               <div className="grid grid-cols-2 gap-2">
                 <select
                   value={scPlatform}
                   onChange={(e) => setScPlatform(e.target.value)}
-                  className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="INSTAGRAM">Instagram Reel/Post</option>
                   <option value="YOUTUBE">YouTube Video</option>
@@ -689,7 +689,7 @@ export default function SiteGrowthCms({
                   value={scLabel}
                   onChange={(e) => setScLabel(e.target.value)}
                   placeholder="e.g. Reel • 40K views"
-                  className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <input
@@ -698,7 +698,7 @@ export default function SiteGrowthCms({
                 value={scTitle}
                 onChange={(e) => setScTitle(e.target.value)}
                 placeholder="Post Title"
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
               <input
                 type="url"
@@ -706,25 +706,25 @@ export default function SiteGrowthCms({
                 value={scPostUrl}
                 onChange={(e) => setScPostUrl(e.target.value)}
                 placeholder="Post Link (https://...)"
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
               <input
                 type="url"
                 value={scThumbUrl}
                 onChange={(e) => setScThumbUrl(e.target.value)}
                 placeholder="Thumbnail Image URL (https://...)"
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
               <input
                 type="text"
                 value={scCaption}
                 onChange={(e) => setScCaption(e.target.value)}
                 placeholder="Short summary caption"
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
               <button
                 type="submit"
-                className="w-full py-2 rounded-lg bg-brass-500 text-oxford-950 font-bold uppercase"
+                className="w-full py-2 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase"
               >
                 Add to Social Showcase
               </button>
@@ -736,10 +736,10 @@ export default function SiteGrowthCms({
       {/* 3. GOOGLE MAP & BRANCH CONFIGURATOR */}
       {section === "MAPS" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <div className="lg:col-span-5 p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4">
+          <div className="lg:col-span-5 p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-                <MapPin className="w-4 h-4 text-brass-400" />
+              <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+                <MapPin className="w-4 h-4 text-classroom-forest" />
                 <span>Campuses & Map Embeds</span>
               </h3>
               <button
@@ -752,7 +752,7 @@ export default function SiteGrowthCms({
                   setBrPlace("");
                   setBrPrimary(false);
                 }}
-                className="px-2.5 py-1 rounded-lg bg-brass-500 text-oxford-950 font-bold text-xs flex items-center gap-1"
+                className="px-2.5 py-1 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Add Branch</span>
@@ -765,19 +765,19 @@ export default function SiteGrowthCms({
                   key={b.id}
                   className={`p-3.5 rounded-xl border ${
                     editBranchId === b.id
-                      ? "bg-oxford-800 border-brass-400/60"
-                      : "bg-oxford-950 border-oxford-800"
+                      ? "bg-classroom-mint border-classroom-forest"
+                      : "bg-classroom-cream border-classroom-birchBorder"
                   }`}
                 >
                   <div className="flex items-start justify-between">
                     <div>
-                      <span className="text-[10px] font-mono text-brass-300">
+                      <span className="text-[10px] font-mono text-classroom-forest font-bold">
                         {b.city} {b.isPrimary ? "• PRIMARY" : ""}
                       </span>
-                      <h4 className="font-serif font-bold text-sm text-slate-100">
+                      <h4 className="font-serif font-bold text-sm text-classroom-forestDark">
                         {b.name}
                       </h4>
-                      <p className="text-slate-400 mt-0.5">{b.address}</p>
+                      <p className="text-classroom-sageInk mt-0.5">{b.address}</p>
                     </div>
                     <button
                       type="button"
@@ -793,7 +793,7 @@ export default function SiteGrowthCms({
                         setBrHours(b.openingHours);
                         setBrPrimary(b.isPrimary);
                       }}
-                      className="p-1.5 rounded bg-oxford-900 border border-oxford-700 text-slate-200"
+                      className="p-1.5 rounded bg-white border border-classroom-mintBorder text-classroom-forest"
                     >
                       <Pencil className="w-3.5 h-3.5" />
                     </button>
@@ -805,80 +805,80 @@ export default function SiteGrowthCms({
 
           <form
             onSubmit={handleSaveBranch}
-            className="lg:col-span-7 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 text-xs"
+            className="lg:col-span-7 p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4 text-xs"
           >
-            <h3 className="font-serif text-xl font-bold text-slate-100 border-b border-oxford-800 pb-3">
+            <h3 className="font-serif text-xl font-bold text-classroom-forestDark border-b border-classroom-mintBorder pb-3">
               {editBranchId ? "Update Campus & Google Map" : "Add New Campus Branch"}
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Campus Name</label>
+                <label className="block text-classroom-sageInk mb-1">Campus Name</label>
                 <input
                   type="text"
                   required
                   value={brName}
                   onChange={(e) => setBrName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">City</label>
+                <label className="block text-classroom-sageInk mb-1">City</label>
                 <input
                   type="text"
                   required
                   value={brCity}
                   onChange={(e) => setBrCity(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">Full Address</label>
+              <label className="block text-classroom-sageInk mb-1">Full Address</label>
               <input
                 type="text"
                 required
                 value={brAddress}
                 onChange={(e) => setBrAddress(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
-                <label className="block text-slate-400 mb-1">Phone</label>
+                <label className="block text-classroom-sageInk mb-1">Phone</label>
                 <input
                   type="text"
                   required
                   value={brPhone}
                   onChange={(e) => setBrPhone(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">WhatsApp (Digits, e.g. 97798...)</label>
+                <label className="block text-classroom-sageInk mb-1">WhatsApp (Digits, e.g. 97798...)</label>
                 <input
                   type="text"
                   required
                   value={brWa}
                   onChange={(e) => setBrWa(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 font-mono"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark font-mono"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Opening Hours</label>
+                <label className="block text-classroom-sageInk mb-1">Opening Hours</label>
                 <input
                   type="text"
                   value={brHours}
                   onChange={(e) => setBrHours(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-slate-400 mb-1">
+              <label className="block text-classroom-sageInk mb-1">
                 Google Maps Embed URL or Full &lt;iframe&gt; Code (Share → Embed a Map)
               </label>
               <textarea
@@ -886,12 +886,12 @@ export default function SiteGrowthCms({
                 value={brEmbed}
                 onChange={(e) => setBrEmbed(e.target.value)}
                 placeholder='Paste https://www.google.com/maps/embed?pb=... or full <iframe src="..."> snippet'
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 font-mono text-[11px]"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark font-mono text-[11px]"
               />
             </div>
 
             {brEmbed && brEmbed.includes("https://") && (
-              <div className="rounded-xl overflow-hidden border border-oxford-700 h-52 bg-oxford-950">
+              <div className="rounded-xl overflow-hidden border-2 border-classroom-mintBorder h-52 bg-classroom-mint">
                 <iframe
                   title="Google Map Live Preview"
                   src={
@@ -904,7 +904,7 @@ export default function SiteGrowthCms({
             )}
 
             <div className="flex items-center justify-between pt-2">
-              <label className="flex items-center gap-2 text-slate-300 cursor-pointer">
+              <label className="flex items-center gap-2 text-classroom-bodyInk font-medium cursor-pointer">
                 <input
                   type="checkbox"
                   checked={brPrimary}
@@ -915,7 +915,7 @@ export default function SiteGrowthCms({
 
               <button
                 type="submit"
-                className="px-5 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold uppercase tracking-wider"
+                className="px-5 py-2.5 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase tracking-wider"
               >
                 Save Google Map & Branch
               </button>
@@ -928,9 +928,9 @@ export default function SiteGrowthCms({
       {section === "CRM" && (
         <div className="space-y-8">
           {/* WhatsApp Lead Inquiries Pipeline */}
-          <div className="p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4">
-            <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-              <Users className="w-4 h-4 text-brass-400" />
+          <div className="p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4">
+            <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+              <Users className="w-4 h-4 text-classroom-forest" />
               <span>Admissions & WhatsApp Inquiry Pipeline ({inquiries.length})</span>
             </h3>
 
@@ -938,27 +938,27 @@ export default function SiteGrowthCms({
               {inquiries.map((inq) => (
                 <div
                   key={inq.id}
-                  className="p-4 rounded-xl bg-oxford-950 border border-oxford-800 flex flex-col md:flex-row md:items-center justify-between gap-4"
+                  className="p-4 rounded-xl bg-classroom-cream border border-classroom-birchBorder flex flex-col md:flex-row md:items-center justify-between gap-4"
                 >
                   <div className="space-y-1">
                     <div className="flex items-center gap-2">
-                      <span className="font-bold text-slate-100 text-sm">
+                      <span className="font-bold text-classroom-forestDark text-sm">
                         {inq.studentName}
                       </span>
-                      <span className="px-2 py-0.5 rounded bg-oxford-800 text-brass-300 font-mono text-[10px]">
+                      <span className="px-2 py-0.5 rounded bg-classroom-mint text-classroom-forest font-mono font-bold text-[10px]">
                         {inq.vertical}
                       </span>
                       {inq.targetExam && (
-                        <span className="text-[11px] text-slate-400">
+                        <span className="text-[11px] text-classroom-sageInk">
                           • {inq.targetExam}
                         </span>
                       )}
                     </div>
-                    <p className="font-mono text-slate-300">
+                    <p className="font-mono text-classroom-bodyInk">
                       {inq.phone} {inq.email ? `• ${inq.email}` : ""}
                     </p>
                     {inq.message && (
-                      <p className="text-slate-400 italic">&ldquo;{inq.message}&rdquo;</p>
+                      <p className="text-classroom-sageInk italic">&ldquo;{inq.message}&rdquo;</p>
                     )}
                   </div>
 
@@ -966,7 +966,7 @@ export default function SiteGrowthCms({
                     <select
                       value={inq.status}
                       onChange={(e) => handleUpdateInquiryStatus(inq.id, e.target.value)}
-                      className="px-2.5 py-1.5 rounded-lg bg-oxford-900 border border-oxford-700 text-slate-200 font-mono text-[11px]"
+                      className="px-2.5 py-1.5 rounded-lg bg-white border border-classroom-birchBorder text-classroom-forestDark font-mono text-[11px]"
                     >
                       <option value="NEW">NEW</option>
                       <option value="CONTACTED">CONTACTED</option>
@@ -996,21 +996,21 @@ export default function SiteGrowthCms({
 
           {/* Testimonials & FAQs Quick Managers */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-            <div className="p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 text-xs">
-              <h4 className="font-serif text-base font-bold text-slate-100">
+            <div className="p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4 text-xs">
+              <h4 className="font-serif text-base font-bold text-classroom-forestDark">
                 Rankers & Testimonials ({testimonials.length})
               </h4>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {testimonials.map((t) => (
                   <div
                     key={t.id}
-                    className="p-3 rounded-lg bg-oxford-950 border border-oxford-800 flex justify-between gap-2"
+                    className="p-3 rounded-lg bg-classroom-cream border border-classroom-birchBorder flex justify-between gap-2"
                   >
                     <div>
-                      <p className="font-bold text-slate-100">
-                        {t.studentName} — <span className="text-brass-300">{t.examAndRank}</span>
+                      <p className="font-bold text-classroom-forestDark">
+                        {t.studentName} — <span className="text-classroom-forest font-bold">{t.examAndRank}</span>
                       </p>
-                      <p className="text-slate-400 mt-0.5 line-clamp-2">{t.quote}</p>
+                      <p className="text-classroom-sageInk mt-0.5 line-clamp-2">{t.quote}</p>
                     </div>
                     <button
                       type="button"
@@ -1020,7 +1020,7 @@ export default function SiteGrowthCms({
                         });
                         loadSectionData();
                       }}
-                      className="text-rose-400 hover:text-white shrink-0"
+                      className="text-rose-600 hover:text-rose-800 shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1028,27 +1028,27 @@ export default function SiteGrowthCms({
                 ))}
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-oxford-800">
+              <div className="space-y-2 pt-3 border-t border-classroom-mintBorder">
                 <input
                   type="text"
                   value={tName}
                   onChange={(e) => setTName(e.target.value)}
                   placeholder="Student Name"
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <input
                   type="text"
                   value={tRank}
                   onChange={(e) => setTRank(e.target.value)}
                   placeholder="Exam & Rank (e.g. Lok Sewa Rank 12)"
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <textarea
                   rows={2}
                   value={tQuote}
                   onChange={(e) => setTQuote(e.target.value)}
                   placeholder="Student review quote..."
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <button
                   type="button"
@@ -1070,26 +1070,26 @@ export default function SiteGrowthCms({
                     notify("Testimonial added!");
                     loadSectionData();
                   }}
-                  className="w-full py-2 rounded-lg bg-brass-500 text-oxford-950 font-bold uppercase"
+                  className="w-full py-2 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase"
                 >
                   Add Testimonial
                 </button>
               </div>
             </div>
 
-            <div className="p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4 text-xs">
-              <h4 className="font-serif text-base font-bold text-slate-100">
+            <div className="p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4 text-xs">
+              <h4 className="font-serif text-base font-bold text-classroom-forestDark">
                 Organizational FAQs ({faqs.length})
               </h4>
               <div className="space-y-2 max-h-48 overflow-y-auto">
                 {faqs.map((f) => (
                   <div
                     key={f.id}
-                    className="p-3 rounded-lg bg-oxford-950 border border-oxford-800 flex justify-between gap-2"
+                    className="p-3 rounded-lg bg-classroom-cream border border-classroom-birchBorder flex justify-between gap-2"
                   >
                     <div>
-                      <p className="font-bold text-slate-100">{f.question}</p>
-                      <p className="text-slate-400 mt-0.5 line-clamp-2">{f.answer}</p>
+                      <p className="font-bold text-classroom-forestDark">{f.question}</p>
+                      <p className="text-classroom-sageInk mt-0.5 line-clamp-2">{f.answer}</p>
                     </div>
                     <button
                       type="button"
@@ -1099,7 +1099,7 @@ export default function SiteGrowthCms({
                         });
                         loadSectionData();
                       }}
-                      className="text-rose-400 hover:text-white shrink-0"
+                      className="text-rose-600 hover:text-rose-800 shrink-0"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -1107,20 +1107,20 @@ export default function SiteGrowthCms({
                 ))}
               </div>
 
-              <div className="space-y-2 pt-3 border-t border-oxford-800">
+              <div className="space-y-2 pt-3 border-t border-classroom-mintBorder">
                 <input
                   type="text"
                   value={fQ}
                   onChange={(e) => setFQ(e.target.value)}
                   placeholder="Question"
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <textarea
                   rows={2}
                   value={fA}
                   onChange={(e) => setFA(e.target.value)}
                   placeholder="Official answer..."
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <button
                   type="button"
@@ -1141,7 +1141,7 @@ export default function SiteGrowthCms({
                     notify("FAQ item added!");
                     loadSectionData();
                   }}
-                  className="w-full py-2 rounded-lg bg-brass-500 text-oxford-950 font-bold uppercase"
+                  className="w-full py-2 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase"
                 >
                   Add FAQ
                 </button>

@@ -95,7 +95,7 @@ export default function StudentPortalPage() {
 
   if (loading) {
     return (
-      <div className="max-w-7xl mx-auto px-4 py-12 text-xs text-slate-400">
+      <div className="max-w-7xl mx-auto px-4 py-12 text-xs text-classroom-sageInk">
         Loading your Chapter One portal...
       </div>
     );
@@ -104,10 +104,10 @@ export default function StudentPortalPage() {
   if (!data) {
     return (
       <div className="max-w-md mx-auto px-4 py-16 text-center space-y-4">
-        <p className="text-sm text-slate-300">Please sign in to access your portal.</p>
+        <p className="text-sm text-classroom-bodyInk">Please sign in to access your portal.</p>
         <Link
           href="/login?next=/portal"
-          className="inline-block px-5 py-2.5 rounded-xl bg-brass-500 text-oxford-950 font-bold text-xs uppercase"
+          className="inline-block px-5 py-2.5 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs uppercase"
         >
           Sign In →
         </Link>
@@ -119,16 +119,16 @@ export default function StudentPortalPage() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-8">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-oxford-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b-2 border-classroom-mintBorder pb-5">
         <div>
-          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-950/70 border border-emerald-700/50 text-[10px] font-mono text-emerald-300 uppercase">
+          <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-classroom-mint border border-classroom-mintBorder text-[10px] font-mono font-bold text-classroom-forest uppercase">
             <UserCheck className="w-3.5 h-3.5" />
             <span>Member Portal • {data.user.role}</span>
           </span>
-          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-2">
+          <h1 className="font-serif text-2xl sm:text-3xl font-bold text-classroom-forestDark mt-2">
             Welcome, {data.user.name}
           </h1>
-          <p className="text-xs font-mono text-slate-400 mt-0.5">
+          <p className="text-xs font-mono text-classroom-sageInk mt-0.5">
             {data.user.phone || data.user.email}
           </p>
         </div>
@@ -136,13 +136,13 @@ export default function StudentPortalPage() {
         <div className="flex flex-wrap gap-2">
           <Link
             href="/inquiry"
-            className="px-3.5 py-2 rounded-lg bg-oxford-900 border border-oxford-700 text-xs font-semibold text-slate-200 hover:border-brass-400"
+            className="px-3.5 py-2 rounded-lg bg-white border-2 border-classroom-mintBorder text-xs font-semibold text-classroom-forestDark hover:border-classroom-forest"
           >
             WhatsApp Inquiry
           </Link>
           <Link
             href="/coaching"
-            className="px-3.5 py-2 rounded-lg bg-brass-500 text-oxford-950 text-xs font-bold uppercase"
+            className="px-3.5 py-2 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white text-xs font-bold uppercase"
           >
             Coaching Vault
           </Link>
@@ -150,75 +150,75 @@ export default function StudentPortalPage() {
       </div>
 
       {notice && (
-        <div className="p-3 rounded-xl bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
           <span>{notice}</span>
         </div>
       )}
 
       {/* Single-Frame Overview Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="p-5 rounded-2xl bg-oxford-900 border border-brass-400/30 flex flex-col items-center justify-center text-center space-y-3">
-          <div className="p-3 rounded-xl bg-white text-slate-950">
+        <div className="p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm flex flex-col items-center justify-center text-center space-y-3">
+          <div className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder text-slate-950">
             <QrCode className="w-24 h-24" />
           </div>
           <div>
-            <p className="font-mono text-xs font-bold text-brass-300">
+            <p className="font-mono text-xs font-bold text-classroom-forestDark">
               {activeSeat?.qrTokenSecret || `CH1-${data.user.id.slice(-6).toUpperCase()}`}
             </p>
-            <p className="text-[11px] text-slate-400 mt-0.5">
+            <p className="text-[11px] text-classroom-sageInk mt-0.5">
               Reading Sanctuary Turnstile Pass
             </p>
           </div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-2.5">
+        <div className="p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-2.5">
           <div className="flex items-center justify-between gap-2">
-            <Armchair className="w-5 h-5 text-brass-400" />
-            <span className="text-[10px] font-mono uppercase text-slate-400">
+            <Armchair className="w-5 h-5 text-classroom-forest" />
+            <span className="text-[10px] font-mono uppercase text-classroom-sageInk font-semibold">
               View-Only Assignment
             </span>
           </div>
-          <h2 className="font-serif text-lg font-bold text-slate-100">Study Desk</h2>
+          <h2 className="font-serif text-lg font-bold text-classroom-forestDark">Study Desk</h2>
           {activeSeat ? (
-            <div className="text-xs space-y-1 text-slate-300">
-              <p className="font-mono font-bold text-emerald-400 text-base">
+            <div className="text-xs space-y-1 text-classroom-bodyInk">
+              <p className="font-mono font-bold text-emerald-700 text-base">
                 Assigned Desk #{activeSeat.seat.seatNumber}
               </p>
               <p>{activeSeat.shift.name}</p>
-              <p className="text-[11px] text-slate-400">{activeSeat.shift.timeRange}</p>
-              <p className="text-[10px] font-mono text-slate-500 pt-1">
+              <p className="text-[11px] text-classroom-sageInk">{activeSeat.shift.timeRange}</p>
+              <p className="text-[10px] font-mono text-classroom-sageInk pt-1">
                 Allotted by Chapter One desk
               </p>
             </div>
           ) : (
-            <div className="text-xs space-y-2 text-slate-400">
+            <div className="text-xs space-y-2 text-classroom-sageInk">
               <p>
                 No seat assigned yet. Chapter One assigns desks directly after campus inquiry.
               </p>
-              <Link href="/inquiry" className="text-brass-400 hover:underline inline-block font-semibold">
+              <Link href="/inquiry" className="text-classroom-forest hover:underline inline-block font-bold">
                 Inquire via WhatsApp →
               </Link>
             </div>
           )}
         </div>
 
-        <div className="p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-2.5">
+        <div className="p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-2.5">
           <GraduationCap className="w-5 h-5 text-rose-400" />
-          <h2 className="font-serif text-lg font-bold text-slate-100">Coaching Batches</h2>
+          <h2 className="font-serif text-lg font-bold text-classroom-forestDark">Coaching Batches</h2>
           {data.enrollments.length > 0 ? (
-            <div className="text-xs space-y-1.5 text-slate-300">
+            <div className="text-xs space-y-1.5 text-classroom-bodyInk">
               {data.enrollments.map((en) => (
-                <p key={en.id} className="font-medium line-clamp-1 text-emerald-300">
+                <p key={en.id} className="font-semibold line-clamp-1 text-emerald-700">
                   • {en.batch.title}
                 </p>
               ))}
-              <Link href="/coaching" className="text-[11px] text-brass-400 hover:underline block pt-1">
+              <Link href="/coaching" className="text-[11px] text-classroom-forest font-bold hover:underline block pt-1">
                 Watch Protected Lectures →
               </Link>
             </div>
           ) : (
-            <Link href="/coaching" className="text-xs text-brass-400 hover:underline block">
+            <Link href="/coaching" className="text-xs text-classroom-forest font-bold hover:underline block">
               Explore Coaching Batches →
             </Link>
           )}
@@ -226,9 +226,9 @@ export default function StudentPortalPage() {
       </div>
 
       {/* Support & Desk Request */}
-      <div className="p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-5">
-        <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-          <LifeBuoy className="w-5 h-5 text-brass-400" />
+      <div className="p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-5">
+        <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+          <LifeBuoy className="w-5 h-5 text-classroom-forest" />
           <span>Desk & Technical Support Helpdesk</span>
         </h3>
 
@@ -236,7 +236,7 @@ export default function StudentPortalPage() {
           <select
             value={ticketCategory}
             onChange={(e) => setTicketCategory(e.target.value as typeof ticketCategory)}
-            className="md:col-span-3 px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+            className="md:col-span-3 px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
           >
             <option value="STUDY_DESK">Study Desk / Locker</option>
             <option value="COACHING_DRM">Coaching Video Help</option>
@@ -250,7 +250,7 @@ export default function StudentPortalPage() {
             value={ticketSubject}
             onChange={(e) => setTicketSubject(e.target.value)}
             placeholder="Subject..."
-            className="md:col-span-3 px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+            className="md:col-span-3 px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
           />
 
           <input
@@ -259,12 +259,12 @@ export default function StudentPortalPage() {
             value={ticketDetails}
             onChange={(e) => setTicketDetails(e.target.value)}
             placeholder="Short details..."
-            className="md:col-span-4 px-3 py-2.5 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+            className="md:col-span-4 px-3 py-2.5 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
           />
 
           <button
             type="submit"
-            className="md:col-span-2 py-2.5 px-4 rounded-lg bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold uppercase flex items-center justify-center gap-1.5"
+            className="md:col-span-2 py-2.5 px-4 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold uppercase flex items-center justify-center gap-1.5"
           >
             <Send className="w-3.5 h-3.5" />
             <span>Submit</span>
@@ -276,14 +276,14 @@ export default function StudentPortalPage() {
             {data.tickets.map((t) => (
               <div
                 key={t.id}
-                className="p-3 rounded-lg bg-oxford-950 border border-oxford-800 space-y-1"
+                className="p-3 rounded-lg bg-classroom-cream border border-classroom-birchBorder space-y-1"
               >
                 <div className="flex justify-between font-mono text-[10px]">
-                  <span className="text-brass-300">{t.category}</span>
-                  <span className="text-emerald-400">{t.status}</span>
+                  <span className="text-brass-700 font-bold">{t.category}</span>
+                  <span className="text-emerald-700 font-bold">{t.status}</span>
                 </div>
-                <p className="font-semibold text-slate-100">{t.subject}</p>
-                <p className="text-slate-400 text-[11px]">{t.details}</p>
+                <p className="font-bold text-classroom-forestDark">{t.subject}</p>
+                <p className="text-classroom-sageInk text-[11px]">{t.details}</p>
               </div>
             ))}
           </div>

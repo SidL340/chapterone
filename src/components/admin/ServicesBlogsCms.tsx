@@ -311,8 +311,8 @@ export default function ServicesBlogsCms({
   return (
     <div className="space-y-6">
       {statusMessage && (
-        <div className="p-3 rounded-xl bg-emerald-950/70 border border-emerald-700/60 text-emerald-300 text-xs flex items-center gap-2">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+        <div className="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs flex items-center gap-2">
+          <CheckCircle2 className="w-4 h-4 text-emerald-700" />
           <span>{statusMessage}</span>
         </div>
       )}
@@ -320,16 +320,16 @@ export default function ServicesBlogsCms({
       {mode === "SERVICES" ? (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Services List (Left 5 Cols) */}
-          <div className="lg:col-span-5 p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4">
+          <div className="lg:col-span-5 p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-                <Briefcase className="w-4 h-4 text-brass-400" />
+              <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+                <Briefcase className="w-4 h-4 text-classroom-forest" />
                 <span>Published Services ({services.length})</span>
               </h3>
               <button
                 type="button"
                 onClick={resetServiceForm}
-                className="px-2.5 py-1.5 rounded-lg bg-brass-500 text-oxford-950 font-bold text-xs flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>New</span>
@@ -337,7 +337,7 @@ export default function ServicesBlogsCms({
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-400">Loading services...</p>
+              <p className="text-xs text-classroom-sageInk">Loading services...</p>
             ) : (
               <div className="space-y-3">
                 {services.map((svc) => (
@@ -345,24 +345,24 @@ export default function ServicesBlogsCms({
                     key={svc.id}
                     className={`p-3.5 rounded-xl border transition-all ${
                       editingServiceId === svc.id
-                        ? "bg-oxford-800 border-brass-400/60"
-                        : "bg-oxford-950/70 border-oxford-800"
+                        ? "bg-classroom-mint border-classroom-forest"
+                        : "bg-classroom-cream border-classroom-birchBorder"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-oxford-900 text-brass-300 border border-oxford-700">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white text-classroom-forest border border-classroom-mintBorder font-bold">
                             {svc.category}
                           </span>
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <span className="text-[10px] font-mono text-classroom-sageInk">
                             {svc.photos?.length || 0} photos
                           </span>
                         </div>
-                        <h4 className="font-serif text-sm font-bold text-slate-100">
+                        <h4 className="font-serif text-sm font-bold text-classroom-forestDark">
                           {svc.title}
                         </h4>
-                        <p className="text-xs font-mono text-emerald-400">
+                        <p className="text-xs font-mono font-bold text-emerald-700">
                           {svc.priceLabel} / {svc.billingCycle}
                         </p>
                       </div>
@@ -371,7 +371,7 @@ export default function ServicesBlogsCms({
                         <button
                           type="button"
                           onClick={() => editService(svc)}
-                          className="p-1.5 rounded-lg bg-oxford-900 border border-oxford-700 text-slate-200 hover:border-brass-400"
+                          className="p-1.5 rounded-lg bg-white border border-classroom-mintBorder text-classroom-forest hover:border-classroom-forest"
                           title="Edit Service"
                         >
                           <Pencil className="w-3.5 h-3.5" />
@@ -379,7 +379,7 @@ export default function ServicesBlogsCms({
                         <button
                           type="button"
                           onClick={() => handleDeleteService(svc.id)}
-                          className="p-1.5 rounded-lg bg-rose-950/60 border border-rose-800/40 text-rose-400 hover:text-white"
+                          className="p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100"
                           title="Delete Service"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
@@ -395,16 +395,16 @@ export default function ServicesBlogsCms({
           {/* Service Editor Form (Right 7 Cols) */}
           <form
             onSubmit={handleSaveService}
-            className="lg:col-span-7 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4"
+            className="lg:col-span-7 p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4"
           >
-            <div className="flex items-center justify-between border-b border-oxford-800 pb-3">
-              <h3 className="font-serif text-xl font-bold text-slate-100">
+            <div className="flex items-center justify-between border-b border-classroom-mintBorder pb-3">
+              <h3 className="font-serif text-xl font-bold text-classroom-forestDark">
                 {editingServiceId ? "Edit Service & Photos" : "Add New Service"}
               </h3>
               <button
                 type="button"
                 onClick={() => setPreviewGallery(!previewGallery)}
-                className="text-xs text-brass-300 hover:underline flex items-center gap-1"
+                className="text-xs text-classroom-forest font-bold hover:underline flex items-center gap-1"
               >
                 <Eye className="w-3.5 h-3.5" />
                 <span>{previewGallery ? "Hide AI Gallery Preview" : "Preview AI Gallery"}</span>
@@ -413,23 +413,23 @@ export default function ServicesBlogsCms({
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1">Service Title</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Service Title</label>
                 <input
                   type="text"
                   required
                   value={svcTitle}
                   onChange={(e) => setSvcTitle(e.target.value)}
                   placeholder="e.g. 24x7 Silent Study Room"
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Category</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Category</label>
                 <select
                   value={svcCategory}
                   onChange={(e) => setSvcCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="STUDY_SPACE">Self-Study Space</option>
                   <option value="COACHING">Tuition & Coaching</option>
@@ -440,22 +440,22 @@ export default function ServicesBlogsCms({
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">Price Label (NPR)</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Price Label (NPR)</label>
                 <input
                   type="text"
                   required
                   value={svcPrice}
                   onChange={(e) => setSvcPrice(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
 
               <div>
-                <label className="block text-slate-400 mb-1">AI Photo Gallery Mode</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">AI Photo Gallery Mode</label>
                 <select
                   value={svcLayout}
                   onChange={(e) => setSvcLayout(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="AUTO_AI">Auto-Adjust with AI (Recommended)</option>
                   <option value="SPLIT">Editorial Split</option>
@@ -466,48 +466,48 @@ export default function ServicesBlogsCms({
             </div>
 
             <div className="text-xs">
-              <label className="block text-slate-400 mb-1">Short Summary</label>
+              <label className="block text-classroom-sageInk font-semibold mb-1">Short Summary</label>
               <input
                 type="text"
                 required
                 value={svcSummary}
                 onChange={(e) => setSvcSummary(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <div className="text-xs">
-              <label className="block text-slate-400 mb-1">Full Description</label>
+              <label className="block text-classroom-sageInk font-semibold mb-1">Full Description</label>
               <textarea
                 rows={3}
                 required
                 value={svcDesc}
                 onChange={(e) => setSvcDesc(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1">
+                <label className="block text-classroom-sageInk font-semibold mb-1">
                   Features (One per line)
                 </label>
                 <textarea
                   rows={3}
                   value={svcFeatures}
                   onChange={(e) => setSvcFeatures(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 font-mono text-[11px]"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark font-mono text-[11px]"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">
+                <label className="block text-classroom-sageInk font-semibold mb-1">
                   WhatsApp Inquiry Pre-fill Message
                 </label>
                 <textarea
                   rows={3}
                   value={svcWhatsapp}
                   onChange={(e) => setSvcWhatsapp(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
@@ -519,7 +519,7 @@ export default function ServicesBlogsCms({
             />
 
             {previewGallery && svcPhotos.length > 0 && (
-              <div className="p-4 rounded-xl bg-oxford-950 border border-brass-500/30">
+              <div className="p-4 rounded-xl bg-white border border-classroom-mintBorder">
                 <GalleryRenderer
                   photos={svcPhotos}
                   layoutPreference={svcLayout}
@@ -528,8 +528,8 @@ export default function ServicesBlogsCms({
               </div>
             )}
 
-            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-oxford-800">
-              <div className="flex items-center gap-4 text-xs text-slate-300">
+            <div className="flex flex-wrap items-center justify-between gap-4 pt-2 border-t border-classroom-mintBorder">
+              <div className="flex items-center gap-4 text-xs text-classroom-bodyInk">
                 <label className="flex items-center gap-1.5 cursor-pointer">
                   <input
                     type="checkbox"
@@ -551,7 +551,7 @@ export default function ServicesBlogsCms({
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider"
+                className="px-5 py-2.5 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs uppercase tracking-wider"
               >
                 {saving
                   ? "Saving..."
@@ -565,16 +565,16 @@ export default function ServicesBlogsCms({
       ) : (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
           {/* Blogs List (Left 5 Cols) */}
-          <div className="lg:col-span-5 p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4">
+          <div className="lg:col-span-5 p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4">
             <div className="flex items-center justify-between">
-              <h3 className="font-serif text-lg font-bold text-slate-100 flex items-center gap-2">
-                <FileText className="w-4 h-4 text-brass-400" />
+              <h3 className="font-serif text-lg font-bold text-classroom-forestDark flex items-center gap-2">
+                <FileText className="w-4 h-4 text-classroom-forest" />
                 <span>Blog Articles ({blogs.length})</span>
               </h3>
               <button
                 type="button"
                 onClick={resetBlogForm}
-                className="px-2.5 py-1.5 rounded-lg bg-brass-500 text-oxford-950 font-bold text-xs flex items-center gap-1"
+                className="px-2.5 py-1.5 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs flex items-center gap-1"
               >
                 <Plus className="w-3.5 h-3.5" />
                 <span>Write Blog</span>
@@ -582,7 +582,7 @@ export default function ServicesBlogsCms({
             </div>
 
             {loading ? (
-              <p className="text-xs text-slate-400">Loading articles...</p>
+              <p className="text-xs text-classroom-sageInk">Loading articles...</p>
             ) : (
               <div className="space-y-3">
                 {blogs.map((b) => (
@@ -590,38 +590,38 @@ export default function ServicesBlogsCms({
                     key={b.id}
                     className={`p-3.5 rounded-xl border transition-all ${
                       editingBlogId === b.id
-                        ? "bg-oxford-800 border-brass-400/60"
-                        : "bg-oxford-950/70 border-oxford-800"
+                        ? "bg-classroom-mint border-classroom-forest"
+                        : "bg-classroom-cream border-classroom-birchBorder"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
                       <div className="space-y-1">
                         <div className="flex items-center gap-2">
-                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-oxford-900 text-brass-300 border border-oxford-700">
+                          <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-white text-classroom-forest border border-classroom-mintBorder font-bold">
                             {b.status}
                           </span>
-                          <span className="text-[10px] font-mono text-slate-400">
+                          <span className="text-[10px] font-mono text-classroom-sageInk">
                             {b.photos?.length || 0} photos • {b.readingMinutes}m read
                           </span>
                         </div>
-                        <h4 className="font-serif text-sm font-bold text-slate-100 line-clamp-2">
+                        <h4 className="font-serif text-sm font-bold text-classroom-forestDark line-clamp-2">
                           {b.title}
                         </h4>
-                        <p className="text-[11px] text-slate-400">{b.category}</p>
+                        <p className="text-[11px] text-classroom-sageInk">{b.category}</p>
                       </div>
 
                       <div className="flex items-center gap-1.5 shrink-0">
                         <button
                           type="button"
                           onClick={() => editBlog(b)}
-                          className="p-1.5 rounded-lg bg-oxford-900 border border-oxford-700 text-slate-200 hover:border-brass-400"
+                          className="p-1.5 rounded-lg bg-white border border-classroom-mintBorder text-classroom-forest hover:border-classroom-forest"
                         >
                           <Pencil className="w-3.5 h-3.5" />
                         </button>
                         <button
                           type="button"
                           onClick={() => handleDeleteBlog(b.id)}
-                          className="p-1.5 rounded-lg bg-rose-950/60 border border-rose-800/40 text-rose-400 hover:text-white"
+                          className="p-1.5 rounded-lg bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100"
                         >
                           <Trash2 className="w-3.5 h-3.5" />
                         </button>
@@ -636,17 +636,17 @@ export default function ServicesBlogsCms({
           {/* Blog Editor Form (Right 7 Cols) */}
           <form
             onSubmit={handleSaveBlog}
-            className="lg:col-span-7 p-6 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4"
+            className="lg:col-span-7 p-6 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-oxford-800 pb-3">
-              <h3 className="font-serif text-xl font-bold text-slate-100">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-classroom-mintBorder pb-3">
+              <h3 className="font-serif text-xl font-bold text-classroom-forestDark">
                 {editingBlogId ? "Edit Blog Post & Photos" : "Publish New Blog Article"}
               </h3>
               <div className="flex items-center gap-3">
                 <button
                   type="button"
                   onClick={handleAiSeoAssist}
-                  className="px-2.5 py-1 rounded-lg bg-oxford-800 border border-brass-400/40 text-brass-300 text-xs font-semibold flex items-center gap-1.5 hover:bg-oxford-700"
+                  className="px-2.5 py-1 rounded-lg bg-classroom-mint border border-classroom-mintBorder text-classroom-forest text-xs font-bold flex items-center gap-1.5 hover:bg-classroom-mintDeep"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
                   <span>AI Auto-Excerpt & SEO</span>
@@ -654,7 +654,7 @@ export default function ServicesBlogsCms({
                 <button
                   type="button"
                   onClick={() => setPreviewGallery(!previewGallery)}
-                  className="text-xs text-slate-300 hover:text-white flex items-center gap-1"
+                  className="text-xs text-classroom-sageInk hover:text-classroom-forestDark flex items-center gap-1"
                 >
                   <Eye className="w-3.5 h-3.5" />
                   <span>Preview Gallery</span>
@@ -664,41 +664,41 @@ export default function ServicesBlogsCms({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div className="sm:col-span-2">
-                <label className="block text-slate-400 mb-1">Article Headline</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Article Headline</label>
                 <input
                   type="text"
                   required
                   value={blogTitle}
                   onChange={(e) => setBlogTitle(e.target.value)}
                   placeholder="e.g. Lok Sewa 2083 Preparation Blueprint"
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Category</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Category</label>
                 <input
                   type="text"
                   required
                   value={blogCategory}
                   onChange={(e) => setBlogCategory(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
             </div>
 
             <div className="text-xs">
-              <label className="block text-slate-400 mb-1">Excerpt / Lead Paragraph</label>
+              <label className="block text-classroom-sageInk font-semibold mb-1">Excerpt / Lead Paragraph</label>
               <textarea
                 rows={2}
                 required
                 value={blogExcerpt}
                 onChange={(e) => setBlogExcerpt(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
             <div className="text-xs">
-              <label className="block text-slate-400 mb-1">
+              <label className="block text-classroom-sageInk font-semibold mb-1">
                 Article Body (Markdown supported: ### headings, **bold**, - bullets)
               </label>
               <textarea
@@ -706,7 +706,7 @@ export default function ServicesBlogsCms({
                 required
                 value={blogContent}
                 onChange={(e) => setBlogContent(e.target.value)}
-                className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100 font-mono text-[11px]"
+                className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark font-mono text-[11px]"
               />
             </div>
 
@@ -717,7 +717,7 @@ export default function ServicesBlogsCms({
             />
 
             {previewGallery && blogPhotos.length > 0 && (
-              <div className="p-4 rounded-xl bg-oxford-950 border border-brass-500/30">
+              <div className="p-4 rounded-xl bg-white border border-classroom-mintBorder">
                 <GalleryRenderer
                   photos={blogPhotos}
                   layoutPreference={blogLayout}
@@ -728,20 +728,20 @@ export default function ServicesBlogsCms({
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
               <div>
-                <label className="block text-slate-400 mb-1">Tags (comma separated)</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Tags (comma separated)</label>
                 <input
                   type="text"
                   value={blogTags}
                   onChange={(e) => setBlogTags(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">AI Gallery Layout</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">AI Gallery Layout</label>
                 <select
                   value={blogLayout}
                   onChange={(e) => setBlogLayout(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="AUTO_AI">Auto-Adjust with AI</option>
                   <option value="EDITORIAL_SPLIT">Editorial Split</option>
@@ -750,13 +750,13 @@ export default function ServicesBlogsCms({
                 </select>
               </div>
               <div>
-                <label className="block text-slate-400 mb-1">Publish Status</label>
+                <label className="block text-classroom-sageInk font-semibold mb-1">Publish Status</label>
                 <select
                   value={blogStatus}
                   onChange={(e) =>
                     setBlogStatus(e.target.value as "DRAFT" | "SCHEDULED" | "PUBLISHED")
                   }
-                  className="w-full px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-100"
+                  className="w-full px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 >
                   <option value="PUBLISHED">Published Live</option>
                   <option value="DRAFT">Draft</option>
@@ -771,22 +771,22 @@ export default function ServicesBlogsCms({
                 value={blogSeoTitle}
                 onChange={(e) => setBlogSeoTitle(e.target.value)}
                 placeholder="SEO Meta Title (optional)"
-                className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-200"
+                className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
               <input
                 type="text"
                 value={blogSeoDesc}
                 onChange={(e) => setBlogSeoDesc(e.target.value)}
                 placeholder="SEO Meta Description (optional)"
-                className="px-3 py-2 rounded-lg bg-oxford-950 border border-oxford-700 text-slate-200"
+                className="px-3 py-2 rounded-lg bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
               />
             </div>
 
-            <div className="flex justify-end pt-2 border-t border-oxford-800">
+            <div className="flex justify-end pt-2 border-t border-classroom-mintBorder">
               <button
                 type="submit"
                 disabled={saving}
-                className="px-5 py-2.5 rounded-xl bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider"
+                className="px-5 py-2.5 rounded-xl bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs uppercase tracking-wider"
               >
                 {saving
                   ? "Saving..."

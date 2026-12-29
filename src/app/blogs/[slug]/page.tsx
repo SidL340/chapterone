@@ -55,28 +55,28 @@ export default async function BlogDetailPage({
     <article className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-10">
       <Link
         href="/blogs"
-        className="inline-flex items-center gap-2 text-xs font-semibold text-brass-400 hover:underline"
+        className="inline-flex items-center gap-2 text-xs font-bold text-classroom-forest hover:underline"
       >
         <ArrowLeft className="w-4 h-4" />
         <span>Back to Chapter One Journal</span>
       </Link>
 
-      <header className="space-y-4 border-b border-oxford-800 pb-8">
+      <header className="space-y-4 border-b-2 border-classroom-mintBorder pb-8">
         <div className="flex flex-wrap items-center gap-3 text-xs font-mono">
-          <span className="px-2.5 py-1 rounded bg-oxford-900 border border-brass-400/30 text-brass-300 font-bold">
+          <span className="px-2.5 py-1 rounded bg-classroom-mint border border-classroom-mintBorder text-classroom-forest font-bold">
             {blog.category}
           </span>
-          <span className="flex items-center gap-1 text-slate-400">
-            <Clock className="w-3.5 h-3.5 text-brass-400" />
+          <span className="flex items-center gap-1 text-classroom-sageInk">
+            <Clock className="w-3.5 h-3.5 text-classroom-forest" />
             {blog.readingMinutes} min read
           </span>
-          <span className="flex items-center gap-1 text-slate-400">
-            <User className="w-3.5 h-3.5 text-brass-400" />
+          <span className="flex items-center gap-1 text-classroom-sageInk">
+            <User className="w-3.5 h-3.5 text-classroom-forest" />
             {blog.author?.name || "Chapter One Team"}
           </span>
           {blog.publishedAt && (
-            <span className="flex items-center gap-1 text-slate-400">
-              <Calendar className="w-3.5 h-3.5 text-brass-400" />
+            <span className="flex items-center gap-1 text-classroom-sageInk">
+              <Calendar className="w-3.5 h-3.5 text-classroom-forest" />
               {new Date(blog.publishedAt).toLocaleDateString("en-US", {
                 year: "numeric",
                 month: "short",
@@ -86,11 +86,11 @@ export default async function BlogDetailPage({
           )}
         </div>
 
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-slate-50 leading-tight">
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-classroom-forestDark leading-tight">
           {blog.title}
         </h1>
 
-        <p className="text-base sm:text-lg text-slate-300 leading-relaxed">
+        <p className="text-base sm:text-lg text-classroom-bodyInk leading-relaxed">
           {blog.excerpt}
         </p>
       </header>
@@ -105,7 +105,7 @@ export default async function BlogDetailPage({
       )}
 
       {/* Markdown Article Body */}
-      <div className="p-6 sm:p-10 rounded-2xl bg-oxford-900/60 border border-oxford-800">
+      <div className="p-6 sm:p-10 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm">
         <MarkdownRenderer content={blog.contentMarkdown} />
       </div>
 
@@ -115,7 +115,7 @@ export default async function BlogDetailPage({
           {tags.map((tag) => (
             <span
               key={tag}
-              className="px-3 py-1 rounded-full bg-oxford-900 border border-oxford-800 text-xs font-mono text-slate-300"
+              className="px-3 py-1 rounded-full bg-classroom-mint border border-classroom-mintBorder text-xs font-mono text-classroom-forest font-semibold"
             >
               #{tag}
             </span>
@@ -125,8 +125,8 @@ export default async function BlogDetailPage({
 
       {/* Related Articles */}
       {relatedBlogs.length > 0 && (
-        <section className="pt-10 border-t border-oxford-800 space-y-4">
-          <h3 className="font-serif text-2xl font-bold text-slate-100">
+        <section className="pt-10 border-t-2 border-classroom-mintBorder space-y-4">
+          <h3 className="font-serif text-2xl font-bold text-classroom-forestDark">
             Continue Reading
           </h3>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
@@ -134,12 +134,12 @@ export default async function BlogDetailPage({
               <Link
                 key={rel.id}
                 href={`/blogs/${rel.slug}`}
-                className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 hover:border-brass-400/50 space-y-2 transition-colors"
+                className="p-4 rounded-xl bg-white border-2 border-classroom-mintBorder hover:border-classroom-forest space-y-2 transition-colors shadow-sm"
               >
-                <span className="text-[10px] font-mono text-brass-300">
+                <span className="text-[10px] font-mono font-bold text-emerald-700">
                   {rel.category}
                 </span>
-                <h4 className="font-serif text-sm font-bold text-slate-100 line-clamp-2">
+                <h4 className="font-serif text-sm font-bold text-classroom-forestDark line-clamp-2">
                   {rel.title}
                 </h4>
               </Link>

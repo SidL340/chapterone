@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -32,7 +32,7 @@ export default function RootLayout({
           rel="stylesheet"
         />
       </head>
-      <body className="min-h-screen flex flex-col bg-oxford-950 text-slate-100 selection:bg-brass-500/30 selection:text-brass-200">
+      <body className="min-h-screen flex flex-col bg-classroom-cream text-classroom-forestDark selection:bg-classroom-forest/15 selection:text-classroom-forestDark">
         <SplashOfferOverlay />
         <Navbar />
         <main className="flex-1">{children}</main>

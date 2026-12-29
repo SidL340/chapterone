@@ -57,7 +57,7 @@ export default function GalleryRenderer({
       key={`${photo.url}-${index}`}
       type="button"
       onClick={() => setLightboxIndex(index)}
-      className={`group relative overflow-hidden rounded-xl border border-oxford-800 bg-oxford-950 text-left w-full ${extraClasses}`}
+      className={`group relative overflow-hidden rounded-xl border-2 border-classroom-mintBorder bg-classroom-cream text-left w-full ${extraClasses}`}
     >
       <img
         src={photo.url}
@@ -68,7 +68,7 @@ export default function GalleryRenderer({
         <span className="text-xs text-slate-100 font-medium line-clamp-1 pr-2">
           {photo.caption || titleFallback}
         </span>
-        <span className="p-1.5 rounded-md bg-oxford-900/90 border border-oxford-700 text-brass-300 shrink-0">
+        <span className="p-1.5 rounded-md bg-classroom-forestDark/90 border border-classroom-forest text-brass-300 shrink-0">
           <Expand className="w-3.5 h-3.5" />
         </span>
       </div>
@@ -77,18 +77,18 @@ export default function GalleryRenderer({
 
   return (
     <div className="space-y-2">
-      <div className="flex items-center justify-between text-[11px] font-mono text-slate-400">
+      <div className="flex items-center justify-between text-[11px] font-mono text-classroom-sageInk">
         <span className="flex items-center gap-1.5">
-          <Images className="w-3.5 h-3.5 text-brass-400" />
+          <Images className="w-3.5 h-3.5 text-classroom-forest" />
           <span>
             {photos.length} {photos.length === 1 ? "Photo" : "Photos"} • AI Layout:{" "}
-            <strong className="text-brass-300">{mode.replace(/_/g, " ")}</strong>
+            <strong className="text-classroom-forestDark">{mode.replace(/_/g, " ")}</strong>
           </span>
         </span>
         <button
           type="button"
           onClick={() => setLightboxIndex(0)}
-          className="text-brass-400 hover:underline"
+          className="text-classroom-forest font-bold hover:underline"
         >
           Open Lightbox
         </button>
@@ -139,7 +139,7 @@ export default function GalleryRenderer({
                     <button
                       type="button"
                       onClick={() => setLightboxIndex(realIdx)}
-                      className="absolute inset-0 rounded-xl bg-oxford-950/80 border border-brass-400/40 flex items-center justify-center font-mono text-sm font-bold text-brass-300"
+                      className="absolute inset-0 rounded-xl bg-classroom-forestDark/85 border border-brass-400/50 flex items-center justify-center font-mono text-sm font-bold text-brass-300"
                     >
                       +{photos.length - 6} more
                     </button>

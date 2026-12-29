@@ -28,21 +28,21 @@ export default async function OffersPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">
-      <div className="space-y-3 max-w-3xl border-b border-oxford-800 pb-8">
-        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass-500/15 border border-brass-400/30 text-xs font-mono text-brass-300">
+      <div className="space-y-3 max-w-3xl border-b-2 border-classroom-mintBorder pb-8">
+        <span className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brass-100 border border-brass-400 text-xs font-mono font-bold text-brass-800">
           <Megaphone className="w-3.5 h-3.5" />
           <span>Active Notices & Scholarships</span>
         </span>
-        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-slate-100">
+        <h1 className="font-serif text-4xl sm:text-5xl font-bold text-classroom-forestDark">
           Official Offers & Admissions Notices
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-base text-classroom-bodyInk leading-relaxed">
           Explore active seasonal offers including 20% off study room packages and special Satdobato admission notices directly via WhatsApp.
         </p>
       </div>
 
       {offers.length === 0 ? (
-        <div className="p-12 rounded-2xl bg-oxford-900 border border-oxford-800 text-center text-sm text-slate-400">
+        <div className="p-12 rounded-2xl bg-white border-2 border-classroom-mintBorder text-center text-sm text-classroom-sageInk">
           No active promotional offers at the moment. Check back soon or inquire directly for scholarship eligibility.
         </div>
       ) : (
@@ -50,11 +50,11 @@ export default async function OffersPage() {
           {offers.map((offer) => (
             <div
               key={offer.id}
-              className="rounded-2xl bg-oxford-900/90 border border-oxford-800 hover:border-brass-400/50 overflow-hidden shadow-xl flex flex-col justify-between transition-all"
+              className="rounded-2xl bg-white border-2 border-classroom-mintBorder hover:border-classroom-forest overflow-hidden shadow-md flex flex-col justify-between transition-all"
             >
               <div>
                 {offer.bannerImageUrl && (
-                  <div className="relative aspect-[16/9] w-full bg-oxford-950">
+                  <div className="relative aspect-[16/9] w-full bg-classroom-cream">
                     <img
                       src={offer.bannerImageUrl}
                       alt={offer.title}
@@ -65,24 +65,24 @@ export default async function OffersPage() {
 
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-brass-500/20 border border-brass-400/30 text-[10px] font-mono font-bold text-brass-300 uppercase">
+                    <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded bg-brass-100 border border-brass-400 text-[10px] font-mono font-bold text-brass-800 uppercase">
                       <Sparkles className="w-3 h-3" />
                       {offer.badgeText || offer.type}
                     </span>
                     {offer.expiresAt && (
-                      <span className="text-[10px] font-mono text-amber-300 flex items-center gap-1">
+                      <span className="text-[10px] font-mono text-amber-800 font-semibold flex items-center gap-1">
                         <Clock className="w-3 h-3" />
                         {new Date(offer.expiresAt).toLocaleDateString()}
                       </span>
                     )}
                   </div>
 
-                  <h2 className="font-serif text-xl font-bold text-slate-100">
+                  <h2 className="font-serif text-xl font-bold text-classroom-forestDark">
                     {offer.title}
                   </h2>
 
                   {offer.subtitle && (
-                    <p className="text-xs text-slate-300 leading-relaxed">
+                    <p className="text-xs text-classroom-bodyInk leading-relaxed">
                       {offer.subtitle}
                     </p>
                   )}
@@ -104,7 +104,7 @@ export default async function OffersPage() {
 
                 <Link
                   href="/inquiry"
-                  className="py-2.5 px-3.5 rounded-xl bg-oxford-800 hover:bg-oxford-700 text-slate-200 border border-oxford-700 text-xs font-semibold flex items-center gap-1"
+                  className="py-2.5 px-3.5 rounded-xl bg-classroom-mint hover:bg-classroom-mintDeep text-classroom-forest border border-classroom-mintBorder text-xs font-bold flex items-center gap-1"
                 >
                   <span>Inquire</span>
                   <ArrowRight className="w-3.5 h-3.5" />

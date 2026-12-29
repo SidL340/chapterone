@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
 import { RecordedLecture } from "@/lib/types";
 import DrmVideoPlayer from "@/components/DrmVideoPlayer";
 import {
@@ -77,15 +76,15 @@ export default function CoachingPage() {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12">
       <div className="space-y-3 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-oxford-900 border border-brass-400/30 text-xs font-mono text-brass-300">
-          <BookOpen className="w-3.5 h-3.5" />
-          <span>Online & Offline Tuition • Protected Video Vault</span>
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-classroom-forest text-white text-xs font-mono">
+          <BookOpen className="w-3.5 h-3.5 text-brass-300" />
+          <span>Classroom &amp; Protected Video Revision • Satdobato</span>
         </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-slate-100">
-          Hybrid Coaching & Protected Lectures
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-classroom-forestDark">
+          Tuition &amp; Protected Revision Lectures
         </h1>
-        <p className="text-xs sm:text-base text-slate-300 leading-relaxed">
-          Attend physical tuition classes at our campus or watch protected video classes inside the portal with dynamic watermarks and in-app offline watch-later cache.
+        <p className="text-xs sm:text-base text-classroom-bodyInk leading-relaxed">
+          Attend physical tuition classes (Class 6 to Bachelor, +2 NEB Physics &amp; Math, Entrance Prep) at our Satdobato campus or revise recorded sessions inside the portal with dynamic watermarks and in-app Watch Later cache.
         </p>
       </div>
 
@@ -95,46 +94,46 @@ export default function CoachingPage() {
             <DrmVideoPlayer
               lecture={activeLecture}
               studentName={viewer?.name || "Chapter One Scholar"}
-              studentPhone={viewer?.phone || "+977 9841234567"}
+              studentPhone={viewer?.phone || "+977 9765012316"}
             />
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
-              <div className="p-3 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-                <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-                  <ShieldCheck className="w-4 h-4 text-emerald-400" />
+              <div className="p-3.5 rounded-xl bg-white border border-classroom-mintBorder shadow-sm space-y-1">
+                <span className="font-bold text-classroom-forestDark flex items-center gap-1.5">
+                  <ShieldCheck className="w-4 h-4 text-emerald-700" />
                   Dynamic Watermark
                 </span>
-                <p className="text-[11px] text-slate-400">
-                  Your phone & name drift across the screen to deter screen capture.
+                <p className="text-[11px] text-classroom-sageInk">
+                  Your phone &amp; name drift across the screen to deter screen capture.
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-                <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-                  <Lock className="w-4 h-4 text-amber-400" />
+              <div className="p-3.5 rounded-xl bg-white border border-classroom-mintBorder shadow-sm space-y-1">
+                <span className="font-bold text-classroom-forestDark flex items-center gap-1.5">
+                  <Lock className="w-4 h-4 text-brass-600" />
                   No Outside Downloads
                 </span>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-classroom-sageInk">
                   Direct downloads, print shortcuts, and tab-switch capture are blocked.
                 </p>
               </div>
-              <div className="p-3 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-                <span className="font-semibold text-slate-200 flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-sky-400" />
+              <div className="p-3.5 rounded-xl bg-white border border-classroom-mintBorder shadow-sm space-y-1">
+                <span className="font-bold text-classroom-forestDark flex items-center gap-1.5">
+                  <Sparkles className="w-4 h-4 text-classroom-forest" />
                   In-App Watch Later
                 </span>
-                <p className="text-[11px] text-slate-400">
+                <p className="text-[11px] text-classroom-sageInk">
                   Save encrypted chunks inside the website for offline study.
                 </p>
               </div>
             </div>
           </div>
 
-          <div className="lg:col-span-4 rounded-2xl bg-oxford-900 border border-oxford-800 p-5 shadow-xl space-y-3">
-            <div className="border-b border-oxford-800 pb-2.5">
-              <span className="text-[10px] font-mono uppercase tracking-widest text-brass-400 font-bold">
+          <div className="lg:col-span-4 rounded-2xl bg-white border-2 border-classroom-mintBorder p-5 shadow-md space-y-3">
+            <div className="border-b border-classroom-mintBorder pb-2.5">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-brass-700 font-bold">
                 Lecture Vault ({recordings.length})
               </span>
-              <h3 className="font-serif text-lg font-bold text-slate-100">
+              <h3 className="font-serif text-lg font-bold text-classroom-forestDark">
                 Select Class Recording
               </h3>
             </div>
@@ -162,15 +161,15 @@ export default function CoachingPage() {
                     }
                     className={`w-full p-3 rounded-xl text-left border transition-all ${
                       isActive
-                        ? "bg-oxford-800 border-brass-400/50"
-                        : "bg-oxford-950/60 border-oxford-800 hover:border-oxford-700"
+                        ? "bg-classroom-mint border-classroom-forest shadow-sm"
+                        : "bg-classroom-cream border-classroom-birchBorder hover:border-classroom-forest/50"
                     }`}
                   >
-                    <div className="flex items-center justify-between text-[10px] font-mono text-slate-400 mb-1">
-                      <span className="text-brass-400 font-semibold">{lec.subject}</span>
+                    <div className="flex items-center justify-between text-[10px] font-mono text-classroom-sageInk mb-1">
+                      <span className="text-brass-700 font-bold">{lec.subject}</span>
                       <span>{lec.durationLabel}</span>
                     </div>
-                    <h4 className="font-serif text-xs font-bold text-slate-100 line-clamp-2">
+                    <h4 className="font-serif text-xs font-bold text-classroom-forestDark line-clamp-2">
                       {lec.title}
                     </h4>
                   </button>
@@ -182,13 +181,13 @@ export default function CoachingPage() {
       )}
 
       {/* Tuition Batches */}
-      <section className="space-y-6 pt-8 border-t border-oxford-800">
+      <section className="space-y-6 pt-8 border-t-2 border-classroom-mintBorder">
         <div>
-          <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-400">
-            Classroom & Online Tuition
+          <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-700">
+            Classroom &amp; Hybrid Tuition
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
-            Active Coaching Batches
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-classroom-forestDark mt-1">
+            Active Tuition &amp; Entrance Programs
           </h2>
         </div>
 
@@ -196,9 +195,9 @@ export default function CoachingPage() {
           {batches.map((batch) => (
             <div
               key={batch.id}
-              className="rounded-2xl bg-oxford-900/80 border border-oxford-800 overflow-hidden shadow-lg flex flex-col xl:flex-row"
+              className="rounded-2xl bg-white border-2 border-classroom-mintBorder overflow-hidden shadow-md flex flex-col xl:flex-row"
             >
-              <div className="relative xl:w-48 aspect-video xl:aspect-auto shrink-0">
+              <div className="relative xl:w-48 aspect-video xl:aspect-auto shrink-0 bg-classroom-forestDark">
                 <img
                   src={batch.thumbnail}
                   alt={batch.title}
@@ -208,19 +207,19 @@ export default function CoachingPage() {
 
               <div className="p-5 flex-1 flex flex-col justify-between space-y-3">
                 <div>
-                  <span className="text-[10px] font-mono text-brass-300 font-semibold">
+                  <span className="text-[10px] font-mono text-brass-700 font-bold">
                     {batch.targetExam}
                   </span>
-                  <h3 className="font-serif text-base font-bold text-slate-100 mt-0.5">
+                  <h3 className="font-serif text-base font-bold text-classroom-forestDark mt-0.5">
                     {batch.title}
                   </h3>
-                  <p className="text-[11px] text-slate-400 font-mono mt-1">
+                  <p className="text-[11px] text-classroom-sageInk font-mono mt-1">
                     {batch.schedule} • {batch.instructor.name}
                   </p>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-oxford-800">
-                  <span className="font-mono text-sm font-bold text-emerald-400">
+                <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-classroom-mintBorder">
+                  <span className="font-mono text-sm font-bold text-emerald-700">
                     Rs. {batch.monthlyFee.toLocaleString()}/mo
                   </span>
 

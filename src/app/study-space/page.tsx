@@ -115,14 +115,14 @@ export default async function StudySpacePage() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-16 space-y-14">
       {/* Page Header */}
       <div className="space-y-4 max-w-3xl">
-        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sanctuary-forest/70 border border-sanctuary-sage/30 text-xs font-mono text-sanctuary-sage">
-          <Car className="w-3.5 h-3.5 text-brass-400" />
+        <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-classroom-forest text-white text-xs font-mono">
+          <Car className="w-3.5 h-3.5 text-brass-300" />
           <span>Behind Sapana Ko Ghar, Satdobato • Daily 7:00 AM – 10:00 PM</span>
         </div>
-        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-slate-100">
+        <h1 className="font-serif text-3xl sm:text-5xl font-bold text-classroom-forestDark">
           Silent Reading Sanctuary &amp; Study Packages
         </h1>
-        <p className="text-sm sm:text-base text-slate-300 leading-relaxed">
+        <p className="text-sm sm:text-base text-classroom-bodyInk leading-relaxed">
           Explore Chapter One Satdobato&apos;s Fan Room and AC Room study cubicles, individual lockers, and flexible daily timings. No online booking required — inquire on WhatsApp or visit our Satdobato desk to get your assigned seat.
         </p>
       </div>
@@ -135,12 +135,12 @@ export default async function StudySpacePage() {
       />
 
       {/* Sanctuary Amenities Grid (Matches Official 3-Panel Brochure) */}
-      <section className="pt-10 border-t border-oxford-800 space-y-8">
+      <section className="pt-10 border-t-2 border-classroom-mintBorder space-y-8">
         <div>
-          <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-400">
+          <span className="text-xs font-mono uppercase font-bold tracking-widest text-brass-700">
             Official Campus Amenities
           </span>
-          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100 mt-1">
+          <h2 className="font-serif text-2xl sm:text-3xl font-bold text-classroom-forestDark mt-1">
             Why Scholars Choose Chapter One Satdobato
           </h2>
         </div>
@@ -151,13 +151,13 @@ export default async function StudySpacePage() {
             return (
               <div
                 key={idx}
-                className="p-5 rounded-2xl bg-oxford-900/65 border border-oxford-800 space-y-3"
+                className="p-5 rounded-2xl bg-white border border-classroom-mintBorder shadow-sm space-y-3"
               >
-                <div className="w-10 h-10 rounded-xl bg-sanctuary-forest/70 border border-brass-400/25 flex items-center justify-center text-brass-400">
+                <div className="w-10 h-10 rounded-xl bg-classroom-mint border border-classroom-mintBorder flex items-center justify-center text-classroom-forest">
                   <Icon className="w-5 h-5" />
                 </div>
-                <h4 className="font-serif text-sm font-bold text-slate-100">{item.title}</h4>
-                <p className="text-xs text-slate-400 leading-relaxed">{item.desc}</p>
+                <h4 className="font-serif text-sm font-bold text-classroom-forestDark">{item.title}</h4>
+                <p className="text-xs text-classroom-sageInk leading-relaxed">{item.desc}</p>
               </div>
             );
           })}

@@ -124,19 +124,19 @@ export default function MultiPhotoUploader({
   };
 
   return (
-    <div className="space-y-3 p-4 rounded-xl bg-oxford-950/70 border border-oxford-800">
+    <div className="space-y-3 p-4 rounded-xl bg-classroom-cream border border-classroom-birchBorder">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div>
-          <p className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-            <ImageIcon className="w-4 h-4 text-brass-400" />
+          <p className="text-xs font-bold text-classroom-forestDark flex items-center gap-1.5">
+            <ImageIcon className="w-4 h-4 text-classroom-forest" />
             <span>Multi-Photo Gallery ({photos.length} attached)</span>
           </p>
-          <p className="text-[11px] text-slate-400">
+          <p className="text-[11px] text-classroom-sageInk">
             Upload several photos at once or paste URLs — AI auto-adapts grid layout by count.
           </p>
         </div>
 
-        <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider transition-colors">
+        <label className="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-classroom-forest hover:bg-classroom-forestHover text-white font-bold text-xs uppercase tracking-wider transition-colors">
           {uploading ? (
             <Loader2 className="w-3.5 h-3.5 animate-spin" />
           ) : (
@@ -161,19 +161,19 @@ export default function MultiPhotoUploader({
           value={urlInput}
           onChange={(e) => setUrlInput(e.target.value)}
           placeholder="Or paste an image URL (https://...)"
-          className="flex-1 px-3 py-1.5 text-xs rounded-lg bg-oxford-900 border border-oxford-700 text-slate-200 placeholder-slate-500 focus:outline-none focus:border-brass-400"
+          className="flex-1 px-3 py-1.5 text-xs rounded-lg bg-white border border-classroom-birchBorder text-classroom-forestDark placeholder-classroom-sageInk/70 focus:outline-none focus:border-classroom-forest"
         />
         <button
           type="button"
           onClick={handleAddUrl}
-          className="px-3 py-1.5 rounded-lg bg-oxford-800 hover:bg-oxford-700 text-slate-200 text-xs font-semibold border border-oxford-700 flex items-center gap-1"
+          className="px-3 py-1.5 rounded-lg bg-classroom-mint hover:bg-classroom-mintDeep text-classroom-forest text-xs font-bold border border-classroom-mintBorder flex items-center gap-1"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add URL</span>
         </button>
       </div>
 
-      {error && <p className="text-xs text-rose-400">{error}</p>}
+      {error && <p className="text-xs text-rose-700 font-semibold">{error}</p>}
 
       {/* Attached Photos List */}
       {photos.length > 0 && (
@@ -181,12 +181,12 @@ export default function MultiPhotoUploader({
           {photos.map((photo, idx) => (
             <div
               key={`${photo.url}-${idx}`}
-              className="flex flex-col sm:flex-row gap-3 p-2.5 rounded-lg bg-oxford-900 border border-oxford-800 items-start sm:items-center"
+              className="flex flex-col sm:flex-row gap-3 p-2.5 rounded-lg bg-white border border-classroom-mintBorder items-start sm:items-center"
             >
               <img
                 src={photo.url}
                 alt={photo.altText || "Preview"}
-                className="w-20 h-14 rounded object-cover border border-oxford-700 shrink-0 bg-black"
+                className="w-20 h-14 rounded object-cover border border-classroom-mintBorder shrink-0 bg-classroom-cream"
               />
 
               <div className="flex-1 grid grid-cols-1 sm:grid-cols-2 gap-2 w-full">
@@ -195,14 +195,14 @@ export default function MultiPhotoUploader({
                   value={photo.caption || ""}
                   onChange={(e) => updateField(idx, "caption", e.target.value)}
                   placeholder="Photo caption..."
-                  className="px-2.5 py-1 text-xs rounded bg-oxford-950 border border-oxford-800 text-slate-200"
+                  className="px-2.5 py-1 text-xs rounded bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
                 <input
                   type="text"
                   value={photo.altText || ""}
                   onChange={(e) => updateField(idx, "altText", e.target.value)}
                   placeholder="SEO alt text..."
-                  className="px-2.5 py-1 text-xs rounded bg-oxford-950 border border-oxford-800 text-slate-200"
+                  className="px-2.5 py-1 text-xs rounded bg-classroom-cream border border-classroom-birchBorder text-classroom-forestDark"
                 />
               </div>
 
@@ -213,8 +213,8 @@ export default function MultiPhotoUploader({
                   title="Set as Cover Photo"
                   className={`p-1.5 rounded border text-xs ${
                     photo.isCover
-                      ? "bg-brass-500/20 border-brass-400 text-brass-300"
-                      : "bg-oxford-950 border-oxford-800 text-slate-400 hover:text-white"
+                      ? "bg-brass-100 border-brass-500 text-brass-800 font-bold"
+                      : "bg-classroom-cream border-classroom-birchBorder text-classroom-sageInk hover:text-classroom-forestDark"
                   }`}
                 >
                   <Star className="w-3.5 h-3.5" />
@@ -223,7 +223,7 @@ export default function MultiPhotoUploader({
                   type="button"
                   onClick={() => movePhoto(idx, -1)}
                   disabled={idx === 0}
-                  className="p-1.5 rounded bg-oxford-950 border border-oxford-800 text-slate-400 hover:text-white disabled:opacity-30"
+                  className="p-1.5 rounded bg-classroom-cream border border-classroom-birchBorder text-classroom-sageInk hover:text-classroom-forestDark disabled:opacity-30"
                   title="Move Up"
                 >
                   <ArrowUp className="w-3.5 h-3.5" />
@@ -232,7 +232,7 @@ export default function MultiPhotoUploader({
                   type="button"
                   onClick={() => movePhoto(idx, 1)}
                   disabled={idx === photos.length - 1}
-                  className="p-1.5 rounded bg-oxford-950 border border-oxford-800 text-slate-400 hover:text-white disabled:opacity-30"
+                  className="p-1.5 rounded bg-classroom-cream border border-classroom-birchBorder text-classroom-sageInk hover:text-classroom-forestDark disabled:opacity-30"
                   title="Move Down"
                 >
                   <ArrowDown className="w-3.5 h-3.5" />
@@ -240,7 +240,7 @@ export default function MultiPhotoUploader({
                 <button
                   type="button"
                   onClick={() => removePhoto(idx)}
-                  className="p-1.5 rounded bg-rose-950/60 border border-rose-800/40 text-rose-400 hover:text-rose-200"
+                  className="p-1.5 rounded bg-rose-50 border border-rose-200 text-rose-700 hover:bg-rose-100"
                   title="Remove Photo"
                 >
                   <Trash2 className="w-3.5 h-3.5" />

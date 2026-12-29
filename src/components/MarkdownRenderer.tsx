@@ -5,7 +5,7 @@ function renderInlineBold(text: string): React.ReactNode[] {
   return parts.map((part, idx) => {
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
-        <strong key={idx} className="font-semibold text-slate-100">
+        <strong key={idx} className="font-semibold text-classroom-forestDark">
           {part.slice(2, -2)}
         </strong>
       );
@@ -18,7 +18,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
   const lines = content.split(/\r?\n/);
 
   return (
-    <div className="space-y-3 text-sm leading-relaxed text-slate-300">
+    <div className="space-y-3 text-sm leading-relaxed text-classroom-bodyInk">
       {lines.map((line, i) => {
         const trimmed = line.trim();
         if (!trimmed) return <div key={i} className="h-1" />;
@@ -27,7 +27,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
           return (
             <h3
               key={i}
-              className="font-serif text-xl font-bold text-slate-100 pt-3"
+              className="font-serif text-xl font-bold text-classroom-forestDark pt-3"
             >
               {trimmed.slice(4)}
             </h3>
@@ -38,7 +38,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
           return (
             <h2
               key={i}
-              className="font-serif text-2xl font-bold text-slate-50 pt-4 border-b border-oxford-800 pb-1.5"
+              className="font-serif text-2xl font-bold text-classroom-forestDark pt-4 border-b border-classroom-mintBorder pb-1.5"
             >
               {trimmed.slice(3)}
             </h2>
@@ -48,7 +48,7 @@ export default function MarkdownRenderer({ content }: { content: string }) {
         if (trimmed.startsWith("- ") || trimmed.startsWith("* ")) {
           return (
             <div key={i} className="flex items-start gap-2.5 pl-2">
-              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brass-400 shrink-0" />
+              <span className="mt-2 h-1.5 w-1.5 rounded-full bg-brass-600 shrink-0" />
               <p>{renderInlineBold(trimmed.slice(2))}</p>
             </div>
           );

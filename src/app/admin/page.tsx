@@ -92,71 +92,71 @@ export default function AdminPage() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-6">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-oxford-800 pb-5">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b-2 border-classroom-mintBorder pb-5">
         <div>
           <div className="flex items-center gap-2">
-            <span className="p-1.5 rounded-lg bg-brass-500/20 text-brass-400 border border-brass-400/30">
+            <span className="p-1.5 rounded-lg bg-classroom-mint text-classroom-forest border border-classroom-mintBorder">
               <ShieldCheck className="w-5 h-5" />
             </span>
-            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-slate-100">
+            <h1 className="font-serif text-2xl sm:text-3xl font-bold text-classroom-forestDark">
               Chapter One Admin CMS
             </h1>
           </div>
-          <p className="text-xs text-slate-400 mt-1 font-mono">
+          <p className="text-xs text-classroom-sageInk mt-1 font-mono">
             Services • Blogs • Multi-Photos • Splash Offers • Google Map • AI Design Studio
           </p>
         </div>
 
-        <span className="text-[11px] font-mono px-3 py-1 rounded-lg bg-emerald-950/80 text-emerald-400 border border-emerald-800 self-start sm:self-auto">
+        <span className="text-[11px] font-mono px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold self-start sm:self-auto">
           RBAC Verified • Live DB
         </span>
       </div>
 
       {/* Compact Mobile-Friendly KPI Strip */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-5">
-        <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase">
+        <div className="p-4 rounded-xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-classroom-sageInk text-[11px] font-semibold uppercase">
             <span>Services & Blogs</span>
-            <Briefcase className="w-3.5 h-3.5 text-brass-400" />
+            <Briefcase className="w-3.5 h-3.5 text-classroom-forest" />
           </div>
-          <div className="font-serif text-2xl font-bold text-slate-100">
+          <div className="font-serif text-2xl font-bold text-classroom-forestDark">
             {kpis ? `${kpis.servicesCount} / ${kpis.blogsCount}` : "—"}
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase">
+        <div className="p-4 rounded-xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-classroom-sageInk text-[11px] font-semibold uppercase">
             <span>New Inquiries</span>
-            <Users className="w-3.5 h-3.5 text-emerald-400" />
+            <Users className="w-3.5 h-3.5 text-emerald-700" />
           </div>
-          <div className="font-serif text-2xl font-bold text-slate-100">
+          <div className="font-serif text-2xl font-bold text-classroom-forestDark">
             {kpis ? kpis.newInquiriesCount : "—"}
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase">
+        <div className="p-4 rounded-xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-classroom-sageInk text-[11px] font-semibold uppercase">
             <span>Study Desks</span>
             <Armchair className="w-3.5 h-3.5 text-sky-400" />
           </div>
-          <div className="font-serif text-2xl font-bold text-slate-100">
+          <div className="font-serif text-2xl font-bold text-classroom-forestDark">
             {kpis ? `${kpis.activeSeatBookings}/${kpis.totalSeats}` : "—"}
           </div>
         </div>
 
-        <div className="p-4 rounded-xl bg-oxford-900 border border-oxford-800 space-y-1">
-          <div className="flex items-center justify-between text-slate-400 text-[11px] font-semibold uppercase">
+        <div className="p-4 rounded-xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-1">
+          <div className="flex items-center justify-between text-classroom-sageInk text-[11px] font-semibold uppercase">
             <span>Active Offers</span>
-            <Megaphone className="w-3.5 h-3.5 text-amber-400" />
+            <Megaphone className="w-3.5 h-3.5 text-amber-700" />
           </div>
-          <div className="font-serif text-2xl font-bold text-slate-100">
+          <div className="font-serif text-2xl font-bold text-classroom-forestDark">
             {kpis ? kpis.activeOffersCount : "—"}
           </div>
         </div>
       </div>
 
       {/* Horizontally Scrollable Tab Bar on Mobile */}
-      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b border-oxford-800">
+      <div className="flex items-center gap-1.5 overflow-x-auto pb-2 border-b-2 border-classroom-mintBorder">
         {tabs.map((tab) => {
           const Icon = tab.icon;
           const isActive = activeTab === tab.id;
@@ -167,8 +167,8 @@ export default function AdminPage() {
               onClick={() => setActiveTab(tab.id)}
               className={`flex items-center gap-1.5 px-3 py-2 rounded-lg text-xs font-semibold whitespace-nowrap shrink-0 transition-all ${
                 isActive
-                  ? "bg-brass-500 text-oxford-950 font-bold"
-                  : "bg-oxford-900/70 text-slate-300 hover:text-white border border-oxford-800"
+                  ? "bg-classroom-forest text-white font-bold shadow-sm"
+                  : "bg-white text-classroom-forest hover:bg-classroom-mint border border-classroom-mintBorder"
               }`}
             >
               <Icon className="w-3.5 h-3.5" />
@@ -180,25 +180,25 @@ export default function AdminPage() {
 
       {activeTab === "OVERVIEW" && (
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-          <div className="lg:col-span-7 p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-3">
-            <h3 className="font-serif text-lg font-bold text-slate-100">
+          <div className="lg:col-span-7 p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-3">
+            <h3 className="font-serif text-lg font-bold text-classroom-forestDark">
               Recent Activity Log
             </h3>
-            <div className="divide-y divide-oxford-800 text-xs">
+            <div className="divide-y divide-classroom-mintBorder text-xs">
               {(dashboard?.auditLogs || []).map((log) => (
                 <div key={log.id} className="py-2.5 flex items-center justify-between gap-2">
                   <div>
-                    <span className="font-mono text-brass-300 font-semibold">
+                    <span className="font-mono text-classroom-forest font-bold">
                       {log.action}
                     </span>{" "}
-                    <span className="text-slate-400">on {log.entity}</span>
+                    <span className="text-classroom-sageInk">on {log.entity}</span>
                     {log.actor && (
-                      <p className="text-[11px] text-slate-500">
+                      <p className="text-[11px] text-classroom-sageInk">
                         {log.actor.name} ({log.actor.role})
                       </p>
                     )}
                   </div>
-                  <span className="font-mono text-[10px] text-slate-500 shrink-0">
+                  <span className="font-mono text-[10px] text-classroom-sageInk shrink-0">
                     {new Date(log.createdAt).toLocaleDateString()}
                   </span>
                 </div>
@@ -206,43 +206,43 @@ export default function AdminPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-3 text-xs">
-            <h3 className="font-serif text-lg font-bold text-slate-100">
+          <div className="lg:col-span-5 p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-3 text-xs">
+            <h3 className="font-serif text-lg font-bold text-classroom-forestDark">
               Quick Actions
             </h3>
             <div className="grid grid-cols-1 gap-2">
               <button
                 type="button"
                 onClick={() => setActiveTab("SERVICES")}
-                className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 hover:border-brass-400 text-left font-semibold text-slate-200"
+                className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder hover:border-classroom-forest hover:bg-classroom-mint/50 text-left font-semibold text-classroom-forestDark transition-colors"
               >
                 + Manage Services & Upload Photos →
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("BLOGS")}
-                className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 hover:border-brass-400 text-left font-semibold text-slate-200"
+                className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder hover:border-classroom-forest hover:bg-classroom-mint/50 text-left font-semibold text-classroom-forestDark transition-colors"
               >
                 + Write Blog Post with Multiple Photos →
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("OFFERS")}
-                className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 hover:border-brass-400 text-left font-semibold text-slate-200"
+                className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder hover:border-classroom-forest hover:bg-classroom-mint/50 text-left font-semibold text-classroom-forestDark transition-colors"
               >
                 + Edit Splash Notice & Offers →
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("MAPS")}
-                className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 hover:border-brass-400 text-left font-semibold text-slate-200"
+                className="p-3 rounded-xl bg-classroom-cream border border-classroom-birchBorder hover:border-classroom-forest hover:bg-classroom-mint/50 text-left font-semibold text-classroom-forestDark transition-colors"
               >
                 + Configure Google Map & WhatsApp →
               </button>
               <button
                 type="button"
                 onClick={() => setActiveTab("AI_DESIGN")}
-                className="p-3 rounded-xl bg-oxford-950 border border-oxford-800 hover:border-brass-400 text-left font-semibold text-brass-300"
+                className="p-3 rounded-xl bg-classroom-mint border border-classroom-mintBorder hover:border-classroom-forest text-left font-bold text-classroom-forest"
               >
                 ✦ AI Design & Layout Auto-Adjuster →
               </button>
@@ -260,8 +260,8 @@ export default function AdminPage() {
       {activeTab === "AI_DESIGN" && <AiDesignStudio />}
 
       {activeTab === "OPS" && (
-        <div className="p-5 rounded-2xl bg-oxford-900 border border-oxford-800 space-y-4">
-          <h3 className="font-serif text-lg font-bold text-slate-100">
+        <div className="p-5 rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-sm space-y-4">
+          <h3 className="font-serif text-lg font-bold text-classroom-forestDark">
             Study Sanctuary Seat Overrides
           </h3>
           <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2 text-xs">
@@ -272,8 +272,8 @@ export default function AdminPage() {
                 onClick={() => toggleSeatStatus(seat.id)}
                 className={`p-2.5 rounded-xl border text-center transition-colors ${
                   seat.status === "ACTIVE"
-                    ? "bg-oxford-950 border-emerald-700/50 text-slate-100 hover:border-brass-400"
-                    : "bg-amber-950/50 border-amber-700/60 text-amber-300"
+                    ? "bg-classroom-cream border-emerald-400 text-classroom-forestDark hover:border-classroom-forest"
+                    : "bg-amber-50 border-amber-300 text-amber-900"
                 }`}
               >
                 <div className="font-mono font-bold">{seat.seatNumber}</div>

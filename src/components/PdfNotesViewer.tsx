@@ -56,19 +56,19 @@ export default function PdfNotesViewer({
   };
 
   return (
-    <div className="w-full rounded-2xl bg-oxford-900 border border-oxford-800 shadow-2xl overflow-hidden space-y-0">
+    <div className="w-full rounded-2xl bg-white border-2 border-classroom-mintBorder shadow-lg overflow-hidden space-y-0">
       {/* Viewer Toolbar */}
-      <div className="p-4 bg-oxford-950 border-b border-oxford-800 flex flex-wrap items-center justify-between gap-4 select-none">
+      <div className="p-4 bg-classroom-forest text-white border-b border-classroom-forestDark flex flex-wrap items-center justify-between gap-4 select-none">
         <div className="flex items-center gap-3">
-          <div className="p-2 rounded-lg bg-oxford-900 border border-oxford-800 text-brass-400">
+          <div className="p-2 rounded-lg bg-white/10 border border-white/20 text-brass-300">
             <FileText className="w-5 h-5" />
           </div>
           <div>
-            <h4 className="font-serif text-sm font-bold text-slate-100 truncate max-w-xs sm:max-w-md">
+            <h4 className="font-serif text-sm font-bold text-white truncate max-w-xs sm:max-w-md">
               {resource.title}
             </h4>
-            <p className="text-[11px] text-slate-400">
-              Exam: <strong className="text-slate-300">{resource.exam}</strong> • Subject: {resource.subject} • {resource.fileSize}
+            <p className="text-[11px] text-[#D8E7DF]">
+              Exam: <strong className="text-white">{resource.exam}</strong> • Subject: {resource.subject} • {resource.fileSize}
             </p>
           </div>
         </div>
@@ -76,35 +76,35 @@ export default function PdfNotesViewer({
         {/* Controls: Page Stepper & Zoom */}
         <div className="flex items-center gap-3 text-xs">
           {/* Page Stepper */}
-          <div className="flex items-center gap-1.5 p-1 rounded-lg bg-oxford-900 border border-oxford-800">
+          <div className="flex items-center gap-1.5 p-1 rounded-lg bg-white/10 border border-white/20">
             <button
               onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
               disabled={currentPage <= 1}
-              className="p-1 rounded text-slate-400 hover:text-white disabled:opacity-30"
+              className="p-1 rounded text-white/80 hover:text-white disabled:opacity-30"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
-            <span className="font-mono text-slate-200 px-2">
+            <span className="font-mono text-white px-2">
               {currentPage} / {totalPages}
             </span>
             <button
               onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
               disabled={currentPage >= totalPages}
-              className="p-1 rounded text-slate-400 hover:text-white disabled:opacity-30"
+              className="p-1 rounded text-white/80 hover:text-white disabled:opacity-30"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
           </div>
 
           {/* Zoom controls */}
-          <div className="hidden sm:flex items-center gap-1 p-1 rounded-lg bg-oxford-900 border border-oxford-800 text-slate-400">
+          <div className="hidden sm:flex items-center gap-1 p-1 rounded-lg bg-white/10 border border-white/20 text-white/80">
             <button
               onClick={() => setZoomLevel(Math.max(75, zoomLevel - 15))}
               className="p-1 hover:text-white"
             >
               <ZoomOut className="w-3.5 h-3.5" />
             </button>
-            <span className="text-[10px] font-mono px-1">{zoomLevel}%</span>
+            <span className="text-[10px] font-mono px-1 text-white">{zoomLevel}%</span>
             <button
               onClick={() => setZoomLevel(Math.min(150, zoomLevel + 15))}
               className="p-1 hover:text-white"
@@ -117,11 +117,11 @@ export default function PdfNotesViewer({
           <button
             type="button"
             onClick={handleDownloadPdf}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brass-500 hover:bg-brass-600 text-oxford-950 font-bold text-xs uppercase tracking-wider transition-all"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-brass-400 hover:bg-brass-500 text-classroom-forestDark font-bold text-xs uppercase tracking-wider transition-all"
           >
             {downloadSuccess ? (
               <>
-                <CheckCircle2 className="w-3.5 h-3.5 text-oxford-950" />
+                <CheckCircle2 className="w-3.5 h-3.5 text-classroom-forestDark" />
                 <span>Stamped!</span>
               </>
             ) : (
@@ -135,14 +135,14 @@ export default function PdfNotesViewer({
       </div>
 
       {downloadError && (
-        <div className="px-4 py-2 bg-rose-950/70 border-b border-rose-800 text-rose-200 text-xs">
+        <div className="px-4 py-2 bg-rose-50 border-b border-rose-200 text-rose-800 text-xs font-medium">
           {downloadError}
         </div>
       )}
 
-      {/* Simulated Protected Reading Canvas */}
+      {/* Protected Reading Canvas */}
       <div 
-        className="p-6 sm:p-10 bg-oxford-950/70 min-h-[460px] flex items-center justify-center select-none"
+        className="p-6 sm:p-10 bg-classroom-cream min-h-[460px] flex items-center justify-center select-none"
         onContextMenu={(e) => e.preventDefault()}
       >
         {/* Rendered Document Page */}
@@ -212,13 +212,13 @@ export default function PdfNotesViewer({
       </div>
 
       {/* Security notice footer */}
-      <div className="p-3 bg-oxford-950 border-t border-oxford-800 flex items-center justify-between text-[11px] text-slate-400">
-        <span className="flex items-center gap-1.5 text-emerald-400">
+      <div className="p-3 bg-classroom-mint border-t border-classroom-mintBorder flex items-center justify-between text-[11px] text-classroom-bodyInk">
+        <span className="flex items-center gap-1.5 text-emerald-700 font-semibold">
           <ShieldCheck className="w-3.5 h-3.5" />
-          <span>Copy & Print Disabled (Client Protection Active)</span>
+          <span>Copy &amp; Print Disabled (Client Protection Active)</span>
         </span>
-        <span className="text-slate-500">
-          Stamping Engine: Cloudflare R2 + Node.js pdf-lib
+        <span className="text-classroom-sageInk">
+          Stamping Engine: Chapter One Vault PDF-Lib
         </span>
       </div>
     </div>

@@ -4,14 +4,25 @@
 
 @layer base {
   :root {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
+    --background: 43 38% 95%;
+    --foreground: 155 51% 11%;
   }
 
   body {
-    @apply bg-oxford-950 text-slate-100 antialiased font-sans;
+    @apply bg-classroom-cream text-classroom-forestDark antialiased font-sans;
     font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   }
+}
+
+/* Signature Chapter One Satdobato Horizontal Forest-Green & White Wall Stripe Accent */
+.classroom-wall-band {
+  background: repeating-linear-gradient(
+    to bottom,
+    #153D2C 0px,
+    #153D2C 10px,
+    #FFFFFF 10px,
+    #FFFFFF 20px
+  );
 }
 
 /* ANTI-PIRACY & SCREEN PRINT BLOCKERS */
@@ -45,21 +56,21 @@
   animation: watermarkFloat 24s ease-in-out infinite;
 }
 
-/* Custom crisp dark scrollbar */
+/* Light classroom scrollbar matching cream & pine paint */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 7px;
+  height: 7px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #060D17;
+  background: #EFEBE0;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1E2E46;
+  background: #9BBBA8;
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #3E5880;
+  background: #153D2C;
 }
