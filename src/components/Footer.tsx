@@ -164,8 +164,8 @@ export default function Footer() {
             <Link href="/contact" className="hover:text-white">
               Satdobato Map
             </Link>
-            <Link href="/admin" className="text-brass-300 hover:underline font-mono">
-              Admin CMS
+            <Link href="/inquiry" className="text-brass-300 hover:underline font-medium">
+              WhatsApp Inquiry
             </Link>
           </div>
         </div>

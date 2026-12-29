@@ -81,12 +81,6 @@ export async function GET(
   }
 
   const user = await getCurrentUser();
-  if (!resource.isFree && !user) {
-    return NextResponse.json(
-      { error: "Please sign in to download premium batch notes." },
-      { status: 401 }
-    );
-  }
 
   await prisma.noteResource.update({
     where: { id: resource.id },
@@ -97,8 +91,8 @@ export async function GET(
     title: resource.title,
     exam: resource.exam,
     subject: resource.subject,
-    studentName: user?.name || "Registered Visitor",
-    studentContact: user?.phone || user?.email || "ChapterOne-Portal",
+    studentName: user?.name || "Chapter One Satdobato Visitor",
+    studentContact: user?.phone || user?.email || "Satdobato Campus Resources",
     downloadedAt: new Date().toISOString(),
   });
 

@@ -12,7 +12,10 @@ import {
   Sparkles,
   Users,
   Activity,
+  LogOut,
+  ExternalLink,
 } from "lucide-react";
+import Link from "next/link";
 import ServicesBlogsCms from "@/components/admin/ServicesBlogsCms";
 import SiteGrowthCms from "@/components/admin/SiteGrowthCms";
 import AiDesignStudio from "@/components/admin/AiDesignStudio";
@@ -76,6 +79,11 @@ export default function AdminPage() {
     loadDashboard();
   };
 
+  const handleAdminLogout = async () => {
+    await fetch("/api/auth/logout", { method: "POST" });
+    window.location.href = "/";
+  };
+
   const tabs: Array<{ id: AdminTab; label: string; icon: typeof ShieldCheck }> = [
     { id: "OVERVIEW", label: "Overview", icon: Activity },
     { id: "SERVICES", label: "Services & Photos", icon: Briefcase },
@@ -107,9 +115,26 @@ export default function AdminPage() {
           </p>
         </div>
 
-        <span className="text-[11px] font-mono px-3 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold self-start sm:self-auto">
-          RBAC Verified • Live DB
-        </span>
+        <div className="flex flex-wrap items-center gap-2 self-start sm:self-auto">
+          <span className="text-[11px] font-mono px-3 py-1.5 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-300 font-bold">
+            RBAC Verified • Live DB
+          </span>
+          <Link
+            href="/"
+            className="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-white text-classroom-forest border border-classroom-mintBorder hover:bg-classroom-mint inline-flex items-center gap-1"
+          >
+            <ExternalLink className="w-3.5 h-3.5" />
+            <span>View Site</span>
+          </Link>
+          <button
+            type="button"
+            onClick={handleAdminLogout}
+            className="text-[11px] font-semibold px-3 py-1.5 rounded-lg bg-rose-50 text-rose-700 border border-rose-200 hover:bg-rose-100 inline-flex items-center gap-1"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            <span>Sign Out</span>
+          </button>
+        </div>
       </div>
 
       {/* Compact Mobile-Friendly KPI Strip */}

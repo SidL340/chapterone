@@ -39,7 +39,7 @@ export default function PdfNotesViewer({
     const res = await fetch(`/api/resources/${encodeURIComponent(resource.id)}/download`);
     if (!res.ok) {
       const data = await res.json().catch(() => ({}));
-      setDownloadError(data.error || "Sign in required to download premium batch notes.");
+      setDownloadError(data.error || "Unable to download study notes right now.");
       return;
     }
     const blob = await res.blob();

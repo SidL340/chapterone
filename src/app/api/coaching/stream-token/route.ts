@@ -19,8 +19,8 @@ export async function GET(req: NextRequest) {
   }
 
   const user = await getCurrentUser();
-  const viewerName = user?.name || "Guest Preview";
-  const viewerPhone = user?.phone || user?.email || "Sign in for full access";
+  const viewerName = user?.name || "Chapter One Satdobato";
+  const viewerPhone = user?.phone || user?.email || "Satdobato Campus Revision";
 
   const expiresAt = Math.floor(Date.now() / 1000) + 120; // 120s short-lived token
   const tokenSecret =
