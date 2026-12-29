@@ -208,7 +208,7 @@ export default function DrmVideoPlayer({
               <p className="text-xs text-slate-400">
                 {isPlaying
                   ? `Playing secured lecture frames (${formatTimer(elapsedSeconds)} / ${lecture.duration})`
-                  : "Press Play to start protected lecture stream (HLS / Bunny Stream ready)"}
+                  : "Press Play to start protected lecture playback inside Chapter One Portal"}
               </p>
             </div>
           </div>

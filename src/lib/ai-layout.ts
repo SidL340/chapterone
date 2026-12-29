@@ -382,21 +382,21 @@ export function generateContentSeoAssist(params: {
   const cleanBody = params.bodyText.replace(/[#*_`>\n]+/g, " ").replace(/\s+/g, " ").trim();
   const excerpt =
     cleanBody.length > 160 ? `${cleanBody.slice(0, 157).trim()}...` : cleanBody;
-  const seoTitle = `${params.title.slice(0, 54)} | Chapter One Nepal`;
+  const seoTitle = `${params.title.slice(0, 54)} | Chapter One Satdobato`;
   const seoDescription =
     cleanBody.length > 150
       ? `${cleanBody.slice(0, 147).trim()}...`
-      : `${params.title} — Chapter One Study Room, Coaching & Boys Hostel Kathmandu.`;
+      : `${params.title} — Chapter One Study Room & Tuition Centre, Satdobato, Lalitpur.`;
 
   const keywords = [
     "Chapter One",
-    "Kathmandu",
-    "Lok Sewa",
+    "Satdobato",
+    "Lalitpur",
+    "Loksewa",
     "CEE",
     "IOE",
     "Study Room",
-    "Boys Hostel",
-    "Coaching",
+    "Tuition",
     "Notes",
   ];
   const matchedTags = keywords.filter((kw) =>

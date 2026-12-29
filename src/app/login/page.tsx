@@ -178,7 +178,7 @@ function LoginFormContent() {
             tab === "STAFF" ? "bg-oxford-800 text-white" : "text-slate-400 hover:text-slate-200"
           }`}
         >
-          Admin / Staff
+          Password
         </button>
       </div>
 
@@ -186,7 +186,7 @@ function LoginFormContent() {
         <form onSubmit={handleStaffSubmit} className="space-y-4 text-xs">
           <div>
             <label className="block text-slate-300 font-medium mb-1">
-              Staff Email or Phone
+              Email or +977 Phone
             </label>
             <input
               type="text"

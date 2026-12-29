@@ -39,25 +39,6 @@ export interface StudySeat {
   statusByShift: Record<ShiftType, SeatStatus>;
 }
 
-export interface HostelBed {
-  id: string;
-  roomNumber: string;
-  floor: number;
-  bedLabel: "Bed A" | "Bed B" | "Bed C" | "Bed D";
-  roomType: "SINGLE_DELUXE" | "DOUBLE_SHARING" | "TRIPLE_SHARING";
-  hasAC: boolean;
-  hasAttachedWashroom: boolean;
-  monthlyRent: number;
-  depositAmount: number;
-  isOccupied: boolean;
-  currentTenant?: {
-    name: string;
-    course: string;
-    contact: string;
-    checkInDate: string;
-  };
-}
-
 export interface CoachingBatch {
   id: string;
   title: string;
@@ -72,7 +53,6 @@ export interface CoachingBatch {
     title: string;
     startTime: string;
     durationMinutes: number;
-    zoomMeetingId?: string;
     isLiveNow?: boolean;
   };
   totalStudents: number;

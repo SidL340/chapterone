@@ -5,9 +5,9 @@ import { HelpCircle, ArrowRight } from "lucide-react";
 export const dynamic = "force-dynamic";
 
 export const metadata = {
-  title: "Frequently Asked Questions | Chapter One Nepal",
+  title: "Frequently Asked Questions | Chapter One Satdobato",
   description:
-    "Answers about Chapter One study room shift booking, Zoom DRM video security, boys hostel rules, and NPR payments.",
+    "Answers about Chapter One Satdobato Study Room packages (Fan & AC), tuition classes, WhatsApp admissions, and portal security.",
 };
 
 export default async function FaqPage() {
@@ -27,7 +27,7 @@ export default async function FaqPage() {
           Frequently Asked Questions
         </h1>
         <p className="text-sm text-slate-300">
-          Everything you need to know about our desks, coaching DRM protection, and boys hostel living.
+          Everything you need to know about our Fan &amp; AC study cubicles, tuition batches, and Satdobato campus policies.
         </p>
       </div>
 
